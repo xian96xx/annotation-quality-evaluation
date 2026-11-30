@@ -18,6 +18,11 @@
 | 只用 SAM、不用大模型 | 留出集 3 上 0.610，比输入粗框（0.624）还差。**SAM 替代不了大模型认实例和纠偏。** |
 | 无 GT 一致度信号 A = IoU(SAM, VLM) ≥ 0.85 | 留出集 3：自动通过 20/30，**0 个坏框**；坏框全部落在 A < 0.85 的 10 框里。主集：自动通过 23/40，1 个坏框 |
 
+> [!IMPORTANT]
+> **无人机外部验证（第三轮，DUT Anti-UAV，30 个精修框 + 6 个零框，见第 7 节）：E1 在无人机上的提升没有得到确认。**
+> 点估计 +0.023（0.837 → 0.860，IoU≥0.90 从 9/30 增加到 16/30）和 COCO 方向一致，但 CI 为 [−0.002, +0.045]，下界略低于 0，没过线；非劣判定通过，即 E1 不伤害无人机框。
+> 主要失败模式已经目视确认：**SAM 会漏掉细而淡的桨叶、护圈和桨盘模糊**，而 DUT 的 GT 把它们框在内。一致度信号在无人机上不可靠，自动通过池里有 4 个坏框。因此 E1 在 v5 中继续保持可选、默认关闭；用在无人机数据上时，必须配合 v5 的完整分流。
+
 同时也有否定的结果：第一轮预注册的主方法 S0（所有框都交给 SAM）**没有通过**（+0.0134，CI [−0.017, +0.041]）。原因是 SAM 会改坏 VLM 已判为准确的框：干净框均值 0.966 → 0.826，例如网球拍 1.00 → 0.71、时钟 1.00 → 0.74。SAM 的掩码口径和 COCO 标注口径不一致，比如拍柄和手、表盘和外框。这与 v6 中 P2 重读 keep 框变差是同一个规律：**大模型判为不用改的框，就不要再动。**
 
 ## 2. 第一轮：主集 40 框（v6 留出集 1+2，已有 R1/P2 作答，CPU）
@@ -71,14 +76,47 @@ R1 判 refine 21 框、keep 9 框。E1−M0 = +0.0272 [+0.0107, +0.0443]，**通
 - sam2 固定在官方提交 `2b90b9f5ceec907a1c18123530e92e794ad901a4`，权重 `sam2.1_hiera_tiny.pt` 的 SHA-256 为 `7402e0d8…be69`（156,008,466 字节），安装脚本会校验。
 - 许可证：torch/torchvision 为 BSD-3-Clause；SAM 2 代码和 SAM 2.1 权重为 Apache-2.0（依据是安装包自带的 LICENSE 和 README「License」一节）；opencv-python-headless 为 Apache-2.0。
 
-## 7. 局限与下一步
+## 7. 第三轮：无人机外部验证（DUT Anti-UAV）
 
-1. 规则 E1 只在 COCO 上确认过（共 70 个粗框精修框），所用 GT 是由多边形掩码外接得到的，这种口径对 SAM 有利。真实业务的标注规范（影子、配件、遮挡部分怎么算）需要在业务数据上抽样复核。尤其是无人机的旋翼和桨叶，SAM 可能漏掉细小部件。
-2. 零框流程（S1 → R1 → SAM）只在 v5 演示集的 4 个零框上看到提升（0.836 → 0.875），样本不足以下结论。
+**数据**：HF `aegean-ai/dut-anti-uav` 验证集（卡片许可 Apache-2.0，人工标注 GT），扫描第 400–2599 行，避开 v4 用过的行，图片不入库。数据生成前因候选不足做过两次修订，均在作答之前、写入 PLAN：先扩大扫描范围，再把尺寸上限放宽到 0.8，最终分层为超小 10 / 小 8 / 中 8 / 大 4。另有 6 个单机零框任务。R1/S1 由 Claude 以 local_client 盲答，共 42 次 VLM 调用；GT 只在评测脚本读取。
+
+| 方案（30 个精修框） | 均值 IoU | IoU≥0.90 | IoU≥0.75 |
+|---|---:|---:|---:|
+| 输入缺陷粗框 | 0.6323 | 6/30 | 8/30 |
+| M0 R1 | 0.8365 | 9/30 | 23/30 |
+| **E1** | **0.8596** | **16/30** | 24/30 |
+| S0 所有框交给 SAM | 0.8568 | 16/30 | 24/30 |
+| SI 只用 SAM、不用大模型 | 0.6434 | 5/30 | 11/30 |
+
+- **预注册主判定**：E1 − M0 = +0.0230，95% CI [−0.0016, +0.0451] → **未满足**。18 框变好、7 框变差、5 框不变。
+- **非劣判定**：CI 下界 −0.0016 > −0.02 → **满足**，E1 不伤害无人机框。
+- 分尺寸（M0 → E1）：超小 0.771 → 0.793，小 0.889 → 0.910，中 0.847 → 0.877，大 0.874 → 0.889，各层方向一致，但每层只有 4–10 框。
+- 零框 6 个（仅描述）：S1 粗框 0.375 → R1 0.852 → E1 0.834。6 个零框全部命中，SAM 在其中 3 个上变差，都是丢了桨叶。
+- **v5 完整分流对照 GT**（集成运行，抽检关闭）：自动通过 12/36（均值 0.919），其中坏框 1 个；进人工 24/36，含 6 个坏框。
+- **一致度信号 A ≥ 0.85 单独使用不可靠**：自动通过 23/36，其中 4 个坏框（COCO 留出集 3 上为 0 个）。
+- **运行**：CPU 57 s、GPU 5.6 s（36 张图），CPU、GPU 与 v5 集成运行三者给出的框逐框完全一致。
+
+**失败案例目视复核**（叠加图在本地 `runs/drone_audit/`，不入库）：
+
+| 案例 | M0 → E1 | 原因 |
+|---|---|---|
+| DUT_01338 | 0.886 → 0.718 | SAM 丢了左侧淡色护圈；GT 和 R1 都包含（A = 0.71，已进人工） |
+| DUT_00578（零框） | 0.908 → 0.746 | SAM 丢了在白墙背景上很淡的左侧桨叶 |
+| DUT_01502（零框） | 0.838 → 0.750 | SAM 只保留机体和脚架，丢了两侧桨盘模糊 |
+| DUT_01374 | 0.575 → 0.577 | GT 包含左右很淡的桨盘模糊，R1 和 SAM 都只框了机体和灯；两者一致（A = 0.93），**被自动通过的唯一坏框** |
+| DUT_02037（成功） | 0.832 → 0.951 | 树丛里的伪装机体，SAM 准确贴出了暗色机体轮廓 |
+
+**结论**：无人机上剩下的误差主要来自**桨叶和桨盘模糊算不算目标**这一口径问题，SAM 的分割口径（实体像素）与 DUT 的标注口径（含旋转桨盘）不一致。这不是靠调 SAM 阈值就能解决的。要在无人机上推进，需要先和业务方确认桨盘口径，再针对性尝试：大尺寸 SAM、按桨尖加点提示、或「SAM 只允许外扩、不允许收缩」之类的规则，每一种都需要新的确认集。
+
+## 8. 局限与下一步
+
+1. 规则 E1 只在 COCO 上确认过（共 70 个粗框精修框），所用 GT 是由多边形掩码外接得到的，这种口径对 SAM 有利。在无人机数据上，E1 的提升没有得到确认，但非劣判定通过（见第 7 节）。真实业务的标注规范（影子、配件、遮挡部分、桨盘怎么算）需要在业务数据上抽样复核。
+2. 零框流程（S1 → R1 → SAM）：v5 演示集 4 个零框从 0.836 到 0.875，无人机 6 个零框从 0.852 到 0.834，方向不一致，样本都不足以下结论。
 3. VLM 判为 keep 但其实看不清的框，E1 不会改动，需要靠人工。下一步可以把「看不清」从 keep 中单独拆出来作为一类，直接送人工。
-4. 下一轮最有价值的是在真实业务帧上跑 E1 并做人工抽检，在验收台中回填 `human_verdict`。
+4. 一致度信号 A 在 COCO 上有效，在无人机上会漏掉「VLM 和 SAM 同时漏了桨盘」的情况。无人机数据不应单独依赖 A，需要配合 v5 的完整分流：本次超小目标、低置信和 SAM 不一致三个信号合计拦下了 7 个坏框中的 6 个。
+5. 下一轮最有价值的是在真实业务帧上跑 E1 并做人工抽检，在验收台中回填 `human_verdict`。
 
-## 8. 复现
+## 9. 复现
 
 ```powershell
 python v7_sam_refine/env/setup_sam_env.py                                   # CPU 环境（约 1 GB 下载）
@@ -86,6 +124,12 @@ python v7_sam_refine/env/setup_sam_env.py --env-dir ..\_envs\sam2-cu128 --torch-
 ..\_envs\sam2-cpu\Scripts\python.exe v7_sam_refine/scripts/01_run_sam.py --device cpu
 ..\_envs\sam2-cpu\Scripts\python.exe v7_sam_refine/scripts/01_run_sam.py --device cpu --sets heldout3 --tag heldout3
 python v7_sam_refine/scripts/02_eval.py                                     # → results/sam_eval.md
+# 无人机外部验证
+python v7_sam_refine/scripts/03_prepare_drone_set.py                        # DUT Anti-UAV，约 36 张图，gitignored
+python v5_prod_pipeline/aqe.py run --input v7_sam_refine/data/drone/input/images --tasks v7_sam_refine/data/drone/input/tasks.csv --workdir v7_sam_refine/runs/drone_r1 --audit-rate 0
+#   作答 S1/R1 队列 → aqe.py import → aqe.py run（直到零框的 R1 也已应用）
+..\_envs\sam2-cpu\Scripts\python.exe v7_sam_refine/scripts/01_run_sam.py --device cpu --sets drone --tag drone
+python v7_sam_refine/scripts/04_eval_drone.py                               # → results/drone_eval.md
 ```
 
-逐框数据：[results/sam_eval.md](results/sam_eval.md)、[results/sam_eval.csv](results/sam_eval.csv)、[results/sam_confirm_heldout3.csv](results/sam_confirm_heldout3.csv)。原始 SAM 输出（只含框坐标，不含图片）：`results/sam_outputs_*.json`。
+逐框数据：[results/sam_eval.md](results/sam_eval.md)、[results/sam_eval.csv](results/sam_eval.csv)、[results/sam_confirm_heldout3.csv](results/sam_confirm_heldout3.csv)、[results/drone_eval.md](results/drone_eval.md)、[results/drone_eval.csv](results/drone_eval.csv)。原始 SAM 输出（只含框坐标，不含图片）：`results/sam_outputs_*.json`。

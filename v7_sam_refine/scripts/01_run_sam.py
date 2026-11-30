@@ -54,6 +54,19 @@ def v6_items(name: str, shrink: dict):
                "r1_action": r["r1_action"], "prompts": prompts}
 
 
+def run_db_items(name: str, db: Path):
+    """Any v5 run stopped after R1 (refine and zero-box): prompts INPUT (coarse / Stage-1 box) and M0 (R1 box)."""
+    conn = ro(db)
+    rows = conn.execute("SELECT b.*, i.path, i.rel_path FROM boxes b JOIN images i ON i.image_id=b.image_id "
+                        "WHERE b.route='vlm' AND b.r1_bbox_json != '' ORDER BY b.box_id").fetchall()
+    conn.close()
+    for r in rows:
+        inp = r["work_bbox_json"] if r["mode"] == "refine" else r["s1_bbox_json"]
+        yield {"set": name, "box_id": r["box_id"], "image": r["rel_path"], "path": r["path"], "label": r["label"],
+               "mode": r["mode"], "r1_action": r["r1_action"], "r1_confidence": r["r1_confidence"],
+               "prompts": {"INPUT": json.loads(inp), "M0": json.loads(r["r1_bbox_json"])}}
+
+
 def v5_items():
     conn = ro(REPO / "v5_prod_pipeline" / "runs" / "coco_demo_final" / "run.sqlite")
     rows = conn.execute("SELECT b.*, i.path, i.rel_path FROM boxes b JOIN images i ON i.image_id=b.image_id "
@@ -79,7 +92,12 @@ def main():
 
     items = []
     for s in [x.strip() for x in args.sets.split(",") if x.strip()]:
-        items += list(v5_items()) if s == "v5_demo" else list(v6_items(s, shrink))
+        if s == "v5_demo":
+            items += list(v5_items())
+        elif s == "drone":
+            items += list(run_db_items("drone", V7 / "runs" / "drone_r1" / "run.sqlite"))
+        else:
+            items += list(v6_items(s, shrink))
     sam = SamBoxRefiner(manifest["checkpoint"], device=args.device)
     print(f"device={sam.device} {sam.gpu_name} load={sam.load_s}s items={len(items)}", flush=True)
     t0 = time.perf_counter()

@@ -1,4 +1,6 @@
-# SAM environments live outside the repo; caches stay local
+# SAM environments live outside the repo; downloaded data, run dirs and caches stay local
+data/
+runs/
 __pycache__/
 *.py[cod]
 *.sqlite

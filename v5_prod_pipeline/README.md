@@ -58,7 +58,9 @@ python v7_sam_refine/env/setup_sam_env.py --env-dir ..\_envs\sam2-cu128 --torch-
 python v5_prod_pipeline/aqe.py run --input D:\data\frames --workdir runs\job4 --sam-env ..\_envs\sam2-cu128 --sam-device cuda
 ```
 
-开启后流程为 S1（零框时）→ R1 → SAM，**跳过 R2**。R1 判 refine 的框采用守卫后的 SAM 框（IoU ≥ 0.70），判 keep 的框保持不动。所有框都计算一致度 A = IoU(SAM, VLM)，A < 0.85 时以 `sam_disagree` 送人工。在全新留出集上，相对只用 R1 提升 +0.027 IoU（CI [+0.011, +0.044]），自动通过的框里没有坏框；VLM 调用减少约 45%。RTX 4060 Laptop 上每张图约 0.08 s。详见 [`../v7_sam_refine/REPORT.md`](../v7_sam_refine/REPORT.md)。
+开启后流程为 S1（零框时）→ R1 → SAM，**跳过 R2**。R1 判 refine 的框采用守卫后的 SAM 框（IoU ≥ 0.70），判 keep 的框保持不动。所有框都计算一致度 A = IoU(SAM, VLM)，A < 0.85 时以 `sam_disagree` 送人工。在全新的 COCO 留出集上，相对只用 R1 提升 +0.027 IoU（CI [+0.011, +0.044]），自动通过的框里没有坏框；VLM 调用减少约 45%。RTX 4060 Laptop 上每张图约 0.08 s。
+
+**无人机数据请注意**：在 DUT Anti-UAV 外部验证中，E1 的提升没有得到确认（+0.023，CI [−0.002, +0.045]），只确认了不伤害；SAM 会漏掉细而淡的桨叶和桨盘。用在无人机上时要保留 v5 的完整分流（超小目标、低置信、SAM 不一致），并先确认桨盘是否计入标注口径。详见 [`../v7_sam_refine/REPORT.md`](../v7_sam_refine/REPORT.md)。
 
 精度研究的完整过程（P2、校准、GrabCut 都未通过确认）见 [`../v6_precision_lab/REPORT.md`](../v6_precision_lab/REPORT.md)。
 
