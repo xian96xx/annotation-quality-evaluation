@@ -1,0 +1,13 @@
+﻿image,video,frame,defect,r1_action,r1_conf,gt_w,gt_h,iou_INPUT,iou_R1,iou_INTERP,iou_E1,iou_B1,iou_A1,iou_A2
+TRK_video08_00705.jpg,video08,705,clean_gt,refine,high,56.0,23.0,1.0,0.73,0.4638,0.7919,0.7919,0.8509,0.8509
+TRK_video08_00986.jpg,video08,986,clipped_edge,refine,high,66.0,27.0,0.5806,0.7319,0.0,0.8215,0.8081,0.8502,0.8502
+TRK_video08_01805.jpg,video08,1805,clean_gt,refine,high,90.0,34.0,1.0,0.8189,0.7004,0.9025,0.9025,0.8644,0.8644
+TRK_video12_00071.jpg,video12,71,offset_drift,refine,low,45.0,34.0,0.5088,0.4938,0.4195,0.4471,0.4471,0.4471,0.4471
+TRK_video12_01012.jpg,video12,1012,loose_box,keep,low,39.0,27.0,0.4312,0.4312,0.3599,0.4312,0.4312,0.4312,0.4312
+TRK_video12_01205.jpg,video12,1205,loose_box,refine,medium,45.0,26.0,0.4972,0.6412,0.4472,0.6644,0.6615,0.6096,0.6096
+TRK_video16_00148.jpg,video16,148,offset_drift,refine,medium,42.0,29.0,0.5187,0.52,0.152,0.4545,0.5217,0.565,0.52
+TRK_video16_01132.jpg,video16,1132,loose_box,refine,low,40.0,29.0,0.4353,0.7299,0.0,0.7543,0.6948,0.7419,0.7419
+TRK_video16_01219.jpg,video16,1219,clipped_edge,refine,low,40.0,32.0,0.6382,0.3059,0.0247,0.4078,0.3625,0.5209,0.3059
+TRK_video19_00543.jpg,video19,543,clipped_edge,refine,medium,30.0,25.0,0.796,0.4064,0.4688,0.4333,0.459,0.6873,0.6873
+TRK_video19_00745.jpg,video19,745,clean_gt,refine,medium,38.0,27.0,1.0,0.4027,0.04,0.3548,0.5185,0.3548,0.3548
+TRK_video19_00958.jpg,video19,958,offset_drift,refine,medium,54.0,32.0,0.4954,0.635,0.3737,0.6806,0.6389,0.8137,0.8137

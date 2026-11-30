@@ -1,0 +1,33 @@
+{
+  "families": {
+    "no_keyframe": {
+      "rule": "B1",
+      "explore_gain_vs_E1": 0.0078,
+      "carried": true
+    },
+    "keyframe": {
+      "rule": "A1",
+      "explore_gain_vs_E1": 0.0495,
+      "carried": true
+    }
+  },
+  "test_order": [
+    "A1",
+    "B1"
+  ],
+  "tiny_px": 35,
+  "key_gap": 16,
+  "neighbours": [
+    -4,
+    -2,
+    2,
+    4
+  ],
+  "selected_on": "track_explore",
+  "explore_scores": {
+    "E1": 0.5953,
+    "B1": 0.6031,
+    "A1": 0.6448,
+    "A2": 0.6231
+  }
+}
