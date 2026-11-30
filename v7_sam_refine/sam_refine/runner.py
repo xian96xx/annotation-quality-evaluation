@@ -66,3 +66,32 @@ class SamBoxRefiner:
                     out[name]["multi"] = multi
         out["_timing"] = {"embed_ms": round(t_embed * 1000, 1)}
         return out
+
+    def refine_window(self, rgb: np.ndarray, window, boxes: dict[str, list[float]]) -> dict:
+        """Round 5: SAM on the square crop ``window`` (see zoom.py) instead of the whole image.
+
+        Same single-mask call and post-processing as ``refine_image``; prompts and outputs are in full-image
+        coordinates. Adds ``touches_border`` (mask reaches the crop edge) per prompt.
+        """
+        from .zoom import from_window, to_window, touches_border
+
+        x0, y0, x1, y1 = (int(v) for v in window)
+        crop = np.ascontiguousarray(rgb[y0:y1, x0:x1])
+        out = {}
+        with self.torch.inference_mode():
+            t0 = time.perf_counter()
+            self.predictor.set_image(crop)
+            self._sync()
+            t_embed = time.perf_counter() - t0
+            for name, box in boxes.items():
+                t1 = time.perf_counter()
+                prompt = np.asarray(to_window(box, window), dtype=np.float32)[None, :]
+                masks, scores, _ = self.predictor.predict(box=prompt, multimask_output=False)
+                self._sync()
+                local, stats = mask_to_box(np.asarray(masks[0]) > 0)
+                out[name] = {"prompt": [float(v) for v in box], "sam_box": from_window(local, window),
+                             "score": round(float(scores[0]), 4), **stats,
+                             "touches_border": touches_border(local, window),
+                             "predict_ms": round((time.perf_counter() - t1) * 1000, 1)}
+        out["_timing"] = {"embed_ms": round(t_embed * 1000, 1), "window": [x0, y0, x1, y1]}
+        return out
