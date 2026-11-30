@@ -60,6 +60,8 @@ class RunConfig:
     max_attempts: int = 4
     seed: int = 20261130
     triage: TriageConfig = field(default_factory=TriageConfig)
+    sam_env: str | None = None  # optional SAM 2.1 snapping: env dir created by v7_sam_refine/env/setup_sam_env.py
+    sam_device: str = "auto"
 
     @property
     def db_path(self) -> Path:
@@ -140,6 +142,8 @@ def box_dict(row) -> dict:
     d["l1_flags"] = store.jl(row["l1_flags_json"], [])
     d["review_reasons"] = store.jl(row["review_reasons_json"], [])
     d["ref_bbox"] = d["work_bbox"] if row["mode"] == "refine" else d["s1_bbox"]
+    d["vlm_bbox"] = store.jl(row["vlm_bbox_json"])
+    d["sam"] = store.jl(row["sam_json"], {})
     return d
 
 
@@ -363,6 +367,8 @@ class Pipeline:
             row = store.get_call(self.conn, r.key)
             if row is not None and row["status"] == "done":
                 results[r.key] = row["response_text"]
+            elif (warm := self._from_warm(r)) is not None:
+                results[r.key] = warm
             elif r.key not in self.failed_this_run:
                 todo.append(r)
         if not todo:
@@ -429,8 +435,13 @@ class Pipeline:
                     r1, note = fallback, "ok(keep)"
                 else:
                     r1, note = geo.validate_and_map_box(obj.get("refined_box_100"), crop, w, h, fallback)
-            store.update_box(self.conn, bid, r1_action=action, r1_bbox_json=json.dumps(r1), r1_confidence=conf,
-                             r1_reason=reason, guardrail_note=note, state="r2")
+            if self.cfg.sam_env:  # v7 confirmed configuration E1: R1 -> SAM, R2 skipped
+                store.update_box(self.conn, bid, r1_action=action, r1_bbox_json=json.dumps(r1), r1_confidence=conf,
+                                 r1_reason=reason, guardrail_note=note, r2_action="skipped(sam)",
+                                 final_bbox_json=json.dumps(r1), state="final")
+            else:
+                store.update_box(self.conn, bid, r1_action=action, r1_bbox_json=json.dumps(r1), r1_confidence=conf,
+                                 r1_reason=reason, guardrail_note=note, state="r2")
             return
         r1 = json.loads(row["r1_bbox_json"])
         note = row["guardrail_note"] or "ok"
@@ -512,6 +523,46 @@ class Pipeline:
         return {"final": len(boxes), "needs_review": sum(v[0] for v in verdicts.values())}
 
     # ------------------------------------------------------------------ local client queue
+    # ------------------------------------------------------------------ optional SAM 2.1 snapping
+    def sam_stage(self, snapper) -> dict:
+        """v7 rule E1 (confirmed on held-out set 3): SAM 2.1 runs on every finished VLM box (prompt = VLM box);
+        only boxes the VLM itself changed in R1 (``r1_action == refine``) take the guarded SAM box
+        (IoU >= 0.70); boxes the VLM kept stay untouched. The agreement IoU(SAM, VLM) feeds triage."""
+        from .sam_snap import guarded
+
+        rows = self.conn.execute(
+            "SELECT b.box_id, b.final_bbox_json, b.r1_action, i.path FROM boxes b JOIN images i ON i.image_id = b.image_id"
+            " WHERE b.state = 'final' AND b.route = 'vlm' AND b.final_bbox_json != '' AND b.sam_json = ''"
+            " ORDER BY b.box_id").fetchall()
+        if not rows:
+            return {"snapped": 0, "accepted": 0}
+        reqs = [{"id": r["box_id"], "image": r["path"], "prompt": json.loads(r["final_bbox_json"])} for r in rows]
+        eligible = {r["box_id"]: r["r1_action"] == "refine" for r in rows}
+        self.log(f"[sam] {len(reqs)} box(es) -> SAM 2.1 ({snapper.device}); {sum(eligible.values())} eligible for snapping")
+        res = snapper.snap(reqs, self.cfg.workdir / "sam")
+        accepted = 0
+        for rq in reqs:
+            out = res.get(rq["id"])
+            if out is None:
+                continue
+            snapped, acc, agree = guarded(rq["prompt"], out.get("sam_box"))
+            use = acc and eligible[rq["id"]]
+            accepted += int(use)
+            store.update_box(self.conn, rq["id"], vlm_bbox_json=json.dumps(rq["prompt"]),
+                             final_bbox_json=json.dumps(snapped if use else rq["prompt"]),
+                             sam_json=json.dumps({"sam_box": out.get("sam_box"), "score": out.get("score"),
+                                                  "agreement": round(agree, 4), "eligible": eligible[rq["id"]],
+                                                  "accepted": use, "device": snapper.meta.get("device", "")}))
+            cmp_p = self.cfg.workdir / "review" / "compare" / f"{self._stem(rq['id'])}.jpg"
+            if cmp_p.is_file():
+                cmp_p.unlink()  # re-render with the snapped box
+        self.conn.commit()
+        self.log(f"[sam] accepted {accepted}/{len(reqs)} (guard IoU >= 0.70), device={snapper.meta.get('device')}")
+        return {"snapped": len(reqs), "accepted": accepted}
+
+    def _stem(self, box_id: str) -> str:
+        return self.conn.execute("SELECT file_stem FROM boxes WHERE box_id = ?", (box_id,)).fetchone()[0]
+
     def export_queue(self, pending: list[Request]) -> Path | None:
         if not pending:
             return None
@@ -543,27 +594,30 @@ class Pipeline:
         return qdir
 
     def warm_cache_from(self, other_db: Path) -> int:
-        """Copy finished VLM answers from another run. Keys are content hashes of (stage, provider,
-        prompt, rendered view), so only byte-identical requests can ever match."""
+        """Use finished VLM answers of another run as a read-only secondary cache. Keys are content hashes
+        of (stage, provider, prompt, rendered view), so only byte-identical requests can match; an answer
+        is copied into this run only when a request actually uses it. Returns the answers available."""
         other = Path(other_db).resolve()
         if not other.is_file():
             raise FileNotFoundError(f"warm-cache database not found: {other}")
         src = sqlite3.connect(f"{other.as_uri()}?mode=ro", uri=True)  # read-only: never touch the other run
         src.row_factory = sqlite3.Row
         try:
-            rows = src.execute("SELECT * FROM vlm_calls WHERE status = 'done'").fetchall()
+            self._warm = {r["request_key"]: dict(r) for r in
+                          src.execute("SELECT * FROM vlm_calls WHERE status = 'done'").fetchall()}
         finally:
             src.close()
-        n = 0
-        for r in rows:
-            if store.get_call(self.conn, r["request_key"]) is None:
-                store.upsert_call(self.conn, r["request_key"], box_id=r["box_id"], stage=r["stage"],
-                                  provider=r["provider"], view_path="", prompt_file=r["prompt_file"], status="done",
-                                  response_text=r["response_text"], usage_json=r["usage_json"],
-                                  latency_ms=r["latency_ms"], attempts=r["attempts"], error="")
-                n += 1
-        self.conn.commit()
-        return n
+        return len(self._warm)
+
+    def _from_warm(self, req: "Request") -> str | None:
+        r = getattr(self, "_warm", {}).get(req.key)
+        if r is None:
+            return None
+        store.upsert_call(self.conn, req.key, box_id=req.box_id, stage=req.stage, provider=r["provider"],
+                          view_path=str(req.view_path), prompt_file=r["prompt_file"], status="done",
+                          response_text=r["response_text"], usage_json=r["usage_json"], latency_ms=r["latency_ms"],
+                          attempts=0, error="")
+        return r["response_text"]
 
     def import_answers(self, answers: dict) -> dict:
         ok, bad, unknown = 0, [], []

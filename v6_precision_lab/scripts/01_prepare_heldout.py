@@ -28,6 +28,11 @@ SCHEDULES = {
         "normal": ["loose_box"] * 3 + ["clipped_edge"] * 3 + ["offset_drift"] * 2 + ["clean_gt"] * 2,
         "tiny": ["loose_box", "clipped_edge", "clean_gt"],
         "crowded": ["clipped_edge", "clipped_edge", "offset_drift"]}),
+    # v7 confirmation set for rule E1 (pre-registered in v7_sam_refine/PLAN.md before generation)
+    "heldout3": (20261204, {"crowded": 5, "tiny": 5, "normal": 20}, {
+        "normal": ["loose_box"] * 6 + ["clipped_edge"] * 6 + ["offset_drift"] * 5 + ["clean_gt"] * 3,
+        "tiny": ["loose_box", "loose_box", "clipped_edge", "clipped_edge", "clean_gt"],
+        "crowded": ["clipped_edge", "clipped_edge", "clipped_edge", "offset_drift", "offset_drift"]}),
 }
 
 

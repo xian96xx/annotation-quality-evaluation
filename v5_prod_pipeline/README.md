@@ -49,7 +49,18 @@ python v5_prod_pipeline/aqe.py export --workdir runs\job1      # 验收后重新
 python v5_prod_pipeline/aqe.py status --workdir runs\job1
 ```
 
-精度研究（如何让框更准）见 [`../v6_precision_lab/REPORT.md`](../v6_precision_lab/REPORT.md)。
+### 可选：SAM 2.1 像素贴边（v7 已确认的规则 E1，零 API，笔记本 GPU 可跑）
+
+```powershell
+# 一次性：在仓库外建 SAM 环境（GPU 版 4.6 GB / CPU 版 1.1 GB，放 E 盘），见 v7_sam_refine/env/setup_sam_env.py
+python v7_sam_refine/env/setup_sam_env.py --env-dir ..\_envs\sam2-cu128 --torch-index cu128 --tmp-dir ..\_envs\_tmp
+# 运行时加两个参数即可
+python v5_prod_pipeline/aqe.py run --input D:\data\frames --workdir runs\job4 --sam-env ..\_envs\sam2-cu128 --sam-device cuda
+```
+
+开启后流程为 S1（零框时）→ R1 → SAM，**跳过 R2**。R1 判 refine 的框采用守卫后的 SAM 框（IoU ≥ 0.70），判 keep 的框保持不动。所有框都计算一致度 A = IoU(SAM, VLM)，A < 0.85 时以 `sam_disagree` 送人工。在全新留出集上，相对只用 R1 提升 +0.027 IoU（CI [+0.011, +0.044]），自动通过的框里没有坏框；VLM 调用减少约 45%。RTX 4060 Laptop 上每张图约 0.08 s。详见 [`../v7_sam_refine/REPORT.md`](../v7_sam_refine/REPORT.md)。
+
+精度研究的完整过程（P2、校准、GrabCut 都未通过确认）见 [`../v6_precision_lab/REPORT.md`](../v6_precision_lab/REPORT.md)。
 
 `run` 的退出码：`0` 跑完并已导出；`10` 在等 local_client 作答；`1` 有调用失败（重跑同一命令即可续跑）；`2` 参数或输入错误。
 

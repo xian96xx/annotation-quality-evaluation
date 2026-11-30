@@ -1,0 +1,5729 @@
+{
+ "meta": {
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "model_load_s": 0.81,
+  "wall_s": 7.86,
+  "images": 58,
+  "prompts": 196,
+  "embed_ms_median": 77.2,
+  "predict_ms_median": 12.8,
+  "torch": "2.11.0+cu128",
+  "sam2": "1.0",
+  "checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+ },
+ "items": [
+  {
+   "set": "heldout",
+   "box_id": "in0/000000000872.jpg#0",
+   "image": "000000000872.jpg",
+   "label": "baseball glove",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     368.6,
+     157.2,
+     412.0,
+     191.9
+    ],
+    "M0": [
+     370.5,
+     157.2,
+     422.9,
+     202.1
+    ],
+    "M1": [
+     371.0,
+     158.6,
+     434.0,
+     203.9
+    ],
+    "H": [
+     371.4,
+     157.2,
+     421.8,
+     201.2
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      368.6,
+      157.2,
+      412.0,
+      191.9
+     ],
+     "sam_box": [
+      371.0,
+      159.0,
+      413.0,
+      194.0
+     ],
+     "score": 0.8416,
+     "area": 949,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 326.1
+    },
+    "M0": {
+     "prompt": [
+      370.5,
+      157.2,
+      422.9,
+      202.1
+     ],
+     "sam_box": [
+      371.0,
+      159.0,
+      424.0,
+      201.0
+     ],
+     "score": 0.8973,
+     "area": 1275,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 12.3
+    },
+    "M1": {
+     "prompt": [
+      371.0,
+      158.6,
+      434.0,
+      203.9
+     ],
+     "sam_box": [
+      371.0,
+      159.0,
+      430.0,
+      201.0
+     ],
+     "score": 0.8692,
+     "area": 1358,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 11.2
+    },
+    "H": {
+     "prompt": [
+      371.4,
+      157.2,
+      421.8,
+      201.2
+     ],
+     "sam_box": [
+      371.0,
+      159.0,
+      424.0,
+      201.0
+     ],
+     "score": 0.9039,
+     "area": 1260,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 8.3
+    },
+    "_timing": {
+     "embed_ms": 498.8
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000001584.jpg#0",
+   "image": "000000001584.jpg",
+   "label": "person",
+   "r1_action": "keep",
+   "prompts": {
+    "INPUT": [
+     204.9,
+     304.8,
+     249.7,
+     370.5
+    ],
+    "M0": [
+     204.9,
+     304.8,
+     249.7,
+     370.5
+    ],
+    "M1": [
+     204.9,
+     304.9,
+     249.6,
+     370.6
+    ],
+    "H": [
+     204.9,
+     304.8,
+     249.7,
+     370.5
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      204.9,
+      304.8,
+      249.7,
+      370.5
+     ],
+     "sam_box": [
+      204.0,
+      312.0,
+      250.0,
+      369.0
+     ],
+     "score": 0.6472,
+     "area": 1134,
+     "kept_components": 3,
+     "dropped_components": 2,
+     "predict_ms": 14.6
+    },
+    "M0": {
+     "prompt": [
+      204.9,
+      304.8,
+      249.7,
+      370.5
+     ],
+     "sam_box": [
+      204.0,
+      312.0,
+      250.0,
+      369.0
+     ],
+     "score": 0.6472,
+     "area": 1134,
+     "kept_components": 3,
+     "dropped_components": 2,
+     "predict_ms": 14.9
+    },
+    "M1": {
+     "prompt": [
+      204.9,
+      304.9,
+      249.6,
+      370.6
+     ],
+     "sam_box": [
+      204.0,
+      312.0,
+      250.0,
+      369.0
+     ],
+     "score": 0.6483,
+     "area": 1134,
+     "kept_components": 3,
+     "dropped_components": 2,
+     "predict_ms": 9.0
+    },
+    "H": {
+     "prompt": [
+      204.9,
+      304.8,
+      249.7,
+      370.5
+     ],
+     "sam_box": [
+      204.0,
+      312.0,
+      250.0,
+      369.0
+     ],
+     "score": 0.6472,
+     "area": 1134,
+     "kept_components": 3,
+     "dropped_components": 2,
+     "predict_ms": 11.9
+    },
+    "_timing": {
+     "embed_ms": 93.8
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000001761.jpg#0",
+   "image": "000000001761.jpg",
+   "label": "airplane",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     273.6,
+     133.0,
+     324.9,
+     176.8
+    ],
+    "M0": [
+     278.5,
+     137.0,
+     335.1,
+     185.3
+    ],
+    "M1": [
+     279.7,
+     137.8,
+     333.9,
+     184.2
+    ],
+    "H": [
+     279.7,
+     137.8,
+     333.9,
+     184.2
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      273.6,
+      133.0,
+      324.9,
+      176.8
+     ],
+     "sam_box": [
+      280.0,
+      138.0,
+      330.0,
+      177.0
+     ],
+     "score": 0.8368,
+     "area": 600,
+     "kept_components": 1,
+     "dropped_components": 3,
+     "predict_ms": 12.4
+    },
+    "M0": {
+     "prompt": [
+      278.5,
+      137.0,
+      335.1,
+      185.3
+     ],
+     "sam_box": [
+      280.0,
+      138.0,
+      333.0,
+      184.0
+     ],
+     "score": 0.9143,
+     "area": 785,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.8
+    },
+    "M1": {
+     "prompt": [
+      279.7,
+      137.8,
+      333.9,
+      184.2
+     ],
+     "sam_box": [
+      280.0,
+      138.0,
+      333.0,
+      184.0
+     ],
+     "score": 0.9144,
+     "area": 782,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 12.3
+    },
+    "H": {
+     "prompt": [
+      279.7,
+      137.8,
+      333.9,
+      184.2
+     ],
+     "sam_box": [
+      280.0,
+      138.0,
+      333.0,
+      184.0
+     ],
+     "score": 0.9144,
+     "area": 782,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 11.1
+    },
+    "_timing": {
+     "embed_ms": 79.1
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000007977.jpg#0",
+   "image": "000000007977.jpg",
+   "label": "skateboard",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     215.8,
+     346.2,
+     267.7,
+     426.7
+    ],
+    "M0": [
+     193.8,
+     343.9,
+     269.9,
+     426.5
+    ],
+    "M1": [
+     195.0,
+     345.4,
+     268.3,
+     424.6
+    ],
+    "H": [
+     195.0,
+     345.4,
+     268.3,
+     424.6
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      215.8,
+      346.2,
+      267.7,
+      426.7
+     ],
+     "sam_box": [
+      223.0,
+      345.0,
+      269.0,
+      424.0
+     ],
+     "score": 0.8659,
+     "area": 1003,
+     "kept_components": 2,
+     "dropped_components": 1,
+     "predict_ms": 13.8
+    },
+    "M0": {
+     "prompt": [
+      193.8,
+      343.9,
+      269.9,
+      426.5
+     ],
+     "sam_box": [
+      193.0,
+      346.0,
+      268.0,
+      426.0
+     ],
+     "score": 0.7561,
+     "area": 1379,
+     "kept_components": 2,
+     "dropped_components": 3,
+     "predict_ms": 14.2
+    },
+    "M1": {
+     "prompt": [
+      195.0,
+      345.4,
+      268.3,
+      424.6
+     ],
+     "sam_box": [
+      194.0,
+      346.0,
+      268.0,
+      426.0
+     ],
+     "score": 0.7867,
+     "area": 1367,
+     "kept_components": 2,
+     "dropped_components": 5,
+     "predict_ms": 12.8
+    },
+    "H": {
+     "prompt": [
+      195.0,
+      345.4,
+      268.3,
+      424.6
+     ],
+     "sam_box": [
+      194.0,
+      346.0,
+      268.0,
+      426.0
+     ],
+     "score": 0.7867,
+     "area": 1367,
+     "kept_components": 2,
+     "dropped_components": 5,
+     "predict_ms": 9.0
+    },
+    "_timing": {
+     "embed_ms": 76.5
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000009400.jpg#0",
+   "image": "000000009400.jpg",
+   "label": "cup",
+   "r1_action": "keep",
+   "prompts": {
+    "INPUT": [
+     23.4,
+     243.0,
+     67.4,
+     306.1
+    ],
+    "M0": [
+     23.4,
+     243.0,
+     67.4,
+     306.1
+    ],
+    "M1": [
+     23.2,
+     243.2,
+     67.2,
+     306.3
+    ],
+    "H": [
+     23.4,
+     243.0,
+     67.4,
+     306.1
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      23.4,
+      243.0,
+      67.4,
+      306.1
+     ],
+     "sam_box": [
+      25.0,
+      246.0,
+      73.0,
+      310.0
+     ],
+     "score": 0.3342,
+     "area": 1670,
+     "kept_components": 1,
+     "dropped_components": 3,
+     "predict_ms": 12.9
+    },
+    "M0": {
+     "prompt": [
+      23.4,
+      243.0,
+      67.4,
+      306.1
+     ],
+     "sam_box": [
+      25.0,
+      246.0,
+      73.0,
+      310.0
+     ],
+     "score": 0.3342,
+     "area": 1670,
+     "kept_components": 1,
+     "dropped_components": 3,
+     "predict_ms": 14.1
+    },
+    "M1": {
+     "prompt": [
+      23.2,
+      243.2,
+      67.2,
+      306.3
+     ],
+     "sam_box": [
+      24.0,
+      246.0,
+      72.0,
+      311.0
+     ],
+     "score": 0.3373,
+     "area": 1645,
+     "kept_components": 1,
+     "dropped_components": 2,
+     "predict_ms": 13.6
+    },
+    "H": {
+     "prompt": [
+      23.4,
+      243.0,
+      67.4,
+      306.1
+     ],
+     "sam_box": [
+      25.0,
+      246.0,
+      73.0,
+      310.0
+     ],
+     "score": 0.3342,
+     "area": 1670,
+     "kept_components": 1,
+     "dropped_components": 3,
+     "predict_ms": 8.5
+    },
+    "_timing": {
+     "embed_ms": 76.9
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000009772.jpg#0",
+   "image": "000000009772.jpg",
+   "label": "tv",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     414.0,
+     65.7,
+     545.0,
+     202.4
+    ],
+    "M0": [
+     423.0,
+     86.3,
+     521.5,
+     189.2
+    ],
+    "M1": [
+     425.4,
+     89.7,
+     517.0,
+     180.4
+    ],
+    "H": [
+     425.4,
+     89.7,
+     517.0,
+     180.4
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      414.0,
+      65.7,
+      545.0,
+      202.4
+     ],
+     "sam_box": [
+      409.0,
+      63.0,
+      550.0,
+      195.0
+     ],
+     "score": 0.814,
+     "area": 6514,
+     "kept_components": 2,
+     "dropped_components": 20,
+     "predict_ms": 10.8
+    },
+    "M0": {
+     "prompt": [
+      423.0,
+      86.3,
+      521.5,
+      189.2
+     ],
+     "sam_box": [
+      426.0,
+      91.0,
+      517.0,
+      186.0
+     ],
+     "score": 0.9682,
+     "area": 6438,
+     "kept_components": 1,
+     "dropped_components": 3,
+     "predict_ms": 12.7
+    },
+    "M1": {
+     "prompt": [
+      425.4,
+      89.7,
+      517.0,
+      180.4
+     ],
+     "sam_box": [
+      426.0,
+      91.0,
+      517.0,
+      185.0
+     ],
+     "score": 0.9811,
+     "area": 6363,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.2
+    },
+    "H": {
+     "prompt": [
+      425.4,
+      89.7,
+      517.0,
+      180.4
+     ],
+     "sam_box": [
+      426.0,
+      91.0,
+      517.0,
+      185.0
+     ],
+     "score": 0.9811,
+     "area": 6363,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 8.7
+    },
+    "_timing": {
+     "embed_ms": 78.6
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000016228.jpg#0",
+   "image": "000000016228.jpg",
+   "label": "train",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     119.2,
+     135.0,
+     346.8,
+     319.3
+    ],
+    "M0": [
+     116.5,
+     96.0,
+     349.5,
+     321.6
+    ],
+    "M1": [
+     121.6,
+     104.1,
+     347.3,
+     318.5
+    ],
+    "H": [
+     121.6,
+     104.1,
+     347.3,
+     318.5
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      119.2,
+      135.0,
+      346.8,
+      319.3
+     ],
+     "sam_box": [
+      121.0,
+      132.0,
+      354.0,
+      321.0
+     ],
+     "score": 0.9237,
+     "area": 31863,
+     "kept_components": 1,
+     "dropped_components": 4,
+     "predict_ms": 14.2
+    },
+    "M0": {
+     "prompt": [
+      116.5,
+      96.0,
+      349.5,
+      321.6
+     ],
+     "sam_box": [
+      121.0,
+      104.0,
+      354.0,
+      321.0
+     ],
+     "score": 0.9336,
+     "area": 33835,
+     "kept_components": 1,
+     "dropped_components": 8,
+     "predict_ms": 12.4
+    },
+    "M1": {
+     "prompt": [
+      121.6,
+      104.1,
+      347.3,
+      318.5
+     ],
+     "sam_box": [
+      121.0,
+      104.0,
+      354.0,
+      320.0
+     ],
+     "score": 0.9352,
+     "area": 33757,
+     "kept_components": 1,
+     "dropped_components": 10,
+     "predict_ms": 9.1
+    },
+    "H": {
+     "prompt": [
+      121.6,
+      104.1,
+      347.3,
+      318.5
+     ],
+     "sam_box": [
+      121.0,
+      104.0,
+      354.0,
+      320.0
+     ],
+     "score": 0.9352,
+     "area": 33757,
+     "kept_components": 1,
+     "dropped_components": 10,
+     "predict_ms": 11.9
+    },
+    "_timing": {
+     "embed_ms": 78.9
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000016958.jpg#0",
+   "image": "000000016958.jpg",
+   "label": "vase",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     273.9,
+     69.1,
+     313.2,
+     150.8
+    ],
+    "M0": [
+     276.5,
+     85.6,
+     307.9,
+     141.9
+    ],
+    "M1": [
+     278.9,
+     87.9,
+     306.9,
+     139.7
+    ],
+    "H": [
+     278.9,
+     87.9,
+     306.9,
+     139.7
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      273.9,
+      69.1,
+      313.2,
+      150.8
+     ],
+     "sam_box": [
+      279.0,
+      87.0,
+      308.0,
+      140.0
+     ],
+     "score": 0.885,
+     "area": 1162,
+     "kept_components": 1,
+     "dropped_components": 3,
+     "predict_ms": 14.2
+    },
+    "M0": {
+     "prompt": [
+      276.5,
+      85.6,
+      307.9,
+      141.9
+     ],
+     "sam_box": [
+      279.0,
+      88.0,
+      307.0,
+      139.0
+     ],
+     "score": 0.9288,
+     "area": 1070,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 12.9
+    },
+    "M1": {
+     "prompt": [
+      278.9,
+      87.9,
+      306.9,
+      139.7
+     ],
+     "sam_box": [
+      279.0,
+      88.0,
+      307.0,
+      139.0
+     ],
+     "score": 0.9293,
+     "area": 1045,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 11.6
+    },
+    "H": {
+     "prompt": [
+      278.9,
+      87.9,
+      306.9,
+      139.7
+     ],
+     "sam_box": [
+      279.0,
+      88.0,
+      307.0,
+      139.0
+     ],
+     "score": 0.9293,
+     "area": 1045,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 9.1
+    },
+    "_timing": {
+     "embed_ms": 77.1
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000017959.jpg#0",
+   "image": "000000017959.jpg",
+   "label": "person",
+   "r1_action": "keep",
+   "prompts": {
+    "INPUT": [
+     123.0,
+     340.4,
+     145.7,
+     403.9
+    ],
+    "M0": [
+     123.0,
+     340.4,
+     145.7,
+     403.9
+    ],
+    "M1": [
+     123.8,
+     341.4,
+     143.7,
+     403.6
+    ],
+    "H": [
+     123.0,
+     340.4,
+     145.7,
+     403.9
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      123.0,
+      340.4,
+      145.7,
+      403.9
+     ],
+     "sam_box": [
+      124.0,
+      343.0,
+      143.0,
+      404.0
+     ],
+     "score": 0.8558,
+     "area": 642,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 12.8
+    },
+    "M0": {
+     "prompt": [
+      123.0,
+      340.4,
+      145.7,
+      403.9
+     ],
+     "sam_box": [
+      124.0,
+      343.0,
+      143.0,
+      404.0
+     ],
+     "score": 0.8558,
+     "area": 642,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.4
+    },
+    "M1": {
+     "prompt": [
+      123.8,
+      341.4,
+      143.7,
+      403.6
+     ],
+     "sam_box": [
+      124.0,
+      343.0,
+      142.0,
+      403.0
+     ],
+     "score": 0.8643,
+     "area": 593,
+     "kept_components": 1,
+     "dropped_components": 4,
+     "predict_ms": 12.6
+    },
+    "H": {
+     "prompt": [
+      123.0,
+      340.4,
+      145.7,
+      403.9
+     ],
+     "sam_box": [
+      124.0,
+      343.0,
+      143.0,
+      404.0
+     ],
+     "score": 0.8558,
+     "area": 642,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 8.4
+    },
+    "_timing": {
+     "embed_ms": 75.1
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000018519.jpg#0",
+   "image": "000000018519.jpg",
+   "label": "person",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     70.5,
+     179.5,
+     391.4,
+     453.5
+    ],
+    "M0": [
+     118.0,
+     219.0,
+     369.4,
+     403.7
+    ],
+    "M1": [
+     123.4,
+     226.6,
+     366.6,
+     397.4
+    ],
+    "H": [
+     123.4,
+     226.6,
+     366.6,
+     397.4
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      70.5,
+      179.5,
+      391.4,
+      453.5
+     ],
+     "sam_box": [
+      107.0,
+      218.0,
+      380.0,
+      427.0
+     ],
+     "score": 0.4992,
+     "area": 5397,
+     "kept_components": 9,
+     "dropped_components": 211,
+     "predict_ms": 14.0
+    },
+    "M0": {
+     "prompt": [
+      118.0,
+      219.0,
+      369.4,
+      403.7
+     ],
+     "sam_box": [
+      124.0,
+      227.0,
+      367.0,
+      398.0
+     ],
+     "score": 0.9687,
+     "area": 17264,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 13.9
+    },
+    "M1": {
+     "prompt": [
+      123.4,
+      226.6,
+      366.6,
+      397.4
+     ],
+     "sam_box": [
+      124.0,
+      227.0,
+      366.0,
+      398.0
+     ],
+     "score": 0.969,
+     "area": 17232,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 13.4
+    },
+    "H": {
+     "prompt": [
+      123.4,
+      226.6,
+      366.6,
+      397.4
+     ],
+     "sam_box": [
+      124.0,
+      227.0,
+      366.0,
+      398.0
+     ],
+     "score": 0.969,
+     "area": 17232,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 10.2
+    },
+    "_timing": {
+     "embed_ms": 78.8
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000020059.jpg#0",
+   "image": "000000020059.jpg",
+   "label": "zebra",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     79.0,
+     183.0,
+     244.2,
+     335.9
+    ],
+    "M0": [
+     105.6,
+     195.6,
+     219.1,
+     311.8
+    ],
+    "M1": [
+     109.9,
+     200.1,
+     216.9,
+     306.1
+    ],
+    "H": [
+     109.9,
+     200.1,
+     216.9,
+     306.1
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      79.0,
+      183.0,
+      244.2,
+      335.9
+     ],
+     "sam_box": [
+      109.0,
+      200.0,
+      213.0,
+      307.0
+     ],
+     "score": 0.9285,
+     "area": 7082,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 12.8
+    },
+    "M0": {
+     "prompt": [
+      105.6,
+      195.6,
+      219.1,
+      311.8
+     ],
+     "sam_box": [
+      109.0,
+      200.0,
+      211.0,
+      307.0
+     ],
+     "score": 0.9622,
+     "area": 6844,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.6
+    },
+    "M1": {
+     "prompt": [
+      109.9,
+      200.1,
+      216.9,
+      306.1
+     ],
+     "sam_box": [
+      109.0,
+      200.0,
+      211.0,
+      307.0
+     ],
+     "score": 0.9626,
+     "area": 6846,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 8.7
+    },
+    "H": {
+     "prompt": [
+      109.9,
+      200.1,
+      216.9,
+      306.1
+     ],
+     "sam_box": [
+      109.0,
+      200.0,
+      211.0,
+      307.0
+     ],
+     "score": 0.9626,
+     "area": 6846,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 8.9
+    },
+    "_timing": {
+     "embed_ms": 77.0
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000023751.jpg#0",
+   "image": "000000023751.jpg",
+   "label": "kite",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     187.6,
+     111.8,
+     290.0,
+     169.5
+    ],
+    "M0": [
+     175.0,
+     109.8,
+     291.5,
+     186.9
+    ],
+    "M1": [
+     176.3,
+     112.7,
+     289.7,
+     185.2
+    ],
+    "H": [
+     177.0,
+     109.8,
+     289.0,
+     185.4
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      187.6,
+      111.8,
+      290.0,
+      169.5
+     ],
+     "sam_box": [
+      195.0,
+      113.0,
+      290.0,
+      156.0
+     ],
+     "score": 0.9354,
+     "area": 2585,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.6
+    },
+    "M0": {
+     "prompt": [
+      175.0,
+      109.8,
+      291.5,
+      186.9
+     ],
+     "sam_box": [
+      186.0,
+      113.0,
+      290.0,
+      184.0
+     ],
+     "score": 0.9233,
+     "area": 2750,
+     "kept_components": 2,
+     "dropped_components": 1,
+     "predict_ms": 14.4
+    },
+    "M1": {
+     "prompt": [
+      176.3,
+      112.7,
+      289.7,
+      185.2
+     ],
+     "sam_box": [
+      186.0,
+      113.0,
+      290.0,
+      184.0
+     ],
+     "score": 0.9235,
+     "area": 2742,
+     "kept_components": 2,
+     "dropped_components": 1,
+     "predict_ms": 8.1
+    },
+    "H": {
+     "prompt": [
+      177.0,
+      109.8,
+      289.0,
+      185.4
+     ],
+     "sam_box": [
+      186.0,
+      113.0,
+      290.0,
+      184.0
+     ],
+     "score": 0.924,
+     "area": 2742,
+     "kept_components": 2,
+     "dropped_components": 1,
+     "predict_ms": 12.6
+    },
+    "_timing": {
+     "embed_ms": 77.2
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000025424.jpg#0",
+   "image": "000000025424.jpg",
+   "label": "tennis racket",
+   "r1_action": "keep",
+   "prompts": {
+    "INPUT": [
+     290.8,
+     124.5,
+     411.1,
+     273.2
+    ],
+    "M0": [
+     290.8,
+     124.5,
+     411.1,
+     273.2
+    ],
+    "M1": [
+     292.5,
+     128.8,
+     410.3,
+     272.8
+    ],
+    "H": [
+     290.8,
+     124.5,
+     411.1,
+     273.2
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      290.8,
+      124.5,
+      411.1,
+      273.2
+     ],
+     "sam_box": [
+      307.0,
+      131.0,
+      410.0,
+      254.0
+     ],
+     "score": 0.9574,
+     "area": 4700,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 12.7
+    },
+    "M0": {
+     "prompt": [
+      290.8,
+      124.5,
+      411.1,
+      273.2
+     ],
+     "sam_box": [
+      307.0,
+      131.0,
+      410.0,
+      254.0
+     ],
+     "score": 0.9574,
+     "area": 4700,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 13.2
+    },
+    "M1": {
+     "prompt": [
+      292.5,
+      128.8,
+      410.3,
+      272.8
+     ],
+     "sam_box": [
+      307.0,
+      131.0,
+      410.0,
+      254.0
+     ],
+     "score": 0.9572,
+     "area": 4655,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 13.8
+    },
+    "H": {
+     "prompt": [
+      290.8,
+      124.5,
+      411.1,
+      273.2
+     ],
+     "sam_box": [
+      307.0,
+      131.0,
+      410.0,
+      254.0
+     ],
+     "score": 0.9574,
+     "area": 4700,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 10.5
+    },
+    "_timing": {
+     "embed_ms": 78.3
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000025603.jpg#0",
+   "image": "000000025603.jpg",
+   "label": "chair",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     401.0,
+     151.1,
+     434.7,
+     283.3
+    ],
+    "M0": [
+     401.0,
+     149.2,
+     445.6,
+     274.2
+    ],
+    "M1": [
+     408.0,
+     150.0,
+     444.0,
+     268.0
+    ],
+    "H": [
+     401.8,
+     149.3,
+     444.6,
+     271.8
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      401.0,
+      151.1,
+      434.7,
+      283.3
+     ],
+     "sam_box": [
+      402.0,
+      151.0,
+      437.0,
+      276.0
+     ],
+     "score": 0.8694,
+     "area": 2350,
+     "kept_components": 2,
+     "dropped_components": 2,
+     "predict_ms": 12.8
+    },
+    "M0": {
+     "prompt": [
+      401.0,
+      149.2,
+      445.6,
+      274.2
+     ],
+     "sam_box": [
+      403.0,
+      151.0,
+      444.0,
+      277.0
+     ],
+     "score": 0.8919,
+     "area": 3353,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 14.7
+    },
+    "M1": {
+     "prompt": [
+      408.0,
+      150.0,
+      444.0,
+      268.0
+     ],
+     "sam_box": [
+      404.0,
+      151.0,
+      444.0,
+      271.0
+     ],
+     "score": 0.8949,
+     "area": 3205,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.0
+    },
+    "H": {
+     "prompt": [
+      401.8,
+      149.3,
+      444.6,
+      271.8
+     ],
+     "sam_box": [
+      403.0,
+      151.0,
+      444.0,
+      277.0
+     ],
+     "score": 0.8997,
+     "area": 3317,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 8.1
+    },
+    "_timing": {
+     "embed_ms": 77.7
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000025986.jpg#0",
+   "image": "000000025986.jpg",
+   "label": "cup",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     354.7,
+     170.4,
+     469.6,
+     349.1
+    ],
+    "M0": [
+     369.1,
+     197.1,
+     452.0,
+     305.8
+    ],
+    "M1": [
+     375.3,
+     203.2,
+     443.2,
+     300.6
+    ],
+    "H": [
+     375.3,
+     203.2,
+     443.2,
+     300.6
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      354.7,
+      170.4,
+      469.6,
+      349.1
+     ],
+     "sam_box": [
+      369.0,
+      202.0,
+      452.0,
+      323.0
+     ],
+     "score": 0.8832,
+     "area": 7044,
+     "kept_components": 1,
+     "dropped_components": 2,
+     "predict_ms": 13.1
+    },
+    "M0": {
+     "prompt": [
+      369.1,
+      197.1,
+      452.0,
+      305.8
+     ],
+     "sam_box": [
+      374.0,
+      202.0,
+      448.0,
+      301.0
+     ],
+     "score": 0.9699,
+     "area": 5721,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 12.6
+    },
+    "M1": {
+     "prompt": [
+      375.3,
+      203.2,
+      443.2,
+      300.6
+     ],
+     "sam_box": [
+      375.0,
+      202.0,
+      448.0,
+      301.0
+     ],
+     "score": 0.9708,
+     "area": 5660,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.4
+    },
+    "H": {
+     "prompt": [
+      375.3,
+      203.2,
+      443.2,
+      300.6
+     ],
+     "sam_box": [
+      375.0,
+      202.0,
+      448.0,
+      301.0
+     ],
+     "score": 0.9708,
+     "area": 5660,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 7.8
+    },
+    "_timing": {
+     "embed_ms": 76.4
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000028452.jpg#0",
+   "image": "000000028452.jpg",
+   "label": "bottle",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     287.7,
+     162.8,
+     301.8,
+     241.9
+    ],
+    "M0": [
+     279.3,
+     160.6,
+     309.7,
+     241.9
+    ],
+    "M1": [
+     281.0,
+     162.0,
+     308.3,
+     239.4
+    ],
+    "H": [
+     281.0,
+     162.0,
+     308.3,
+     239.4
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      287.7,
+      162.8,
+      301.8,
+      241.9
+     ],
+     "sam_box": [
+      287.0,
+      164.0,
+      303.0,
+      238.0
+     ],
+     "score": 0.7912,
+     "area": 825,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 14.1
+    },
+    "M0": {
+     "prompt": [
+      279.3,
+      160.6,
+      309.7,
+      241.9
+     ],
+     "sam_box": [
+      281.0,
+      162.0,
+      309.0,
+      240.0
+     ],
+     "score": 0.9578,
+     "area": 1754,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 12.8
+    },
+    "M1": {
+     "prompt": [
+      281.0,
+      162.0,
+      308.3,
+      239.4
+     ],
+     "sam_box": [
+      281.0,
+      162.0,
+      309.0,
+      240.0
+     ],
+     "score": 0.9602,
+     "area": 1745,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 12.7
+    },
+    "H": {
+     "prompt": [
+      281.0,
+      162.0,
+      308.3,
+      239.4
+     ],
+     "sam_box": [
+      281.0,
+      162.0,
+      309.0,
+      240.0
+     ],
+     "score": 0.9602,
+     "area": 1745,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 9.4
+    },
+    "_timing": {
+     "embed_ms": 78.9
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000029640.jpg#0",
+   "image": "000000029640.jpg",
+   "label": "carrot",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     128.8,
+     195.1,
+     189.4,
+     249.8
+    ],
+    "M0": [
+     112.9,
+     184.7,
+     175.0,
+     241.9
+    ],
+    "M1": [
+     114.3,
+     186.3,
+     173.7,
+     240.7
+    ],
+    "H": [
+     114.3,
+     186.3,
+     173.7,
+     240.7
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      128.8,
+      195.1,
+      189.4,
+      249.8
+     ],
+     "sam_box": [
+      116.0,
+      187.0,
+      182.0,
+      243.0
+     ],
+     "score": 0.8066,
+     "area": 1373,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.8
+    },
+    "M0": {
+     "prompt": [
+      112.9,
+      184.7,
+      175.0,
+      241.9
+     ],
+     "sam_box": [
+      115.0,
+      186.0,
+      174.0,
+      241.0
+     ],
+     "score": 0.9168,
+     "area": 1376,
+     "kept_components": 1,
+     "dropped_components": 3,
+     "predict_ms": 13.1
+    },
+    "M1": {
+     "prompt": [
+      114.3,
+      186.3,
+      173.7,
+      240.7
+     ],
+     "sam_box": [
+      115.0,
+      187.0,
+      174.0,
+      241.0
+     ],
+     "score": 0.9176,
+     "area": 1367,
+     "kept_components": 1,
+     "dropped_components": 2,
+     "predict_ms": 8.9
+    },
+    "H": {
+     "prompt": [
+      114.3,
+      186.3,
+      173.7,
+      240.7
+     ],
+     "sam_box": [
+      115.0,
+      187.0,
+      174.0,
+      241.0
+     ],
+     "score": 0.9176,
+     "area": 1367,
+     "kept_components": 1,
+     "dropped_components": 2,
+     "predict_ms": 8.8
+    },
+    "_timing": {
+     "embed_ms": 75.8
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000030785.jpg#0",
+   "image": "000000030785.jpg",
+   "label": "broccoli",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     416.4,
+     181.8,
+     522.5,
+     245.1
+    ],
+    "M0": [
+     413.9,
+     163.0,
+     524.4,
+     236.1
+    ],
+    "M1": [
+     413.7,
+     163.2,
+     524.4,
+     235.8
+    ],
+    "H": [
+     415.8,
+     163.0,
+     522.0,
+     234.7
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      416.4,
+      181.8,
+      522.5,
+      245.1
+     ],
+     "sam_box": [
+      427.0,
+      172.0,
+      530.0,
+      237.0
+     ],
+     "score": 0.8611,
+     "area": 4556,
+     "kept_components": 1,
+     "dropped_components": 2,
+     "predict_ms": 13.7
+    },
+    "M0": {
+     "prompt": [
+      413.9,
+      163.0,
+      524.4,
+      236.1
+     ],
+     "sam_box": [
+      427.0,
+      167.0,
+      530.0,
+      237.0
+     ],
+     "score": 0.9002,
+     "area": 4658,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 12.3
+    },
+    "M1": {
+     "prompt": [
+      413.7,
+      163.2,
+      524.4,
+      235.8
+     ],
+     "sam_box": [
+      427.0,
+      167.0,
+      530.0,
+      237.0
+     ],
+     "score": 0.9002,
+     "area": 4657,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 8.9
+    },
+    "H": {
+     "prompt": [
+      415.8,
+      163.0,
+      522.0,
+      234.7
+     ],
+     "sam_box": [
+      427.0,
+      167.0,
+      529.0,
+      237.0
+     ],
+     "score": 0.8984,
+     "area": 4609,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 8.5
+    },
+    "_timing": {
+     "embed_ms": 77.2
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000032735.jpg#0",
+   "image": "000000032735.jpg",
+   "label": "skis",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     74.9,
+     0.0,
+     379.1,
+     266.5
+    ],
+    "M0": [
+     120.8,
+     4.3,
+     342.8,
+     222.0
+    ],
+    "M1": [
+     126.8,
+     12.4,
+     334.4,
+     216.5
+    ],
+    "H": [
+     126.8,
+     12.4,
+     334.4,
+     216.5
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      74.9,
+      0.0,
+      379.1,
+      266.5
+     ],
+     "sam_box": [
+      86.0,
+      13.0,
+      334.0,
+      218.0
+     ],
+     "score": 0.8396,
+     "area": 12326,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 13.2
+    },
+    "M0": {
+     "prompt": [
+      120.8,
+      4.3,
+      342.8,
+      222.0
+     ],
+     "sam_box": [
+      128.0,
+      13.0,
+      334.0,
+      217.0
+     ],
+     "score": 0.9221,
+     "area": 11474,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 14.2
+    },
+    "M1": {
+     "prompt": [
+      126.8,
+      12.4,
+      334.4,
+      216.5
+     ],
+     "sam_box": [
+      128.0,
+      13.0,
+      334.0,
+      216.0
+     ],
+     "score": 0.9316,
+     "area": 11352,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 11.6
+    },
+    "H": {
+     "prompt": [
+      126.8,
+      12.4,
+      334.4,
+      216.5
+     ],
+     "sam_box": [
+      128.0,
+      13.0,
+      334.0,
+      216.0
+     ],
+     "score": 0.9316,
+     "area": 11352,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 12.8
+    },
+    "_timing": {
+     "embed_ms": 76.9
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000039914.jpg#0",
+   "image": "000000039914.jpg",
+   "label": "kite",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     285.0,
+     245.8,
+     454.7,
+     367.2
+    ],
+    "M0": [
+     250.4,
+     268.9,
+     427.2,
+     394.0
+    ],
+    "M1": [
+     253.6,
+     272.1,
+     423.4,
+     392.3
+    ],
+    "H": [
+     253.6,
+     272.1,
+     423.4,
+     392.3
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      285.0,
+      245.8,
+      454.7,
+      367.2
+     ],
+     "sam_box": [
+      295.0,
+      238.0,
+      422.0,
+      387.0
+     ],
+     "score": 0.8574,
+     "area": 5340,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 12.7
+    },
+    "M0": {
+     "prompt": [
+      250.4,
+      268.9,
+      427.2,
+      394.0
+     ],
+     "sam_box": [
+      255.0,
+      277.0,
+      422.0,
+      391.0
+     ],
+     "score": 0.8363,
+     "area": 5467,
+     "kept_components": 2,
+     "dropped_components": 2,
+     "predict_ms": 12.1
+    },
+    "M1": {
+     "prompt": [
+      253.6,
+      272.1,
+      423.4,
+      392.3
+     ],
+     "sam_box": [
+      255.0,
+      278.0,
+      422.0,
+      391.0
+     ],
+     "score": 0.8407,
+     "area": 5389,
+     "kept_components": 2,
+     "dropped_components": 1,
+     "predict_ms": 13.8
+    },
+    "H": {
+     "prompt": [
+      253.6,
+      272.1,
+      423.4,
+      392.3
+     ],
+     "sam_box": [
+      255.0,
+      278.0,
+      422.0,
+      391.0
+     ],
+     "score": 0.8407,
+     "area": 5389,
+     "kept_components": 2,
+     "dropped_components": 1,
+     "predict_ms": 10.0
+    },
+    "_timing": {
+     "embed_ms": 76.5
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000042528.jpg#0",
+   "image": "000000042528.jpg",
+   "label": "cell phone",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     413.8,
+     183.4,
+     503.9,
+     416.2
+    ],
+    "M0": [
+     413.1,
+     181.0,
+     535.8,
+     415.3
+    ],
+    "M1": [
+     415.0,
+     184.1,
+     531.2,
+     409.1
+    ],
+    "H": [
+     415.0,
+     184.1,
+     531.2,
+     409.1
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      413.8,
+      183.4,
+      503.9,
+      416.2
+     ],
+     "sam_box": [
+      415.0,
+      185.0,
+      525.0,
+      413.0
+     ],
+     "score": 0.9183,
+     "area": 14201,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 12.6
+    },
+    "M0": {
+     "prompt": [
+      413.1,
+      181.0,
+      535.8,
+      415.3
+     ],
+     "sam_box": [
+      414.0,
+      184.0,
+      532.0,
+      417.0
+     ],
+     "score": 0.9739,
+     "area": 16289,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 14.8
+    },
+    "M1": {
+     "prompt": [
+      415.0,
+      184.1,
+      531.2,
+      409.1
+     ],
+     "sam_box": [
+      414.0,
+      184.0,
+      532.0,
+      415.0
+     ],
+     "score": 0.9714,
+     "area": 16167,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 12.2
+    },
+    "H": {
+     "prompt": [
+      415.0,
+      184.1,
+      531.2,
+      409.1
+     ],
+     "sam_box": [
+      414.0,
+      184.0,
+      532.0,
+      415.0
+     ],
+     "score": 0.9714,
+     "area": 16167,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 8.2
+    },
+    "_timing": {
+     "embed_ms": 77.4
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000042628.jpg#0",
+   "image": "000000042628.jpg",
+   "label": "handbag",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     527.1,
+     5.4,
+     555.4,
+     56.9
+    ],
+    "M0": [
+     530.3,
+     16.4,
+     551.7,
+     51.7
+    ],
+    "M1": [
+     531.5,
+     23.6,
+     551.1,
+     50.2
+    ],
+    "H": [
+     530.7,
+     16.4,
+     551.2,
+     51.0
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      527.1,
+      5.4,
+      555.4,
+      56.9
+     ],
+     "sam_box": [
+      525.0,
+      0.0,
+      557.0,
+      51.0
+     ],
+     "score": 0.6771,
+     "area": 653,
+     "kept_components": 1,
+     "dropped_components": 2,
+     "predict_ms": 13.6
+    },
+    "M0": {
+     "prompt": [
+      530.3,
+      16.4,
+      551.7,
+      51.7
+     ],
+     "sam_box": [
+      531.0,
+      16.0,
+      551.0,
+      51.0
+     ],
+     "score": 0.8507,
+     "area": 387,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 11.3
+    },
+    "M1": {
+     "prompt": [
+      531.5,
+      23.6,
+      551.1,
+      50.2
+     ],
+     "sam_box": [
+      531.0,
+      30.0,
+      551.0,
+      50.0
+     ],
+     "score": 0.9031,
+     "area": 302,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 12.2
+    },
+    "H": {
+     "prompt": [
+      530.7,
+      16.4,
+      551.2,
+      51.0
+     ],
+     "sam_box": [
+      531.0,
+      30.0,
+      551.0,
+      51.0
+     ],
+     "score": 0.8673,
+     "area": 312,
+     "kept_components": 1,
+     "dropped_components": 2,
+     "predict_ms": 8.0
+    },
+    "_timing": {
+     "embed_ms": 76.9
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000047571.jpg#0",
+   "image": "000000047571.jpg",
+   "label": "horse",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     250.1,
+     123.6,
+     524.8,
+     317.7
+    ],
+    "M0": [
+     295.6,
+     150.6,
+     590.4,
+     366.2
+    ],
+    "M1": [
+     303.9,
+     155.2,
+     582.4,
+     360.5
+    ],
+    "H": [
+     303.9,
+     155.2,
+     582.4,
+     360.5
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      250.1,
+      123.6,
+      524.8,
+      317.7
+     ],
+     "sam_box": [
+      260.0,
+      130.0,
+      533.0,
+      191.0
+     ],
+     "score": 0.6006,
+     "area": 4852,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 13.6
+    },
+    "M0": {
+     "prompt": [
+      295.6,
+      150.6,
+      590.4,
+      366.2
+     ],
+     "sam_box": [
+      305.0,
+      160.0,
+      582.0,
+      361.0
+     ],
+     "score": 0.9354,
+     "area": 24663,
+     "kept_components": 1,
+     "dropped_components": 2,
+     "predict_ms": 13.9
+    },
+    "M1": {
+     "prompt": [
+      303.9,
+      155.2,
+      582.4,
+      360.5
+     ],
+     "sam_box": [
+      305.0,
+      160.0,
+      582.0,
+      361.0
+     ],
+     "score": 0.9383,
+     "area": 24625,
+     "kept_components": 1,
+     "dropped_components": 2,
+     "predict_ms": 12.4
+    },
+    "H": {
+     "prompt": [
+      303.9,
+      155.2,
+      582.4,
+      360.5
+     ],
+     "sam_box": [
+      305.0,
+      160.0,
+      582.0,
+      361.0
+     ],
+     "score": 0.9383,
+     "area": 24625,
+     "kept_components": 1,
+     "dropped_components": 2,
+     "predict_ms": 8.8
+    },
+    "_timing": {
+     "embed_ms": 79.2
+    }
+   }
+  },
+  {
+   "set": "heldout",
+   "box_id": "in0/000000054593.jpg#0",
+   "image": "000000054593.jpg",
+   "label": "person",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     3.0,
+     140.5,
+     88.8,
+     329.7
+    ],
+    "M0": [
+     0.0,
+     135.5,
+     112.1,
+     329.4
+    ],
+    "M1": [
+     0.0,
+     140.6,
+     108.5,
+     323.5
+    ],
+    "H": [
+     2.0,
+     135.6,
+     109.7,
+     325.7
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      3.0,
+      140.5,
+      88.8,
+      329.7
+     ],
+     "sam_box": [
+      0.0,
+      142.0,
+      98.0,
+      324.0
+     ],
+     "score": 0.8948,
+     "area": 7477,
+     "kept_components": 1,
+     "dropped_components": 9,
+     "predict_ms": 12.7
+    },
+    "M0": {
+     "prompt": [
+      0.0,
+      135.5,
+      112.1,
+      329.4
+     ],
+     "sam_box": [
+      0.0,
+      141.0,
+      108.0,
+      324.0
+     ],
+     "score": 0.9589,
+     "area": 9288,
+     "kept_components": 1,
+     "dropped_components": 3,
+     "predict_ms": 13.1
+    },
+    "M1": {
+     "prompt": [
+      0.0,
+      140.6,
+      108.5,
+      323.5
+     ],
+     "sam_box": [
+      0.0,
+      141.0,
+      108.0,
+      324.0
+     ],
+     "score": 0.9625,
+     "area": 9287,
+     "kept_components": 1,
+     "dropped_components": 3,
+     "predict_ms": 10.1
+    },
+    "H": {
+     "prompt": [
+      2.0,
+      135.6,
+      109.7,
+      325.7
+     ],
+     "sam_box": [
+      0.0,
+      141.0,
+      108.0,
+      324.0
+     ],
+     "score": 0.961,
+     "area": 9285,
+     "kept_components": 1,
+     "dropped_components": 3,
+     "predict_ms": 8.4
+    },
+    "_timing": {
+     "embed_ms": 77.9
+    }
+   }
+  },
+  {
+   "set": "heldout2",
+   "box_id": "in0/000000006040.jpg#0",
+   "image": "000000006040.jpg",
+   "label": "person",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     259.4,
+     192.8,
+     283.7,
+     228.3
+    ],
+    "M0": [
+     260.7,
+     192.3,
+     280.6,
+     223.0
+    ],
+    "M1": [
+     261.7,
+     193.8,
+     278.8,
+     222.2
+    ],
+    "H": [
+     261.0,
+     192.3,
+     280.2,
+     222.4
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      259.4,
+      192.8,
+      283.7,
+      228.3
+     ],
+     "sam_box": [
+      261.0,
+      195.0,
+      281.0,
+      224.0
+     ],
+     "score": 0.8399,
+     "area": 390,
+     "kept_components": 2,
+     "dropped_components": 0,
+     "predict_ms": 11.1
+    },
+    "M0": {
+     "prompt": [
+      260.7,
+      192.3,
+      280.6,
+      223.0
+     ],
+     "sam_box": [
+      262.0,
+      197.0,
+      281.0,
+      224.0
+     ],
+     "score": 0.8216,
+     "area": 345,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 14.3
+    },
+    "M1": {
+     "prompt": [
+      261.7,
+      193.8,
+      278.8,
+      222.2
+     ],
+     "sam_box": [
+      262.0,
+      197.0,
+      280.0,
+      223.0
+     ],
+     "score": 0.8066,
+     "area": 284,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 8.6
+    },
+    "H": {
+     "prompt": [
+      261.0,
+      192.3,
+      280.2,
+      222.4
+     ],
+     "sam_box": [
+      262.0,
+      197.0,
+      281.0,
+      223.0
+     ],
+     "score": 0.8184,
+     "area": 312,
+     "kept_components": 1,
+     "dropped_components": 2,
+     "predict_ms": 7.8
+    },
+    "_timing": {
+     "embed_ms": 78.0
+    }
+   }
+  },
+  {
+   "set": "heldout2",
+   "box_id": "in0/000000009590.jpg#0",
+   "image": "000000009590.jpg",
+   "label": "clock",
+   "r1_action": "keep",
+   "prompts": {
+    "INPUT": [
+     178.8,
+     97.8,
+     199.3,
+     123.8
+    ],
+    "M0": [
+     178.8,
+     97.8,
+     199.3,
+     123.8
+    ],
+    "M1": [
+     178.7,
+     98.2,
+     199.1,
+     123.6
+    ],
+    "H": [
+     178.8,
+     97.8,
+     199.3,
+     123.8
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      178.8,
+      97.8,
+      199.3,
+      123.8
+     ],
+     "sam_box": [
+      176.0,
+      96.0,
+      200.0,
+      126.0
+     ],
+     "score": 0.9214,
+     "area": 566,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.2
+    },
+    "M0": {
+     "prompt": [
+      178.8,
+      97.8,
+      199.3,
+      123.8
+     ],
+     "sam_box": [
+      176.0,
+      96.0,
+      200.0,
+      126.0
+     ],
+     "score": 0.9214,
+     "area": 566,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.8
+    },
+    "M1": {
+     "prompt": [
+      178.7,
+      98.2,
+      199.1,
+      123.6
+     ],
+     "sam_box": [
+      177.0,
+      96.0,
+      200.0,
+      126.0
+     ],
+     "score": 0.92,
+     "area": 557,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 8.5
+    },
+    "H": {
+     "prompt": [
+      178.8,
+      97.8,
+      199.3,
+      123.8
+     ],
+     "sam_box": [
+      176.0,
+      96.0,
+      200.0,
+      126.0
+     ],
+     "score": 0.9214,
+     "area": 566,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 10.1
+    },
+    "_timing": {
+     "embed_ms": 77.1
+    }
+   }
+  },
+  {
+   "set": "heldout2",
+   "box_id": "in0/000000012670.jpg#0",
+   "image": "000000012670.jpg",
+   "label": "teddy bear",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     318.0,
+     212.4,
+     391.2,
+     349.0
+    ],
+    "M0": [
+     301.9,
+     208.2,
+     393.9,
+     348.4
+    ],
+    "M1": [
+     304.3,
+     219.8,
+     390.6,
+     345.2
+    ],
+    "H": [
+     303.5,
+     208.3,
+     391.9,
+     345.7
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      318.0,
+      212.4,
+      391.2,
+      349.0
+     ],
+     "sam_box": [
+      329.0,
+      213.0,
+      389.0,
+      344.0
+     ],
+     "score": 0.9166,
+     "area": 4985,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 12.6
+    },
+    "M0": {
+     "prompt": [
+      301.9,
+      208.2,
+      393.9,
+      348.4
+     ],
+     "sam_box": [
+      328.0,
+      213.0,
+      389.0,
+      344.0
+     ],
+     "score": 0.906,
+     "area": 5090,
+     "kept_components": 1,
+     "dropped_components": 3,
+     "predict_ms": 12.8
+    },
+    "M1": {
+     "prompt": [
+      304.3,
+      219.8,
+      390.6,
+      345.2
+     ],
+     "sam_box": [
+      325.0,
+      214.0,
+      389.0,
+      344.0
+     ],
+     "score": 0.8999,
+     "area": 5047,
+     "kept_components": 1,
+     "dropped_components": 3,
+     "predict_ms": 9.9
+    },
+    "H": {
+     "prompt": [
+      303.5,
+      208.3,
+      391.9,
+      345.7
+     ],
+     "sam_box": [
+      327.0,
+      213.0,
+      389.0,
+      344.0
+     ],
+     "score": 0.9098,
+     "area": 5095,
+     "kept_components": 1,
+     "dropped_components": 3,
+     "predict_ms": 12.2
+    },
+    "_timing": {
+     "embed_ms": 75.9
+    }
+   }
+  },
+  {
+   "set": "heldout2",
+   "box_id": "in0/000000013177.jpg#0",
+   "image": "000000013177.jpg",
+   "label": "bicycle",
+   "r1_action": "keep",
+   "prompts": {
+    "INPUT": [
+     270.0,
+     3.0,
+     381.1,
+     198.6
+    ],
+    "M0": [
+     270.0,
+     3.0,
+     381.1,
+     198.6
+    ],
+    "M1": [
+     270.7,
+     3.1,
+     375.6,
+     200.3
+    ],
+    "H": [
+     270.0,
+     3.0,
+     381.1,
+     198.6
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      270.0,
+      3.0,
+      381.1,
+      198.6
+     ],
+     "sam_box": [
+      270.0,
+      4.0,
+      376.0,
+      202.0
+     ],
+     "score": 0.971,
+     "area": 13647,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.5
+    },
+    "M0": {
+     "prompt": [
+      270.0,
+      3.0,
+      381.1,
+      198.6
+     ],
+     "sam_box": [
+      270.0,
+      4.0,
+      376.0,
+      202.0
+     ],
+     "score": 0.971,
+     "area": 13647,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 12.6
+    },
+    "M1": {
+     "prompt": [
+      270.7,
+      3.1,
+      375.6,
+      200.3
+     ],
+     "sam_box": [
+      270.0,
+      4.0,
+      376.0,
+      202.0
+     ],
+     "score": 0.9715,
+     "area": 13561,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 11.3
+    },
+    "H": {
+     "prompt": [
+      270.0,
+      3.0,
+      381.1,
+      198.6
+     ],
+     "sam_box": [
+      270.0,
+      4.0,
+      376.0,
+      202.0
+     ],
+     "score": 0.971,
+     "area": 13647,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 9.9
+    },
+    "_timing": {
+     "embed_ms": 77.2
+    }
+   }
+  },
+  {
+   "set": "heldout2",
+   "box_id": "in0/000000013923.jpg#0",
+   "image": "000000013923.jpg",
+   "label": "couch",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     0.0,
+     178.9,
+     211.6,
+     349.9
+    ],
+    "M0": [
+     10.2,
+     193.1,
+     183.1,
+     332.1
+    ],
+    "M1": [
+     13.9,
+     201.6,
+     180.1,
+     329.0
+    ],
+    "H": [
+     13.9,
+     201.6,
+     180.1,
+     329.0
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      0.0,
+      178.9,
+      211.6,
+      349.9
+     ],
+     "sam_box": [
+      13.0,
+      199.0,
+      179.0,
+      314.0
+     ],
+     "score": 0.803,
+     "area": 10071,
+     "kept_components": 1,
+     "dropped_components": 19,
+     "predict_ms": 13.7
+    },
+    "M0": {
+     "prompt": [
+      10.2,
+      193.1,
+      183.1,
+      332.1
+     ],
+     "sam_box": [
+      14.0,
+      199.0,
+      179.0,
+      313.0
+     ],
+     "score": 0.8949,
+     "area": 10848,
+     "kept_components": 1,
+     "dropped_components": 5,
+     "predict_ms": 12.9
+    },
+    "M1": {
+     "prompt": [
+      13.9,
+      201.6,
+      180.1,
+      329.0
+     ],
+     "sam_box": [
+      14.0,
+      199.0,
+      179.0,
+      314.0
+     ],
+     "score": 0.9139,
+     "area": 9878,
+     "kept_components": 1,
+     "dropped_components": 5,
+     "predict_ms": 11.9
+    },
+    "H": {
+     "prompt": [
+      13.9,
+      201.6,
+      180.1,
+      329.0
+     ],
+     "sam_box": [
+      14.0,
+      199.0,
+      179.0,
+      314.0
+     ],
+     "score": 0.9139,
+     "area": 9878,
+     "kept_components": 1,
+     "dropped_components": 5,
+     "predict_ms": 9.8
+    },
+    "_timing": {
+     "embed_ms": 77.6
+    }
+   }
+  },
+  {
+   "set": "heldout2",
+   "box_id": "in0/000000014226.jpg#0",
+   "image": "000000014226.jpg",
+   "label": "laptop",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     190.5,
+     258.6,
+     403.6,
+     391.9
+    ],
+    "M0": [
+     215.7,
+     234.5,
+     433.9,
+     370.9
+    ],
+    "M1": [
+     216.3,
+     236.2,
+     432.7,
+     370.6
+    ],
+    "H": [
+     216.3,
+     236.2,
+     432.7,
+     370.6
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      190.5,
+      258.6,
+      403.6,
+      391.9
+     ],
+     "sam_box": [
+      240.0,
+      250.0,
+      421.0,
+      367.0
+     ],
+     "score": 0.8107,
+     "area": 14063,
+     "kept_components": 1,
+     "dropped_components": 15,
+     "predict_ms": 13.9
+    },
+    "M0": {
+     "prompt": [
+      215.7,
+      234.5,
+      433.9,
+      370.9
+     ],
+     "sam_box": [
+      225.0,
+      238.0,
+      426.0,
+      369.0
+     ],
+     "score": 0.9144,
+     "area": 14818,
+     "kept_components": 1,
+     "dropped_components": 5,
+     "predict_ms": 13.8
+    },
+    "M1": {
+     "prompt": [
+      216.3,
+      236.2,
+      432.7,
+      370.6
+     ],
+     "sam_box": [
+      225.0,
+      239.0,
+      426.0,
+      369.0
+     ],
+     "score": 0.9178,
+     "area": 14792,
+     "kept_components": 1,
+     "dropped_components": 3,
+     "predict_ms": 14.5
+    },
+    "H": {
+     "prompt": [
+      216.3,
+      236.2,
+      432.7,
+      370.6
+     ],
+     "sam_box": [
+      225.0,
+      239.0,
+      426.0,
+      369.0
+     ],
+     "score": 0.9178,
+     "area": 14792,
+     "kept_components": 1,
+     "dropped_components": 3,
+     "predict_ms": 8.6
+    },
+    "_timing": {
+     "embed_ms": 76.1
+    }
+   }
+  },
+  {
+   "set": "heldout2",
+   "box_id": "in0/000000015272.jpg#0",
+   "image": "000000015272.jpg",
+   "label": "traffic light",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     92.5,
+     38.9,
+     225.0,
+     136.8
+    ],
+    "M0": [
+     53.0,
+     36.0,
+     265.0,
+     139.9
+    ],
+    "M1": [
+     42.4,
+     39.0,
+     276.3,
+     135.6
+    ],
+    "H": [
+     42.4,
+     39.0,
+     276.3,
+     135.6
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      92.5,
+      38.9,
+      225.0,
+      136.8
+     ],
+     "sam_box": [
+      95.0,
+      48.0,
+      230.0,
+      134.0
+     ],
+     "score": 0.6744,
+     "area": 3540,
+     "kept_components": 1,
+     "dropped_components": 11,
+     "predict_ms": 13.6
+    },
+    "M0": {
+     "prompt": [
+      53.0,
+      36.0,
+      265.0,
+      139.9
+     ],
+     "sam_box": [
+      43.0,
+      40.0,
+      275.0,
+      137.0
+     ],
+     "score": 0.9672,
+     "area": 18754,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 12.6
+    },
+    "M1": {
+     "prompt": [
+      42.4,
+      39.0,
+      276.3,
+      135.6
+     ],
+     "sam_box": [
+      41.0,
+      40.0,
+      276.0,
+      137.0
+     ],
+     "score": 0.9745,
+     "area": 19110,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 14.4
+    },
+    "H": {
+     "prompt": [
+      42.4,
+      39.0,
+      276.3,
+      135.6
+     ],
+     "sam_box": [
+      41.0,
+      40.0,
+      276.0,
+      137.0
+     ],
+     "score": 0.9745,
+     "area": 19110,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 7.9
+    },
+    "_timing": {
+     "embed_ms": 75.9
+    }
+   }
+  },
+  {
+   "set": "heldout2",
+   "box_id": "in0/000000018491.jpg#0",
+   "image": "000000018491.jpg",
+   "label": "person",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     301.3,
+     186.2,
+     390.4,
+     283.2
+    ],
+    "M0": [
+     295.9,
+     186.4,
+     404.4,
+     298.1
+    ],
+    "M1": [
+     299.5,
+     190.6,
+     411.4,
+     298.0
+    ],
+    "H": [
+     297.8,
+     186.5,
+     402.0,
+     296.0
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      301.3,
+      186.2,
+      390.4,
+      283.2
+     ],
+     "sam_box": [
+      300.0,
+      190.0,
+      402.0,
+      288.0
+     ],
+     "score": 0.6751,
+     "area": 3522,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 11.9
+    },
+    "M0": {
+     "prompt": [
+      295.9,
+      186.4,
+      404.4,
+      298.1
+     ],
+     "sam_box": [
+      298.0,
+      190.0,
+      410.0,
+      297.0
+     ],
+     "score": 0.8991,
+     "area": 4227,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 13.0
+    },
+    "M1": {
+     "prompt": [
+      299.5,
+      190.6,
+      411.4,
+      298.0
+     ],
+     "sam_box": [
+      298.0,
+      190.0,
+      411.0,
+      297.0
+     ],
+     "score": 0.9003,
+     "area": 4169,
+     "kept_components": 1,
+     "dropped_components": 2,
+     "predict_ms": 12.8
+    },
+    "H": {
+     "prompt": [
+      297.8,
+      186.5,
+      402.0,
+      296.0
+     ],
+     "sam_box": [
+      298.0,
+      190.0,
+      410.0,
+      297.0
+     ],
+     "score": 0.8997,
+     "area": 4193,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 12.3
+    },
+    "_timing": {
+     "embed_ms": 76.6
+    }
+   }
+  },
+  {
+   "set": "heldout2",
+   "box_id": "in0/000000024610.jpg#0",
+   "image": "000000024610.jpg",
+   "label": "laptop",
+   "r1_action": "keep",
+   "prompts": {
+    "INPUT": [
+     24.3,
+     246.8,
+     145.1,
+     320.9
+    ],
+    "M0": [
+     24.3,
+     246.8,
+     145.1,
+     320.9
+    ],
+    "M1": [
+     24.1,
+     247.8,
+     142.8,
+     320.2
+    ],
+    "H": [
+     24.1,
+     247.8,
+     142.8,
+     320.2
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      24.3,
+      246.8,
+      145.1,
+      320.9
+     ],
+     "sam_box": [
+      26.0,
+      246.0,
+      143.0,
+      322.0
+     ],
+     "score": 0.93,
+     "area": 3690,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 12.9
+    },
+    "M0": {
+     "prompt": [
+      24.3,
+      246.8,
+      145.1,
+      320.9
+     ],
+     "sam_box": [
+      26.0,
+      246.0,
+      143.0,
+      322.0
+     ],
+     "score": 0.93,
+     "area": 3690,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 12.0
+    },
+    "M1": {
+     "prompt": [
+      24.1,
+      247.8,
+      142.8,
+      320.2
+     ],
+     "sam_box": [
+      26.0,
+      247.0,
+      143.0,
+      322.0
+     ],
+     "score": 0.9273,
+     "area": 3682,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 9.5
+    },
+    "H": {
+     "prompt": [
+      24.1,
+      247.8,
+      142.8,
+      320.2
+     ],
+     "sam_box": [
+      26.0,
+      247.0,
+      143.0,
+      322.0
+     ],
+     "score": 0.9273,
+     "area": 3682,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 8.5
+    },
+    "_timing": {
+     "embed_ms": 77.5
+    }
+   }
+  },
+  {
+   "set": "heldout2",
+   "box_id": "in0/000000026564.jpg#0",
+   "image": "000000026564.jpg",
+   "label": "bottle",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     541.9,
+     204.3,
+     624.7,
+     373.6
+    ],
+    "M0": [
+     550.6,
+     235.3,
+     610.2,
+     354.5
+    ],
+    "M1": [
+     552.1,
+     240.1,
+     605.6,
+     353.8
+    ],
+    "H": [
+     552.1,
+     240.1,
+     605.6,
+     353.8
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      541.9,
+      204.3,
+      624.7,
+      373.6
+     ],
+     "sam_box": [
+      550.0,
+      238.0,
+      630.0,
+      354.0
+     ],
+     "score": 0.9111,
+     "area": 5555,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 12.9
+    },
+    "M0": {
+     "prompt": [
+      550.6,
+      235.3,
+      610.2,
+      354.5
+     ],
+     "sam_box": [
+      552.0,
+      238.0,
+      608.0,
+      353.0
+     ],
+     "score": 0.9556,
+     "area": 5077,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 12.8
+    },
+    "M1": {
+     "prompt": [
+      552.1,
+      240.1,
+      605.6,
+      353.8
+     ],
+     "sam_box": [
+      552.0,
+      238.0,
+      608.0,
+      353.0
+     ],
+     "score": 0.9544,
+     "area": 5063,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 9.6
+    },
+    "H": {
+     "prompt": [
+      552.1,
+      240.1,
+      605.6,
+      353.8
+     ],
+     "sam_box": [
+      552.0,
+      238.0,
+      608.0,
+      353.0
+     ],
+     "score": 0.9544,
+     "area": 5063,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 9.1
+    },
+    "_timing": {
+     "embed_ms": 77.0
+    }
+   }
+  },
+  {
+   "set": "heldout2",
+   "box_id": "in0/000000031093.jpg#0",
+   "image": "000000031093.jpg",
+   "label": "person",
+   "r1_action": "keep",
+   "prompts": {
+    "INPUT": [
+     549.8,
+     17.7,
+     579.5,
+     46.4
+    ],
+    "M0": [
+     549.8,
+     17.7,
+     579.5,
+     46.4
+    ],
+    "M1": [
+     549.9,
+     17.8,
+     579.6,
+     46.4
+    ],
+    "H": [
+     549.8,
+     17.7,
+     579.5,
+     46.4
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      549.8,
+      17.7,
+      579.5,
+      46.4
+     ],
+     "sam_box": [
+      552.0,
+      14.0,
+      580.0,
+      46.0
+     ],
+     "score": 0.8086,
+     "area": 659,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.4
+    },
+    "M0": {
+     "prompt": [
+      549.8,
+      17.7,
+      579.5,
+      46.4
+     ],
+     "sam_box": [
+      552.0,
+      14.0,
+      580.0,
+      46.0
+     ],
+     "score": 0.8086,
+     "area": 659,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.6
+    },
+    "M1": {
+     "prompt": [
+      549.9,
+      17.8,
+      579.6,
+      46.4
+     ],
+     "sam_box": [
+      552.0,
+      15.0,
+      580.0,
+      46.0
+     ],
+     "score": 0.8064,
+     "area": 656,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 8.4
+    },
+    "H": {
+     "prompt": [
+      549.8,
+      17.7,
+      579.5,
+      46.4
+     ],
+     "sam_box": [
+      552.0,
+      14.0,
+      580.0,
+      46.0
+     ],
+     "score": 0.8086,
+     "area": 659,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 8.3
+    },
+    "_timing": {
+     "embed_ms": 76.8
+    }
+   }
+  },
+  {
+   "set": "heldout2",
+   "box_id": "in0/000000031322.jpg#0",
+   "image": "000000031322.jpg",
+   "label": "boat",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     321.2,
+     57.9,
+     420.4,
+     86.8
+    ],
+    "M0": [
+     319.6,
+     44.5,
+     438.9,
+     92.2
+    ],
+    "M1": [
+     320.3,
+     48.7,
+     438.7,
+     88.8
+    ],
+    "H": [
+     320.3,
+     48.7,
+     438.7,
+     88.8
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      321.2,
+      57.9,
+      420.4,
+      86.8
+     ],
+     "sam_box": [
+      321.0,
+      62.0,
+      420.0,
+      87.0
+     ],
+     "score": 0.8873,
+     "area": 1710,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 14.0
+    },
+    "M0": {
+     "prompt": [
+      319.6,
+      44.5,
+      438.9,
+      92.2
+     ],
+     "sam_box": [
+      321.0,
+      52.0,
+      424.0,
+      88.0
+     ],
+     "score": 0.7753,
+     "area": 2427,
+     "kept_components": 1,
+     "dropped_components": 2,
+     "predict_ms": 13.3
+    },
+    "M1": {
+     "prompt": [
+      320.3,
+      48.7,
+      438.7,
+      88.8
+     ],
+     "sam_box": [
+      321.0,
+      52.0,
+      421.0,
+      87.0
+     ],
+     "score": 0.7617,
+     "area": 2290,
+     "kept_components": 1,
+     "dropped_components": 4,
+     "predict_ms": 8.7
+    },
+    "H": {
+     "prompt": [
+      320.3,
+      48.7,
+      438.7,
+      88.8
+     ],
+     "sam_box": [
+      321.0,
+      52.0,
+      421.0,
+      87.0
+     ],
+     "score": 0.7617,
+     "area": 2290,
+     "kept_components": 1,
+     "dropped_components": 4,
+     "predict_ms": 10.4
+    },
+    "_timing": {
+     "embed_ms": 77.1
+    }
+   }
+  },
+  {
+   "set": "heldout2",
+   "box_id": "in0/000000033221.jpg#0",
+   "image": "000000033221.jpg",
+   "label": "truck",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     116.0,
+     139.6,
+     206.5,
+     199.3
+    ],
+    "M0": [
+     109.3,
+     146.3,
+     191.9,
+     191.2
+    ],
+    "M1": [
+     112.7,
+     149.2,
+     189.3,
+     188.8
+    ],
+    "H": [
+     110.7,
+     146.3,
+     190.1,
+     190.3
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      116.0,
+      139.6,
+      206.5,
+      199.3
+     ],
+     "sam_box": [
+      122.0,
+      136.0,
+      202.0,
+      189.0
+     ],
+     "score": 0.6618,
+     "area": 1985,
+     "kept_components": 3,
+     "dropped_components": 6,
+     "predict_ms": 12.1
+    },
+    "M0": {
+     "prompt": [
+      109.3,
+      146.3,
+      191.9,
+      191.2
+     ],
+     "sam_box": [
+      122.0,
+      148.0,
+      192.0,
+      188.0
+     ],
+     "score": 0.7921,
+     "area": 1363,
+     "kept_components": 2,
+     "dropped_components": 1,
+     "predict_ms": 13.7
+    },
+    "M1": {
+     "prompt": [
+      112.7,
+      149.2,
+      189.3,
+      188.8
+     ],
+     "sam_box": [
+      122.0,
+      148.0,
+      191.0,
+      188.0
+     ],
+     "score": 0.8056,
+     "area": 1309,
+     "kept_components": 3,
+     "dropped_components": 1,
+     "predict_ms": 7.7
+    },
+    "H": {
+     "prompt": [
+      110.7,
+      146.3,
+      190.1,
+      190.3
+     ],
+     "sam_box": [
+      122.0,
+      148.0,
+      191.0,
+      188.0
+     ],
+     "score": 0.7976,
+     "area": 1341,
+     "kept_components": 3,
+     "dropped_components": 1,
+     "predict_ms": 11.5
+    },
+    "_timing": {
+     "embed_ms": 77.0
+    }
+   }
+  },
+  {
+   "set": "heldout2",
+   "box_id": "in0/000000038118.jpg#0",
+   "image": "000000038118.jpg",
+   "label": "person",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     138.0,
+     242.3,
+     225.3,
+     369.9
+    ],
+    "M0": [
+     124.9,
+     218.3,
+     216.7,
+     365.2
+    ],
+    "M1": [
+     125.8,
+     221.0,
+     214.0,
+     359.6
+    ],
+    "H": [
+     125.8,
+     221.0,
+     214.0,
+     359.6
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      138.0,
+      242.3,
+      225.3,
+      369.9
+     ],
+     "sam_box": [
+      125.0,
+      230.0,
+      215.0,
+      371.0
+     ],
+     "score": 0.6816,
+     "area": 5340,
+     "kept_components": 1,
+     "dropped_components": 6,
+     "predict_ms": 12.4
+    },
+    "M0": {
+     "prompt": [
+      124.9,
+      218.3,
+      216.7,
+      365.2
+     ],
+     "sam_box": [
+      115.0,
+      221.0,
+      214.0,
+      358.0
+     ],
+     "score": 0.9069,
+     "area": 5149,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.6
+    },
+    "M1": {
+     "prompt": [
+      125.8,
+      221.0,
+      214.0,
+      359.6
+     ],
+     "sam_box": [
+      115.0,
+      221.0,
+      214.0,
+      352.0
+     ],
+     "score": 0.93,
+     "area": 5034,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 9.6
+    },
+    "H": {
+     "prompt": [
+      125.8,
+      221.0,
+      214.0,
+      359.6
+     ],
+     "sam_box": [
+      115.0,
+      221.0,
+      214.0,
+      352.0
+     ],
+     "score": 0.93,
+     "area": 5034,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 12.1
+    },
+    "_timing": {
+     "embed_ms": 76.2
+    }
+   }
+  },
+  {
+   "set": "heldout2",
+   "box_id": "in0/000000039405.jpg#0",
+   "image": "000000039405.jpg",
+   "label": "person",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     454.6,
+     158.7,
+     487.3,
+     210.7
+    ],
+    "M0": [
+     453.9,
+     155.4,
+     497.9,
+     210.2
+    ],
+    "M1": [
+     454.0,
+     156.6,
+     497.1,
+     208.5
+    ],
+    "H": [
+     454.0,
+     156.6,
+     497.1,
+     208.5
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      454.6,
+      158.7,
+      487.3,
+      210.7
+     ],
+     "sam_box": [
+      454.0,
+      157.0,
+      478.0,
+      209.0
+     ],
+     "score": 0.8523,
+     "area": 657,
+     "kept_components": 1,
+     "dropped_components": 2,
+     "predict_ms": 13.0
+    },
+    "M0": {
+     "prompt": [
+      453.9,
+      155.4,
+      497.9,
+      210.2
+     ],
+     "sam_box": [
+      454.0,
+      157.0,
+      497.0,
+      209.0
+     ],
+     "score": 0.8969,
+     "area": 843,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 14.0
+    },
+    "M1": {
+     "prompt": [
+      454.0,
+      156.6,
+      497.1,
+      208.5
+     ],
+     "sam_box": [
+      454.0,
+      157.0,
+      497.0,
+      209.0
+     ],
+     "score": 0.8972,
+     "area": 843,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 12.0
+    },
+    "H": {
+     "prompt": [
+      454.0,
+      156.6,
+      497.1,
+      208.5
+     ],
+     "sam_box": [
+      454.0,
+      157.0,
+      497.0,
+      209.0
+     ],
+     "score": 0.8972,
+     "area": 843,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 9.4
+    },
+    "_timing": {
+     "embed_ms": 77.2
+    }
+   }
+  },
+  {
+   "set": "heldout2",
+   "box_id": "in0/000000044699.jpg#0",
+   "image": "000000044699.jpg",
+   "label": "sheep",
+   "r1_action": "refine",
+   "prompts": {
+    "INPUT": [
+     444.2,
+     269.4,
+     483.7,
+     331.2
+    ],
+    "M0": [
+     436.8,
+     255.0,
+     476.4,
+     317.3
+    ],
+    "M1": [
+     437.5,
+     258.0,
+     475.5,
+     315.5
+    ],
+    "H": [
+     437.5,
+     258.0,
+     475.5,
+     315.5
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      444.2,
+      269.4,
+      483.7,
+      331.2
+     ],
+     "sam_box": [
+      438.0,
+      263.0,
+      475.0,
+      317.0
+     ],
+     "score": 0.8319,
+     "area": 1342,
+     "kept_components": 1,
+     "dropped_components": 2,
+     "predict_ms": 14.7
+    },
+    "M0": {
+     "prompt": [
+      436.8,
+      255.0,
+      476.4,
+      317.3
+     ],
+     "sam_box": [
+      438.0,
+      256.0,
+      475.0,
+      316.0
+     ],
+     "score": 0.95,
+     "area": 1616,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.6
+    },
+    "M1": {
+     "prompt": [
+      437.5,
+      258.0,
+      475.5,
+      315.5
+     ],
+     "sam_box": [
+      438.0,
+      256.0,
+      475.0,
+      316.0
+     ],
+     "score": 0.9499,
+     "area": 1615,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 14.1
+    },
+    "H": {
+     "prompt": [
+      437.5,
+      258.0,
+      475.5,
+      315.5
+     ],
+     "sam_box": [
+      438.0,
+      256.0,
+      475.0,
+      316.0
+     ],
+     "score": 0.9499,
+     "area": 1615,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 8.3
+    },
+    "_timing": {
+     "embed_ms": 75.3
+    }
+   }
+  },
+  {
+   "set": "v5_demo",
+   "box_id": "in0/000000001000.jpg#0",
+   "image": "000000001000.jpg",
+   "label": "handbag",
+   "mode": "refine",
+   "prompts": {
+    "FINAL": [
+     17.3,
+     273.6,
+     69.4,
+     348.8
+    ],
+    "INPUT": [
+     11.0,
+     185.8,
+     82.0,
+     366.4
+    ]
+   },
+   "results": {
+    "FINAL": {
+     "prompt": [
+      17.3,
+      273.6,
+      69.4,
+      348.8
+     ],
+     "sam_box": [
+      20.0,
+      278.0,
+      64.0,
+      347.0
+     ],
+     "score": 0.9487,
+     "area": 1993,
+     "kept_components": 1,
+     "dropped_components": 3,
+     "predict_ms": 12.3
+    },
+    "INPUT": {
+     "prompt": [
+      11.0,
+      185.8,
+      82.0,
+      366.4
+     ],
+     "sam_box": [
+      20.0,
+      225.0,
+      80.0,
+      370.0
+     ],
+     "score": 0.7711,
+     "area": 3325,
+     "kept_components": 2,
+     "dropped_components": 7,
+     "predict_ms": 13.4
+    },
+    "_timing": {
+     "embed_ms": 79.4
+    }
+   }
+  },
+  {
+   "set": "v5_demo",
+   "box_id": "in0/000000001503.jpg#0",
+   "image": "000000001503.jpg",
+   "label": "tv",
+   "mode": "refine",
+   "prompts": {
+    "FINAL": [
+     125.7,
+     11.5,
+     237.3,
+     101.0
+    ],
+    "INPUT": [
+     125.7,
+     11.5,
+     237.3,
+     101.0
+    ]
+   },
+   "results": {
+    "FINAL": {
+     "prompt": [
+      125.7,
+      11.5,
+      237.3,
+      101.0
+     ],
+     "sam_box": [
+      125.0,
+      13.0,
+      237.0,
+      103.0
+     ],
+     "score": 0.9728,
+     "area": 8908,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.1
+    },
+    "INPUT": {
+     "prompt": [
+      125.7,
+      11.5,
+      237.3,
+      101.0
+     ],
+     "sam_box": [
+      125.0,
+      13.0,
+      237.0,
+      103.0
+     ],
+     "score": 0.9728,
+     "area": 8908,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 12.1
+    },
+    "_timing": {
+     "embed_ms": 77.3
+    }
+   }
+  },
+  {
+   "set": "v5_demo",
+   "box_id": "in0/000000002157.jpg#0",
+   "image": "000000002157.jpg",
+   "label": "cake",
+   "mode": "refine",
+   "prompts": {
+    "FINAL": [
+     12.8,
+     166.5,
+     269.0,
+     367.2
+    ],
+    "INPUT": [
+     0.0,
+     129.6,
+     312.9,
+     396.7
+    ]
+   },
+   "results": {
+    "FINAL": {
+     "prompt": [
+      12.8,
+      166.5,
+      269.0,
+      367.2
+     ],
+     "sam_box": [
+      16.0,
+      191.0,
+      267.0,
+      364.0
+     ],
+     "score": 0.9659,
+     "area": 25138,
+     "kept_components": 1,
+     "dropped_components": 2,
+     "predict_ms": 12.5
+    },
+    "INPUT": {
+     "prompt": [
+      0.0,
+      129.6,
+      312.9,
+      396.7
+     ],
+     "sam_box": [
+      5.0,
+      191.0,
+      267.0,
+      365.0
+     ],
+     "score": 0.7388,
+     "area": 25702,
+     "kept_components": 1,
+     "dropped_components": 18,
+     "predict_ms": 14.7
+    },
+    "_timing": {
+     "embed_ms": 76.9
+    }
+   }
+  },
+  {
+   "set": "v5_demo",
+   "box_id": "in0/000000005060.jpg#zb:person",
+   "image": "000000005060.jpg",
+   "label": "person",
+   "mode": "zero_box",
+   "prompts": {
+    "FINAL": [
+     156.4,
+     304.6,
+     327.0,
+     501.4
+    ],
+    "INPUT": [
+     153.6,
+     300.8,
+     336.0,
+     505.6
+    ]
+   },
+   "results": {
+    "FINAL": {
+     "prompt": [
+      156.4,
+      304.6,
+      327.0,
+      501.4
+     ],
+     "sam_box": [
+      160.0,
+      309.0,
+      324.0,
+      498.0
+     ],
+     "score": 0.9724,
+     "area": 17903,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 14.4
+    },
+    "INPUT": {
+     "prompt": [
+      153.6,
+      300.8,
+      336.0,
+      505.6
+     ],
+     "sam_box": [
+      160.0,
+      309.0,
+      324.0,
+      498.0
+     ],
+     "score": 0.9667,
+     "area": 17977,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.1
+    },
+    "_timing": {
+     "embed_ms": 77.2
+    }
+   }
+  },
+  {
+   "set": "v5_demo",
+   "box_id": "in0/000000016249.jpg#0",
+   "image": "000000016249.jpg",
+   "label": "chair",
+   "mode": "refine",
+   "prompts": {
+    "FINAL": [
+     422.0,
+     179.3,
+     476.6,
+     263.1
+    ],
+    "INPUT": [
+     415.5,
+     150.0,
+     481.1,
+     272.0
+    ]
+   },
+   "results": {
+    "FINAL": {
+     "prompt": [
+      422.0,
+      179.3,
+      476.6,
+      263.1
+     ],
+     "sam_box": [
+      426.0,
+      181.0,
+      473.0,
+      259.0
+     ],
+     "score": 0.8101,
+     "area": 1877,
+     "kept_components": 2,
+     "dropped_components": 1,
+     "predict_ms": 14.6
+    },
+    "INPUT": {
+     "prompt": [
+      415.5,
+      150.0,
+      481.1,
+      272.0
+     ],
+     "sam_box": [
+      426.0,
+      156.0,
+      485.0,
+      255.0
+     ],
+     "score": 0.4834,
+     "area": 2652,
+     "kept_components": 1,
+     "dropped_components": 29,
+     "predict_ms": 13.0
+    },
+    "_timing": {
+     "embed_ms": 76.3
+    }
+   }
+  },
+  {
+   "set": "v5_demo",
+   "box_id": "in0/000000018837.jpg#0",
+   "image": "000000018837.jpg",
+   "label": "person",
+   "mode": "refine",
+   "prompts": {
+    "FINAL": [
+     115.3,
+     187.8,
+     163.9,
+     219.4
+    ],
+    "INPUT": [
+     115.3,
+     187.8,
+     163.9,
+     219.4
+    ]
+   },
+   "results": {
+    "FINAL": {
+     "prompt": [
+      115.3,
+      187.8,
+      163.9,
+      219.4
+     ],
+     "sam_box": [
+      117.0,
+      188.0,
+      167.0,
+      223.0
+     ],
+     "score": 0.4566,
+     "area": 1037,
+     "kept_components": 2,
+     "dropped_components": 2,
+     "predict_ms": 13.1
+    },
+    "INPUT": {
+     "prompt": [
+      115.3,
+      187.8,
+      163.9,
+      219.4
+     ],
+     "sam_box": [
+      117.0,
+      188.0,
+      167.0,
+      223.0
+     ],
+     "score": 0.4566,
+     "area": 1037,
+     "kept_components": 2,
+     "dropped_components": 2,
+     "predict_ms": 14.2
+    },
+    "_timing": {
+     "embed_ms": 77.3
+    }
+   }
+  },
+  {
+   "set": "v5_demo",
+   "box_id": "in0/000000020553.jpg#0",
+   "image": "000000020553.jpg",
+   "label": "dining table",
+   "mode": "refine",
+   "prompts": {
+    "FINAL": [
+     319.6,
+     165.5,
+     428.4,
+     206.3
+    ],
+    "INPUT": [
+     337.4,
+     171.0,
+     443.7,
+     211.7
+    ]
+   },
+   "results": {
+    "FINAL": {
+     "prompt": [
+      319.6,
+      165.5,
+      428.4,
+      206.3
+     ],
+     "sam_box": [
+      321.0,
+      167.0,
+      427.0,
+      204.0
+     ],
+     "score": 0.8705,
+     "area": 1947,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.5
+    },
+    "INPUT": {
+     "prompt": [
+      337.4,
+      171.0,
+      443.7,
+      211.7
+     ],
+     "sam_box": [
+      333.0,
+      169.0,
+      428.0,
+      205.0
+     ],
+     "score": 0.7742,
+     "area": 1425,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.9
+    },
+    "_timing": {
+     "embed_ms": 77.8
+    }
+   }
+  },
+  {
+   "set": "v5_demo",
+   "box_id": "in0/000000021167.jpg#zb:wine glass",
+   "image": "000000021167.jpg",
+   "label": "wine glass",
+   "mode": "zero_box",
+   "prompts": {
+    "FINAL": [
+     258.8,
+     296.4,
+     316.2,
+     380.0
+    ],
+    "INPUT": [
+     251.3,
+     288.0,
+     328.0,
+     390.4
+    ]
+   },
+   "results": {
+    "FINAL": {
+     "prompt": [
+      258.8,
+      296.4,
+      316.2,
+      380.0
+     ],
+     "sam_box": [
+      260.0,
+      299.0,
+      314.0,
+      379.0
+     ],
+     "score": 0.8861,
+     "area": 1430,
+     "kept_components": 2,
+     "dropped_components": 1,
+     "predict_ms": 13.5
+    },
+    "INPUT": {
+     "prompt": [
+      251.3,
+      288.0,
+      328.0,
+      390.4
+     ],
+     "sam_box": [
+      260.0,
+      295.0,
+      315.0,
+      380.0
+     ],
+     "score": 0.8479,
+     "area": 1612,
+     "kept_components": 2,
+     "dropped_components": 0,
+     "predict_ms": 12.1
+    },
+    "_timing": {
+     "embed_ms": 76.5
+    }
+   }
+  },
+  {
+   "set": "v5_demo",
+   "box_id": "in0/000000021839.jpg#0",
+   "image": "000000021839.jpg",
+   "label": "traffic light",
+   "mode": "refine",
+   "prompts": {
+    "FINAL": [
+     259.4,
+     201.5,
+     284.1,
+     263.9
+    ],
+    "INPUT": [
+     256.7,
+     185.2,
+     289.1,
+     275.7
+    ]
+   },
+   "results": {
+    "FINAL": {
+     "prompt": [
+      259.4,
+      201.5,
+      284.1,
+      263.9
+     ],
+     "sam_box": [
+      260.0,
+      204.0,
+      283.0,
+      262.0
+     ],
+     "score": 0.9565,
+     "area": 958,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 15.0
+    },
+    "INPUT": {
+     "prompt": [
+      256.7,
+      185.2,
+      289.1,
+      275.7
+     ],
+     "sam_box": [
+      260.0,
+      203.0,
+      283.0,
+      262.0
+     ],
+     "score": 0.9347,
+     "area": 1012,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.4
+    },
+    "_timing": {
+     "embed_ms": 77.6
+    }
+   }
+  },
+  {
+   "set": "v5_demo",
+   "box_id": "in0/000000023937.jpg#0",
+   "image": "000000023937.jpg",
+   "label": "cow",
+   "mode": "refine",
+   "prompts": {
+    "FINAL": [
+     129.7,
+     101.7,
+     286.8,
+     152.2
+    ],
+    "INPUT": [
+     156.5,
+     101.0,
+     278.0,
+     149.1
+    ]
+   },
+   "results": {
+    "FINAL": {
+     "prompt": [
+      129.7,
+      101.7,
+      286.8,
+      152.2
+     ],
+     "sam_box": [
+      131.0,
+      105.0,
+      292.0,
+      147.0
+     ],
+     "score": 0.8935,
+     "area": 3819,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 14.6
+    },
+    "INPUT": {
+     "prompt": [
+      156.5,
+      101.0,
+      278.0,
+      149.1
+     ],
+     "sam_box": [
+      160.0,
+      114.0,
+      288.0,
+      144.0
+     ],
+     "score": 0.8924,
+     "area": 2373,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 14.1
+    },
+    "_timing": {
+     "embed_ms": 77.8
+    }
+   }
+  },
+  {
+   "set": "v5_demo",
+   "box_id": "in0/000000025096.jpg#0",
+   "image": "000000025096.jpg",
+   "label": "skateboard",
+   "mode": "refine",
+   "prompts": {
+    "FINAL": [
+     101.2,
+     277.2,
+     326.2,
+     409.7
+    ],
+    "INPUT": [
+     101.2,
+     277.2,
+     326.2,
+     409.7
+    ]
+   },
+   "results": {
+    "FINAL": {
+     "prompt": [
+      101.2,
+      277.2,
+      326.2,
+      409.7
+     ],
+     "sam_box": [
+      102.0,
+      290.0,
+      326.0,
+      407.0
+     ],
+     "score": 0.7874,
+     "area": 10028,
+     "kept_components": 1,
+     "dropped_components": 11,
+     "predict_ms": 12.9
+    },
+    "INPUT": {
+     "prompt": [
+      101.2,
+      277.2,
+      326.2,
+      409.7
+     ],
+     "sam_box": [
+      102.0,
+      290.0,
+      326.0,
+      407.0
+     ],
+     "score": 0.7874,
+     "area": 10028,
+     "kept_components": 1,
+     "dropped_components": 11,
+     "predict_ms": 13.8
+    },
+    "_timing": {
+     "embed_ms": 77.0
+    }
+   }
+  },
+  {
+   "set": "v5_demo",
+   "box_id": "in0/000000025393.jpg#0",
+   "image": "000000025393.jpg",
+   "label": "person",
+   "mode": "refine",
+   "prompts": {
+    "FINAL": [
+     90.1,
+     184.2,
+     115.6,
+     245.1
+    ],
+    "INPUT": [
+     90.1,
+     184.2,
+     115.6,
+     245.1
+    ]
+   },
+   "results": {
+    "FINAL": {
+     "prompt": [
+      90.1,
+      184.2,
+      115.6,
+      245.1
+     ],
+     "sam_box": [
+      93.0,
+      189.0,
+      116.0,
+      243.0
+     ],
+     "score": 0.7883,
+     "area": 778,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.3
+    },
+    "INPUT": {
+     "prompt": [
+      90.1,
+      184.2,
+      115.6,
+      245.1
+     ],
+     "sam_box": [
+      93.0,
+      189.0,
+      116.0,
+      243.0
+     ],
+     "score": 0.7883,
+     "area": 778,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.9
+    },
+    "_timing": {
+     "embed_ms": 76.4
+    }
+   }
+  },
+  {
+   "set": "v5_demo",
+   "box_id": "in0/000000026465.jpg#zb:cell phone",
+   "image": "000000026465.jpg",
+   "label": "cell phone",
+   "mode": "zero_box",
+   "prompts": {
+    "FINAL": [
+     395.4,
+     197.0,
+     462.0,
+     261.0
+    ],
+    "INPUT": [
+     390.0,
+     191.2,
+     470.0,
+     266.2
+    ]
+   },
+   "results": {
+    "FINAL": {
+     "prompt": [
+      395.4,
+      197.0,
+      462.0,
+      261.0
+     ],
+     "sam_box": [
+      396.0,
+      198.0,
+      461.0,
+      260.0
+     ],
+     "score": 0.9719,
+     "area": 2825,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 12.6
+    },
+    "INPUT": {
+     "prompt": [
+      390.0,
+      191.2,
+      470.0,
+      266.2
+     ],
+     "sam_box": [
+      396.0,
+      198.0,
+      461.0,
+      260.0
+     ],
+     "score": 0.9602,
+     "area": 2871,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.8
+    },
+    "_timing": {
+     "embed_ms": 77.1
+    }
+   }
+  },
+  {
+   "set": "v5_demo",
+   "box_id": "in0/000000029596.jpg#0",
+   "image": "000000029596.jpg",
+   "label": "potted plant",
+   "mode": "refine",
+   "prompts": {
+    "FINAL": [
+     29.7,
+     83.1,
+     84.8,
+     160.1
+    ],
+    "INPUT": [
+     31.9,
+     84.2,
+     73.1,
+     143.7
+    ]
+   },
+   "results": {
+    "FINAL": {
+     "prompt": [
+      29.7,
+      83.1,
+      84.8,
+      160.1
+     ],
+     "sam_box": [
+      31.0,
+      85.0,
+      85.0,
+      165.0
+     ],
+     "score": 0.9297,
+     "area": 2686,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.3
+    },
+    "INPUT": {
+     "prompt": [
+      31.9,
+      84.2,
+      73.1,
+      143.7
+     ],
+     "sam_box": [
+      31.0,
+      85.0,
+      71.0,
+      149.0
+     ],
+     "score": 0.7314,
+     "area": 1472,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 13.2
+    },
+    "_timing": {
+     "embed_ms": 76.2
+    }
+   }
+  },
+  {
+   "set": "v5_demo",
+   "box_id": "in0/000000032610.jpg#0",
+   "image": "000000032610.jpg",
+   "label": "laptop",
+   "mode": "refine",
+   "prompts": {
+    "FINAL": [
+     56.4,
+     78.8,
+     243.5,
+     262.9
+    ],
+    "INPUT": [
+     12.0,
+     113.5,
+     197.6,
+     293.3
+    ]
+   },
+   "results": {
+    "FINAL": {
+     "prompt": [
+      56.4,
+      78.8,
+      243.5,
+      262.9
+     ],
+     "sam_box": [
+      59.0,
+      80.0,
+      240.0,
+      258.0
+     ],
+     "score": 0.9811,
+     "area": 22418,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 12.8
+    },
+    "INPUT": {
+     "prompt": [
+      12.0,
+      113.5,
+      197.6,
+      293.3
+     ],
+     "sam_box": [
+      0.0,
+      108.0,
+      92.0,
+      294.0
+     ],
+     "score": 0.8991,
+     "area": 14310,
+     "kept_components": 1,
+     "dropped_components": 23,
+     "predict_ms": 13.5
+    },
+    "_timing": {
+     "embed_ms": 78.3
+    }
+   }
+  },
+  {
+   "set": "v5_demo",
+   "box_id": "in0/000000032887.jpg#zb:backpack",
+   "image": "000000032887.jpg",
+   "label": "backpack",
+   "mode": "zero_box",
+   "prompts": {
+    "FINAL": [
+     409.8,
+     158.2,
+     519.4,
+     282.9
+    ],
+    "INPUT": [
+     403.2,
+     153.6,
+     524.8,
+     288.0
+    ]
+   },
+   "results": {
+    "FINAL": {
+     "prompt": [
+      409.8,
+      158.2,
+      519.4,
+      282.9
+     ],
+     "sam_box": [
+      412.0,
+      160.0,
+      517.0,
+      278.0
+     ],
+     "score": 0.7277,
+     "area": 3464,
+     "kept_components": 3,
+     "dropped_components": 1,
+     "predict_ms": 14.3
+    },
+    "INPUT": {
+     "prompt": [
+      403.2,
+      153.6,
+      524.8,
+      288.0
+     ],
+     "sam_box": [
+      396.0,
+      160.0,
+      517.0,
+      285.0
+     ],
+     "score": 0.7051,
+     "area": 6254,
+     "kept_components": 1,
+     "dropped_components": 15,
+     "predict_ms": 13.2
+    },
+    "_timing": {
+     "embed_ms": 78.4
+    }
+   }
+  },
+  {
+   "set": "v5_demo",
+   "box_id": "in0/000000039785.jpg#0",
+   "image": "000000039785.jpg",
+   "label": "person",
+   "mode": "refine",
+   "prompts": {
+    "FINAL": [
+     203.1,
+     173.2,
+     273.5,
+     261.2
+    ],
+    "INPUT": [
+     219.0,
+     192.0,
+     273.7,
+     261.0
+    ]
+   },
+   "results": {
+    "FINAL": {
+     "prompt": [
+      203.1,
+      173.2,
+      273.5,
+      261.2
+     ],
+     "sam_box": [
+      203.0,
+      174.0,
+      272.0,
+      259.0
+     ],
+     "score": 0.9277,
+     "area": 1827,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 13.9
+    },
+    "INPUT": {
+     "prompt": [
+      219.0,
+      192.0,
+      273.7,
+      261.0
+     ],
+     "sam_box": [
+      219.0,
+      186.0,
+      271.0,
+      259.0
+     ],
+     "score": 0.8483,
+     "area": 1269,
+     "kept_components": 1,
+     "dropped_components": 2,
+     "predict_ms": 12.7
+    },
+    "_timing": {
+     "embed_ms": 77.5
+    }
+   }
+  },
+  {
+   "set": "v5_demo",
+   "box_id": "in0/000000054605.jpg#0",
+   "image": "000000054605.jpg",
+   "label": "cake",
+   "mode": "refine",
+   "prompts": {
+    "FINAL": [
+     260.6,
+     364.8,
+     516.0,
+     603.8
+    ],
+    "INPUT": [
+     214.1,
+     299.0,
+     471.3,
+     549.3
+    ]
+   },
+   "results": {
+    "FINAL": {
+     "prompt": [
+      260.6,
+      364.8,
+      516.0,
+      603.8
+     ],
+     "sam_box": [
+      264.0,
+      359.0,
+      513.0,
+      604.0
+     ],
+     "score": 0.9795,
+     "area": 43552,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 14.8
+    },
+    "INPUT": {
+     "prompt": [
+      214.1,
+      299.0,
+      471.3,
+      549.3
+     ],
+     "sam_box": [
+      251.0,
+      361.0,
+      480.0,
+      554.0
+     ],
+     "score": 0.7548,
+     "area": 33408,
+     "kept_components": 1,
+     "dropped_components": 50,
+     "predict_ms": 13.4
+    },
+    "_timing": {
+     "embed_ms": 79.1
+    }
+   }
+  }
+ ]
+}

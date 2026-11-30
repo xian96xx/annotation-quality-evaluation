@@ -40,6 +40,7 @@ REASON_TEXT = {
     "duplicate_of_other_box": "与同图另一终框几乎重合（疑似两框锁到同一目标）",
     "temporal_jump": "时序跳变（v1 中心跳变规则）",
     "audit_sample": "随机抽检",
+    "sam_disagree": "SAM 边界与大模型框不一致（一致度 IoU<0.85）",
 }
 
 
@@ -54,6 +55,7 @@ class TriageConfig:
     jump_fraction: float = V1_JUMP_FRACTION
     audit_rate: float = 0.15
     seed: int = 20261130
+    sam_agreement: float = 0.85  # pre-registered in v7_sam_refine/PLAN.md
 
 
 def _conf_flag(conf: str, level: str) -> bool:
@@ -98,8 +100,12 @@ def box_signals(b: dict, cfg: TriageConfig) -> list[str]:
         elif b["mode"] == "refine" and geo.box_iou(final, ref) < cfg.large_change_iou:
             reasons.append("large_change")
     r1 = b.get("r1_bbox")
-    if final and r1 and b.get("r2_action") == "adjust" and geo.box_iou(r1, final) < cfg.r2_change_iou:
+    vlm_final = b.get("vlm_bbox") or final  # R2 result before optional SAM snapping
+    if vlm_final and r1 and b.get("r2_action") == "adjust" and geo.box_iou(r1, vlm_final) < cfg.r2_change_iou:
         reasons.append("r2_large_change")
+    sam = b.get("sam") or {}
+    if sam and sam.get("agreement", 0.0) < cfg.sam_agreement:  # v7: A >= 0.85 pool had 0-1 bad boxes
+        reasons.append("sam_disagree")
     return reasons
 
 

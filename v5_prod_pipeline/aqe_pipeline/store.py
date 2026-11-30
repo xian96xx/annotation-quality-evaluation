@@ -59,7 +59,9 @@ CREATE TABLE IF NOT EXISTS boxes (
     context_path TEXT DEFAULT '',
     human_verdict TEXT DEFAULT '',
     human_note TEXT DEFAULT '',
-    updated_at TEXT DEFAULT ''
+    updated_at TEXT DEFAULT '',
+    vlm_bbox_json TEXT DEFAULT '',
+    sam_json TEXT DEFAULT ''
 );
 CREATE TABLE IF NOT EXISTS vlm_calls (
     request_key TEXT PRIMARY KEY,
@@ -92,11 +94,20 @@ def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+MIGRATIONS = {"boxes": {"vlm_bbox_json": "TEXT DEFAULT ''", "sam_json": "TEXT DEFAULT ''"}}
+
+
 def connect(db_path: Path) -> sqlite3.Connection:
     db_path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
+    for table, cols in MIGRATIONS.items():  # older run databases: add new nullable columns in place
+        have = {r["name"] for r in conn.execute(f"PRAGMA table_info({table})").fetchall()}
+        for col, decl in cols.items():
+            if col not in have:
+                conn.execute(f"ALTER TABLE {table} ADD COLUMN {col} {decl}")
+    conn.commit()
     return conn
 
 

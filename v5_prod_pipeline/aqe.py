@@ -59,6 +59,8 @@ def build_config(args, stored: dict | None) -> RunConfig:
         video_max_frames=args.video_max_frames if args.video_max_frames is not None else s.get("video_max_frames"),
         route=args.route or s.get("route", "all"),
         sequence=bool(args.sequence or s.get("sequence", False)),
+        sam_env=str(Path(args.sam_env).resolve()) if args.sam_env else s.get("sam_env"),
+        sam_device=args.sam_device or s.get("sam_device", "auto"),
         workers=args.workers,
         rpm=args.rpm,
         max_attempts=args.max_attempts,
@@ -95,7 +97,8 @@ def _run_pipeline(pipe, cfg, provider, stored, args) -> int:
         store.set_meta(pipe.conn, "config", {
             "inputs": cfg.inputs, "tasks_csv": cfg.tasks_csv, "zero_box_classes": cfg.zero_box_classes,
             "video_every": cfg.video_every, "video_fps": cfg.video_fps, "video_max_frames": cfg.video_max_frames,
-            "route": cfg.route, "sequence": cfg.sequence, "tiny_px": cfg.triage.tiny_px,
+            "route": cfg.route, "sequence": cfg.sequence, "sam_env": cfg.sam_env, "sam_device": cfg.sam_device,
+            "tiny_px": cfg.triage.tiny_px,
             "review_confidence": cfg.triage.review_confidence, "audit_rate": cfg.triage.audit_rate, "seed": cfg.seed})
         pipe.conn.commit()
     store.set_meta(pipe.conn, "last_provider", provider.cache_id)
@@ -105,13 +108,21 @@ def _run_pipeline(pipe, cfg, provider, stored, args) -> int:
         except FileNotFoundError as exc:
             print(f"error: {exc}", file=sys.stderr)
             return EXIT_USAGE
-        print(f"[cache] reused {n} finished VLM answer(s) from {args.warm_cache}")
+        print(f"[cache] {n} finished VLM answer(s) available from {args.warm_cache} (copied only when used)")
     try:
         pipe.ingest()
     except (FileNotFoundError, ValueError, RuntimeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return EXIT_USAGE
     out = pipe.advance()
+    if cfg.sam_env:
+        from aqe_pipeline.sam_snap import SamSnapper
+
+        try:
+            pipe.sam_stage(SamSnapper.from_env_dir(cfg.sam_env, cfg.sam_device))
+        except (OSError, RuntimeError, ValueError, KeyError) as exc:
+            print(f"error: SAM stage failed: {exc}", file=sys.stderr)
+            return EXIT_ERRORS
     fin = pipe.finalize()
     st = write_report(pipe.conn, cfg.workdir, provider.cache_id)
     print(f"[run] final boxes={fin['final']} needs_review={fin['needs_review']} "
@@ -217,6 +228,10 @@ def main(argv=None) -> int:
                    help="treat each image folder as ordered video frames (enables v1 temporal rules); videos always are")
     r.add_argument("--warm-cache", default=None,
                    help="reuse finished VLM answers from another run.sqlite (content-addressed, read-only)")
+    r.add_argument("--sam-env", default=None,
+                   help="enable SAM 2.1 boundary snapping (v7 rule E1: R1 -> SAM, R2 skipped); "
+                        "dir made by v7_sam_refine/env/setup_sam_env.py")
+    r.add_argument("--sam-device", default=None, choices=["auto", "cpu", "cuda"])
     r.add_argument("--audit-rate", type=float, default=None, help="random audit share of auto-accepted boxes (default 0.15)")
     r.add_argument("--review-confidence", choices=["low", "medium"], default=None)
     r.add_argument("--tiny-px", type=float, default=None)
