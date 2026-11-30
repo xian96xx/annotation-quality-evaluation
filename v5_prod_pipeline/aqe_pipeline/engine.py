@@ -62,6 +62,10 @@ class RunConfig:
     triage: TriageConfig = field(default_factory=TriageConfig)
     sam_env: str | None = None  # optional SAM 2.1 snapping: env dir created by v7_sam_refine/env/setup_sam_env.py
     sam_device: str = "auto"
+    # v7 round-5 rule A1 (optional): tiny snapped boxes take the SAM -> human offsets measured on the nearest
+    # protected (aqe_skip) keyframes of the same track, at most keyframe_max_gap frames before / after
+    sam_keyframe_calib: bool = False
+    keyframe_max_gap: int = 16
 
     @property
     def db_path(self) -> Path:
@@ -528,37 +532,81 @@ class Pipeline:
         """v7 rule E1 (confirmed on held-out set 3): SAM 2.1 runs on every finished VLM box (prompt = VLM box);
         only boxes the VLM itself changed in R1 (``r1_action == refine``) take the guarded SAM box
         (IoU >= 0.70); boxes the VLM kept stay untouched. The agreement IoU(SAM, VLM) feeds triage."""
-        from .sam_snap import guarded
+        from .sam_snap import KEYFRAME_MIN_IOU, apply_keyframe_offsets, guarded, keyframe_offsets
 
         rows = self.conn.execute(
-            "SELECT b.box_id, b.final_bbox_json, b.r1_action, i.path FROM boxes b JOIN images i ON i.image_id = b.image_id"
+            "SELECT b.box_id, b.final_bbox_json, b.r1_action, b.track_key, i.path, i.frame_index, i.width, i.height"
+            " FROM boxes b JOIN images i ON i.image_id = b.image_id"
             " WHERE b.state = 'final' AND b.route = 'vlm' AND b.final_bbox_json != '' AND b.sam_json = ''"
             " ORDER BY b.box_id").fetchall()
         if not rows:
-            return {"snapped": 0, "accepted": 0}
+            return {"snapped": 0, "accepted": 0, "keyframe_calibrated": 0}
         reqs = [{"id": r["box_id"], "image": r["path"], "prompt": json.loads(r["final_bbox_json"])} for r in rows]
         eligible = {r["box_id"]: r["r1_action"] == "refine" for r in rows}
-        self.log(f"[sam] {len(reqs)} box(es) -> SAM 2.1 ({snapper.device}); {sum(eligible.values())} eligible for snapping")
-        res = snapper.snap(reqs, self.cfg.workdir / "sam")
-        accepted = 0
-        for rq in reqs:
+        kf_for = self._keyframes_for(rows, eligible) if self.cfg.sam_keyframe_calib else {}
+        kf_reqs = {f"kf:{k['box_id']}": {"id": f"kf:{k['box_id']}", "image": k["path"], "prompt": json.loads(k["final_bbox_json"])}
+                   for ks in kf_for.values() for k in ks}
+        self.log(f"[sam] {len(reqs)} box(es) -> SAM 2.1 ({snapper.device}); {sum(eligible.values())} eligible for snapping"
+                 + (f"; {len(kf_for)} tiny box(es) with {len(kf_reqs)} keyframe(s) for calibration" if kf_for else ""))
+        res = snapper.snap(reqs + list(kf_reqs.values()), self.cfg.workdir / "sam")
+        accepted = calibrated = 0
+        for rq, r in zip(reqs, rows):
             out = res.get(rq["id"])
             if out is None:
                 continue
             snapped, acc, agree = guarded(rq["prompt"], out.get("sam_box"))
             use = acc and eligible[rq["id"]]
             accepted += int(use)
+            final, calib = (snapped if use else rq["prompt"]), None
+            if use and rq["id"] in kf_for:  # v7 round-5 rule A1
+                offs, used = [], []
+                for k in kf_for[rq["id"]]:
+                    human = json.loads(k["final_bbox_json"])
+                    kb = (res.get(f"kf:{k['box_id']}") or {}).get("sam_box")
+                    if kb and geo.box_iou(kb, human) >= KEYFRAME_MIN_IOU:
+                        offs.append(keyframe_offsets(human, kb))
+                        used.append(k["box_id"])
+                if offs:
+                    mo = [sum(o[i] for o in offs) / len(offs) for i in range(4)]
+                    final = geo.clamp_xyxy(apply_keyframe_offsets(snapped, mo), r["width"], r["height"])
+                    calib = {"keyframes": used, "offsets": [round(v, 4) for v in mo], "sam_box_before": snapped}
+                    calibrated += 1
+            sam_info = {"sam_box": out.get("sam_box"), "score": out.get("score"), "agreement": round(agree, 4),
+                        "eligible": eligible[rq["id"]], "accepted": use, "device": snapper.meta.get("device", "")}
+            if calib:
+                sam_info["keyframe_calib"] = calib
             store.update_box(self.conn, rq["id"], vlm_bbox_json=json.dumps(rq["prompt"]),
-                             final_bbox_json=json.dumps(snapped if use else rq["prompt"]),
-                             sam_json=json.dumps({"sam_box": out.get("sam_box"), "score": out.get("score"),
-                                                  "agreement": round(agree, 4), "eligible": eligible[rq["id"]],
-                                                  "accepted": use, "device": snapper.meta.get("device", "")}))
+                             final_bbox_json=json.dumps(final), sam_json=json.dumps(sam_info))
             cmp_p = self.cfg.workdir / "review" / "compare" / f"{self._stem(rq['id'])}.jpg"
             if cmp_p.is_file():
                 cmp_p.unlink()  # re-render with the snapped box
         self.conn.commit()
-        self.log(f"[sam] accepted {accepted}/{len(reqs)} (guard IoU >= 0.70), device={snapper.meta.get('device')}")
-        return {"snapped": len(reqs), "accepted": accepted}
+        self.log(f"[sam] accepted {accepted}/{len(reqs)} (guard IoU >= 0.70), device={snapper.meta.get('device')}"
+                 + (f"; keyframe-calibrated {calibrated}" if self.cfg.sam_keyframe_calib else ""))
+        return {"snapped": len(reqs), "accepted": accepted, "keyframe_calibrated": calibrated}
+
+    def _keyframes_for(self, rows, eligible) -> dict[str, list]:
+        """Nearest protected keyframe before and after (same track, <= keyframe_max_gap frames) for each tiny
+        box that is eligible for snapping. Only sequences have track keys, so independent images never match."""
+        by_track: dict[str, list] = {}
+        for k in self.conn.execute(
+                "SELECT b.box_id, b.track_key, b.final_bbox_json, i.path, i.frame_index FROM boxes b"
+                " JOIN images i ON i.image_id = b.image_id"
+                " WHERE b.route = 'protected' AND b.track_key != '' AND b.final_bbox_json != ''"):
+            by_track.setdefault(k["track_key"], []).append(k)
+        gap, out = self.cfg.keyframe_max_gap, {}
+        for r in rows:
+            if not (eligible[r["box_id"]] and r["track_key"] in by_track
+                    and geo.short_side(json.loads(r["final_bbox_json"])) < self.cfg.triage.tiny_px):
+                continue
+            f = r["frame_index"]
+            before = [k for k in by_track[r["track_key"]] if 0 < f - k["frame_index"] <= gap]
+            after = [k for k in by_track[r["track_key"]] if 0 < k["frame_index"] - f <= gap]
+            picked = ([max(before, key=lambda k: k["frame_index"])] if before else []) + \
+                     ([min(after, key=lambda k: k["frame_index"])] if after else [])
+            if picked:
+                out[r["box_id"]] = picked
+        return out
 
     def _stem(self, box_id: str) -> str:
         return self.conn.execute("SELECT file_stem FROM boxes WHERE box_id = ?", (box_id,)).fetchone()[0]

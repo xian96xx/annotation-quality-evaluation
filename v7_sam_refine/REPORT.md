@@ -26,6 +26,9 @@
 > **第四轮（业务确认：框要包含桨盘，见第 8 节）**：在第三轮数据上比较了 4 种「不让 SAM 丢桨盘」的规则，选出 X4（把 R1 框放大 10% 再给 SAM）。在 DUT **test 划分**的全新 30 框上，X4 − R1 = +0.021，CI [−0.001, +0.045]，**同样差一点没过线**；X4 与 E1 几乎相同（+0.002）。因此**不接入 v5**。
 > 两个无人机集合并描述（60 框，非预注册）：E1 − R1 = **+0.021，CI [+0.005, +0.038]**，提升小但方向稳定。在全新的无人机集上，v5 现有 E1 路径加完整分流**自动通过 13/35 框，其中只有 1 个是 IoU 0.74 的边缘框**；其余坏框都进了人工。
 
+> [!IMPORTANT]
+> **第五轮（超小无人机 + 视频前后帧，见第 9 节）**：把局部放大后再给 SAM、取前后帧尺寸中位数，都没有效果。在有人工关键帧的视频里，**用前后人工关键帧校准 SAM 框（规则 A1）**在 8 段全新视频的 30 帧上得到确认：相对 E1 **+0.119 IoU，CI [+0.069, +0.168]**，按视频整群 CI 同样排除 0。增益主要来自**对齐标注员的框口径**（DUT tracking 的标注偏宽松），不是像素级更准。A1 已作为 `--sam-keyframe-calib` 接入 v5，默认关闭。
+
 同时也有否定的结果：第一轮预注册的主方法 S0（所有框都交给 SAM）**没有通过**（+0.0134，CI [−0.017, +0.041]）。原因是 SAM 会改坏 VLM 已判为准确的框：干净框均值 0.966 → 0.826，例如网球拍 1.00 → 0.71、时钟 1.00 → 0.74。SAM 的掩码口径和 COCO 标注口径不一致，比如拍柄和手、表盘和外框。这与 v6 中 P2 重读 keep 框变差是同一个规律：**大模型判为不用改的框，就不要再动。**
 
 ## 2. 第一轮：主集 40 框（v6 留出集 1+2，已有 R1/P2 作答，CPU）
@@ -157,16 +160,52 @@ R1 判 refine 21 框、keep 9 框。E1−M0 = +0.0272 [+0.0107, +0.0443]，**通
 
 **结论**：在「包含桨盘」的口径下，没有找到比 E1 更好、且经过确认的 SAM 后处理规则。E1 在无人机上的提升约 +0.02 IoU：每个 30 框的集都不显著，合并 60 框时下界大于 0。更有实际价值的是分流：v5 的 E1 路径加完整分流，在全新无人机数据上自动通过约 37% 的框，坏框几乎都进了人工。下一步要提升无人机精度，应该针对**超小目标**（例如利用视频前后帧），而不是继续调 SAM 后处理。
 
-## 9. 局限与下一步
+## 9. 第五轮：超小无人机 + 视频前后帧
+
+**诊断**（第三、四轮已有的 20 个超小精修框，全部为 1920×1080 图，CPU；`scripts/09_diag_tiny.py`）：
+
+| 方案 | 均值 IoU |
+|---|---:|
+| R1 | 0.761 |
+| E1 | 0.791 |
+| SAM 用 GT 框提示（诊断用上限，原图） | 0.844 |
+| 同上，放大局部 3 / 5 / 8 / 16 倍 | 0.853 / 0.839 / 0.842 / 0.841 |
+| SAM 用 R1 框提示，放大局部 | 0.754–0.780 |
+
+SAM 的分辨率不是瓶颈，放大局部的方案放弃。剩余误差有三个来源：R1 在松框上失败；SAM 相对 GT 系统性偏小（右边、下边中位约 −1 px）；GT 本身逐帧抖动约 ±1 px。
+
+**数据**：DUT Anti-UAV `tracking` 配置的 test 划分（20 段视频，24,804 帧，每帧有 GT；同一数据集卡片，许可 Apache-2.0；图片不入库）。12 段合格视频只按元数据、用种子分成探索组 4 段和确认组 8 段。中心帧都是超小目标；t±16 帧的 GT 作为模拟的人工关键帧，相当于每 32 帧有一个人工关键帧。R1 由 Claude 以 local_client 盲答：探索 12 次、确认 30 次，作答时看不到关键帧和前后帧。
+
+**候选规则**（只作用于短边 < 35 px 的框）：B1 不需要关键帧，取前后 ±2、±4 帧 SAM 框宽高的中位数；A1 在前后关键帧上测量 SAM 框相对人工框的各边偏差，用它校正 t 帧的 SAM 框；A2 在 A1 基础上让 R1 判 keep 的框也用 SAM。探索集 12 帧上 E1 0.595、B1 0.603、A1 0.645、A2 0.623，按预注册规则冻结 A1 和 B1，检验顺序为 A1 → B1。
+
+**确认**（8 段全新视频，30 帧，CPU；`results/track_confirm.md`）：
+
+| 方案 | 均值 IoU | IoU≥0.75 | 中心误差（/GT 短边） |
+|---|---:|---:|---:|
+| 输入缺陷粗框 | 0.651 | 12/30 | 0.139 |
+| R1 | 0.627 | 7/30 | 0.084 |
+| E1（v5 现有） | 0.639 | 7/30 | 0.076 |
+| B1 前后帧尺寸中位数 | 0.639 | 7/30 | 0.076 |
+| **A1 关键帧校准** | **0.758** | **18/30** | 0.079 |
+| INTERP 两个关键帧线性插值（参照） | 0.390 | 4/30 | – |
+
+- **预注册主判定**：A1 − E1 = **+0.119，按帧 CI [+0.069, +0.168] → 确认**；按视频整群 CI [+0.038, +0.197] 同样排除 0。23 帧变好、5 帧变差。按固定顺序再检验 B1：+0.001，CI [−0.010, +0.013] → 未通过。
+- **口径**：DUT tracking 的标注比 detection 宽松得多，而且各段视频不一样。在探索帧的叠加图上，video19 的 GT 高度约为无人机可见高度的 2 倍；video08 则较贴边。R1 和 SAM 都按「紧贴外缘」出框，所以对这套 GT 的 IoU 普遍偏低，R1 甚至低于输入粗框。但它们的定位是准的：中心误差约为 GT 短边的 0.08，30 帧全部在 0.25 以内。A1 的增益几乎全部来自**从人工关键帧学到标注口径**：GT 贴边的视频（video02/05/07/14）上 A1 与 E1 相当或略差，GT 宽松的视频（video13/17/18/20）上大幅提升。
+- **风险**：关键帧与本帧的人工口径不一致时，A1 会把这种不一致带进来。最明显的是 video14_00198：0.916 → 0.665，前后关键帧的人工框比本帧 GT 高很多。INTERP 只有 0.39，说明 32 帧内无人机或相机的运动很大，关键帧的位置不能直接搬用，能迁移的只有框口径。
+- **接入 v5**：`--sam-keyframe-calib`，默认关闭。在确认集上用 v5 复跑（复用 R1 答案，CPU），与本模块的 A1 逐框最大相差 0.048 px。集成检查中发现，校准会把个别框的短边放大到 35 px 以上，使它绕过超小目标复核；A1 只确认了精度，没有确认分流，所以已改为按校准前的框判断超小目标。修正后，30 个框全部进入人工复核。
+
+**本轮对「超小目标能不能更准」的回答**：没有人工关键帧时，本轮没有找到能通过确认的改进。有人工关键帧时，A1 能让自动框明显更接近标注员自己的口径，这对视频标注流程直接有用；但它是**口径对齐**，不是像素更准。在贴边口径的数据上，A1 的效果没有单独验证，因为 DUT detection 没有序列。
+
+## 10. 局限与下一步
 
 1. 规则 E1 的预注册确认只在 COCO 上通过（共 70 个粗框精修框），所用 GT 是由多边形掩码外接得到的，这种口径对 SAM 有利。在无人机数据上，两轮各 30 框都没有单独过线，合并 60 框的描述性 CI 才排除 0（第 7、8 节）。真实业务的标注规范（影子、配件、遮挡部分）仍需在业务数据上抽样复核；桨盘口径已确认为「包含」。
 2. 零框流程（S1 → R1 → SAM）：v5 演示集 4 个零框从 0.836 到 0.875，第三轮 6 个零框从 0.852 到 0.834，第四轮 5 个零框从 0.830 到 0.842，方向不一致，样本都不足以下结论。
 3. VLM 判为 keep 但其实看不清的框，E1 不会改动，需要靠人工。下一步可以把「看不清」从 keep 中单独拆出来作为一类，直接送人工。
 4. 一致度信号 A 在 COCO 上有效，在无人机上会漏掉「VLM 和 SAM 同时漏了桨盘」的情况。无人机数据不应单独依赖 A，需要配合 v5 的完整分流：第三轮完整分流拦下了 7 个坏框中的 6 个，第四轮（E1 路径）拦下了 6 个中的 5 个，漏掉的是一个 IoU 0.74 的边缘框。
-5. 无人机上剩下的大误差集中在**超小目标**（短边 < 35 px，两集合并后 R1 0.761 → E1 0.791）。SAM 后处理已经很难再提升，更可能的方向是利用视频前后帧和运动线索，这需要新的实验设计。
+5. 无人机上剩下的大误差集中在**超小目标**（短边 < 35 px，两集合并后 R1 0.761 → E1 0.791）。第五轮（第 9 节）确认了需要人工关键帧的 A1；没有关键帧时仍没有有效办法，放大局部和前后帧尺寸中位数都已否定。A1 下一步要在业务序列上验证：用真实人工关键帧，并先检查关键帧与中间帧的标注口径是否一致。
 6. 下一轮最有价值的是在真实业务帧上跑 E1 并做人工抽检，在验收台中回填 `human_verdict`。
 
-## 10. 复现
+## 11. 复现
 
 ```powershell
 python v7_sam_refine/env/setup_sam_env.py                                   # CPU 环境（约 1 GB 下载）
@@ -189,6 +228,18 @@ python v5_prod_pipeline/aqe.py run --input v7_sam_refine/data/drone2/input/image
 ..\_envs\sam2-cpu\Scripts\python.exe v7_sam_refine/scripts/01_run_sam.py --device cpu --sets drone2 --tag drone2 --multimask --expand-prompt 0.10
 python v7_sam_refine/scripts/06_confirm_rule.py                             # → results/drone2_confirm.md
 python v7_sam_refine/scripts/07_pooled_drone.py                             # → results/drone_pooled.md（合并描述）
+# 第五轮：超小无人机 + 视频前后帧
+..\_envs\sam2-cpu\Scripts\python.exe v7_sam_refine/scripts/09_diag_tiny.py --device cpu   # 诊断 → results/r5_diag_tiny_cpu.json
+python v7_sam_refine/scripts/08_scan_dut_tracking.py                        # tracking 元数据（不下载图片）
+python v7_sam_refine/scripts/10_prepare_track_set.py --name track_explore --context 2,4
+python v5_prod_pipeline/aqe.py run --input v7_sam_refine/data/track_explore/input/images --workdir v7_sam_refine/runs/track_explore_r1 --audit-rate 0
+#   作答 R1 队列 → aqe.py import → aqe.py run（R1 已应用即可，R2 不作答）
+..\_envs\sam2-cpu\Scripts\python.exe v7_sam_refine/scripts/11_run_track_sam.py --set track_explore --device cpu
+python v7_sam_refine/scripts/12_eval_track.py --set track_explore           # → results/track_explore.md, frozen_rule_r5.json
+python v7_sam_refine/scripts/10_prepare_track_set.py --name track_confirm --context 2,4
+#   同上：R1（runs/track_confirm_r1）→ 11_run_track_sam.py --set track_confirm
+python v7_sam_refine/scripts/12_eval_track.py --set track_confirm           # → results/track_confirm.md
+python v7_sam_refine/scripts/13_v5_a1_check.py --build                      # v5 集成复跑（命令见脚本说明）后 --compare
 ```
 
-逐框数据：[results/sam_eval.md](results/sam_eval.md)、[results/sam_eval.csv](results/sam_eval.csv)、[results/sam_confirm_heldout3.csv](results/sam_confirm_heldout3.csv)、[results/drone_eval.md](results/drone_eval.md)、[results/drone_eval.csv](results/drone_eval.csv)、[results/drone_rules_explore.md](results/drone_rules_explore.md)、[results/drone2_confirm.md](results/drone2_confirm.md)、[results/drone2_confirm.csv](results/drone2_confirm.csv)、[results/drone_pooled.md](results/drone_pooled.md)。原始 SAM 输出（只含框坐标，不含图片）：`results/sam_outputs_*.json`。
+逐框数据：[results/sam_eval.md](results/sam_eval.md)、[results/sam_eval.csv](results/sam_eval.csv)、[results/sam_confirm_heldout3.csv](results/sam_confirm_heldout3.csv)、[results/drone_eval.md](results/drone_eval.md)、[results/drone_eval.csv](results/drone_eval.csv)、[results/drone_rules_explore.md](results/drone_rules_explore.md)、[results/drone2_confirm.md](results/drone2_confirm.md)、[results/drone2_confirm.csv](results/drone2_confirm.csv)、[results/drone_pooled.md](results/drone_pooled.md)、[results/track_explore.md](results/track_explore.md)、[results/track_confirm.md](results/track_confirm.md)（及同名 CSV）。原始 SAM 输出（只含框坐标，不含图片）：`results/sam_outputs_*.json`。

@@ -1,0 +1,5897 @@
+{
+ "meta": {
+  "device": "cpu",
+  "gpu": "",
+  "wall_s": 323.0,
+  "items": 30,
+  "neighbours": [
+   -4,
+   -2,
+   2,
+   4
+  ],
+  "checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+ },
+ "items": [
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video02_00034.jpg#0",
+   "image": "TRK_video02_00034.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "medium",
+   "prompts": {
+    "INPUT": [
+     940.6,
+     293.2,
+     984.0,
+     309.0
+    ],
+    "M0": [
+     928.0,
+     288.1,
+     983.9,
+     308.1
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      940.6,
+      293.2,
+      984.0,
+      309.0
+     ],
+     "sam_box": [
+      941.0,
+      289.0,
+      981.0,
+      308.0
+     ],
+     "score": 0.736,
+     "area": 487,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 277.7
+    },
+    "M0": {
+     "prompt": [
+      928.0,
+      288.1,
+      983.9,
+      308.1
+     ],
+     "sam_box": [
+      926.0,
+      288.0,
+      982.0,
+      307.0
+     ],
+     "score": 0.8627,
+     "area": 647,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 69.1
+    },
+    "_timing": {
+     "embed_ms": 1500.7
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      933.0,
+      295.0,
+      979.0,
+      312.0
+     ],
+     "prompt": [
+      933.0,
+      295.0,
+      979.0,
+      312.0
+     ],
+     "sam_box": [
+      932.0,
+      293.0,
+      980.0,
+      310.0
+     ],
+     "score": 0.8566,
+     "area": 527,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 45.2
+    },
+    "16": {
+     "human_box": [
+      925.0,
+      287.0,
+      985.0,
+      307.0
+     ],
+     "prompt": [
+      925.0,
+      287.0,
+      985.0,
+      307.0
+     ],
+     "sam_box": [
+      921.0,
+      283.0,
+      987.0,
+      305.0
+     ],
+     "score": 0.8686,
+     "area": 851,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 44.6
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      928.0,
+      288.1,
+      983.9,
+      308.1
+     ],
+     "sam_box": [
+      924.0,
+      289.0,
+      979.0,
+      308.0
+     ],
+     "score": 0.8672,
+     "area": 599,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 42.4
+    },
+    "-2": {
+     "prompt": [
+      928.0,
+      288.1,
+      983.9,
+      308.1
+     ],
+     "sam_box": [
+      926.0,
+      288.0,
+      981.0,
+      308.0
+     ],
+     "score": 0.8656,
+     "area": 634,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 42.7
+    },
+    "2": {
+     "prompt": [
+      928.0,
+      288.1,
+      983.9,
+      308.1
+     ],
+     "sam_box": [
+      926.0,
+      287.0,
+      983.0,
+      307.0
+     ],
+     "score": 0.8587,
+     "area": 644,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 39.5
+    },
+    "4": {
+     "prompt": [
+      928.0,
+      288.1,
+      983.9,
+      308.1
+     ],
+     "sam_box": [
+      926.0,
+      287.0,
+      988.0,
+      307.0
+     ],
+     "score": 0.8563,
+     "area": 702,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 42.2
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video05_00045.jpg#0",
+   "image": "TRK_video05_00045.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "medium",
+   "prompts": {
+    "INPUT": [
+     605.0,
+     94.0,
+     650.0,
+     126.0
+    ],
+    "M0": [
+     601.4,
+     90.6,
+     653.9,
+     123.7
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      605.0,
+      94.0,
+      650.0,
+      126.0
+     ],
+     "sam_box": [
+      605.0,
+      91.0,
+      650.0,
+      125.0
+     ],
+     "score": 0.8745,
+     "area": 888,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 46.4
+    },
+    "M0": {
+     "prompt": [
+      601.4,
+      90.6,
+      653.9,
+      123.7
+     ],
+     "sam_box": [
+      605.0,
+      91.0,
+      651.0,
+      125.0
+     ],
+     "score": 0.8697,
+     "area": 901,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 45.5
+    },
+    "_timing": {
+     "embed_ms": 1341.4
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      605.0,
+      102.0,
+      650.0,
+      133.0
+     ],
+     "prompt": [
+      605.0,
+      102.0,
+      650.0,
+      133.0
+     ],
+     "sam_box": [
+      605.0,
+      103.0,
+      649.0,
+      133.0
+     ],
+     "score": 0.8496,
+     "area": 781,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 41.8
+    },
+    "16": {
+     "human_box": [
+      604.0,
+      84.0,
+      649.0,
+      118.0
+     ],
+     "prompt": [
+      604.0,
+      84.0,
+      649.0,
+      118.0
+     ],
+     "sam_box": [
+      604.0,
+      82.0,
+      650.0,
+      117.0
+     ],
+     "score": 0.8973,
+     "area": 974,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 43.1
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      601.4,
+      90.6,
+      653.9,
+      123.7
+     ],
+     "sam_box": [
+      604.0,
+      95.0,
+      650.0,
+      128.0
+     ],
+     "score": 0.8877,
+     "area": 874,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 42.2
+    },
+    "-2": {
+     "prompt": [
+      601.4,
+      90.6,
+      653.9,
+      123.7
+     ],
+     "sam_box": [
+      604.0,
+      94.0,
+      650.0,
+      126.0
+     ],
+     "score": 0.8763,
+     "area": 860,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 40.3
+    },
+    "2": {
+     "prompt": [
+      601.4,
+      90.6,
+      653.9,
+      123.7
+     ],
+     "sam_box": [
+      604.0,
+      90.0,
+      651.0,
+      123.0
+     ],
+     "score": 0.8751,
+     "area": 913,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 41.3
+    },
+    "4": {
+     "prompt": [
+      601.4,
+      90.6,
+      653.9,
+      123.7
+     ],
+     "sam_box": [
+      603.0,
+      88.0,
+      650.0,
+      122.0
+     ],
+     "score": 0.878,
+     "area": 973,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 43.3
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video05_00409.jpg#0",
+   "image": "TRK_video05_00409.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "medium",
+   "prompts": {
+    "INPUT": [
+     819.0,
+     239.0,
+     863.0,
+     264.6
+    ],
+    "M0": [
+     817.9,
+     238.7,
+     863.4,
+     268.1
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      819.0,
+      239.0,
+      863.0,
+      264.6
+     ],
+     "sam_box": [
+      820.0,
+      240.0,
+      860.0,
+      270.0
+     ],
+     "score": 0.8859,
+     "area": 904,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 42.6
+    },
+    "M0": {
+     "prompt": [
+      817.9,
+      238.7,
+      863.4,
+      268.1
+     ],
+     "sam_box": [
+      820.0,
+      240.0,
+      860.0,
+      271.0
+     ],
+     "score": 0.8946,
+     "area": 946,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 44.3
+    },
+    "_timing": {
+     "embed_ms": 1288.7
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      754.0,
+      208.0,
+      798.0,
+      245.0
+     ],
+     "prompt": [
+      754.0,
+      208.0,
+      798.0,
+      245.0
+     ],
+     "sam_box": [
+      757.0,
+      207.0,
+      798.0,
+      242.0
+     ],
+     "score": 0.8944,
+     "area": 1103,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 43.6
+    },
+    "16": {
+     "human_box": [
+      859.0,
+      262.0,
+      899.0,
+      293.0
+     ],
+     "prompt": [
+      859.0,
+      262.0,
+      899.0,
+      293.0
+     ],
+     "sam_box": [
+      860.0,
+      264.0,
+      898.0,
+      291.0
+     ],
+     "score": 0.9036,
+     "area": 793,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 43.7
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      817.9,
+      238.7,
+      863.4,
+      268.1
+     ],
+     "sam_box": [
+      807.0,
+      233.0,
+      847.0,
+      264.0
+     ],
+     "score": 0.7522,
+     "area": 955,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 44.3
+    },
+    "-2": {
+     "prompt": [
+      817.9,
+      238.7,
+      863.4,
+      268.1
+     ],
+     "sam_box": [
+      812.0,
+      236.0,
+      853.0,
+      268.0
+     ],
+     "score": 0.8694,
+     "area": 961,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 41.9
+    },
+    "2": {
+     "prompt": [
+      817.9,
+      238.7,
+      863.4,
+      268.1
+     ],
+     "sam_box": [
+      825.0,
+      244.0,
+      865.0,
+      273.0
+     ],
+     "score": 0.8529,
+     "area": 883,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 40.8
+    },
+    "4": {
+     "prompt": [
+      817.9,
+      238.7,
+      863.4,
+      268.1
+     ],
+     "sam_box": [
+      832.0,
+      247.0,
+      873.0,
+      274.0
+     ],
+     "score": 0.7532,
+     "area": 817,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 42.4
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video07_02077.jpg#0",
+   "image": "TRK_video07_02077.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "medium",
+   "prompts": {
+    "INPUT": [
+     499.7,
+     209.0,
+     547.0,
+     240.0
+    ],
+    "M0": [
+     486.0,
+     208.3,
+     562.0,
+     236.4
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      499.7,
+      209.0,
+      547.0,
+      240.0
+     ],
+     "sam_box": [
+      497.0,
+      210.0,
+      550.0,
+      239.0
+     ],
+     "score": 0.7396,
+     "area": 955,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 42.6
+    },
+    "M0": {
+     "prompt": [
+      486.0,
+      208.3,
+      562.0,
+      236.4
+     ],
+     "sam_box": [
+      480.0,
+      209.0,
+      563.0,
+      239.0
+     ],
+     "score": 0.8542,
+     "area": 1482,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 43.7
+    },
+    "_timing": {
+     "embed_ms": 1324.3
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      511.0,
+      214.0,
+      596.0,
+      245.0
+     ],
+     "prompt": [
+      511.0,
+      214.0,
+      596.0,
+      245.0
+     ],
+     "sam_box": [
+      509.0,
+      212.0,
+      594.0,
+      241.0
+     ],
+     "score": 0.8264,
+     "area": 1572,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 42.9
+    },
+    "16": {
+     "human_box": [
+      506.0,
+      163.0,
+      591.0,
+      194.0
+     ],
+     "prompt": [
+      506.0,
+      163.0,
+      591.0,
+      194.0
+     ],
+     "sam_box": [
+      506.0,
+      163.0,
+      588.0,
+      194.0
+     ],
+     "score": 0.8369,
+     "area": 1553,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 42.6
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      486.0,
+      208.3,
+      562.0,
+      236.4
+     ],
+     "sam_box": [
+      478.0,
+      200.0,
+      563.0,
+      230.0
+     ],
+     "score": 0.6073,
+     "area": 1503,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 42.1
+    },
+    "-2": {
+     "prompt": [
+      486.0,
+      208.3,
+      562.0,
+      236.4
+     ],
+     "sam_box": [
+      481.0,
+      203.0,
+      565.0,
+      232.0
+     ],
+     "score": 0.7809,
+     "area": 1484,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 40.8
+    },
+    "2": {
+     "prompt": [
+      486.0,
+      208.3,
+      562.0,
+      236.4
+     ],
+     "sam_box": [
+      485.0,
+      203.0,
+      568.0,
+      232.0
+     ],
+     "score": 0.8046,
+     "area": 1501,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 43.6
+    },
+    "4": {
+     "prompt": [
+      486.0,
+      208.3,
+      562.0,
+      236.4
+     ],
+     "sam_box": [
+      480.0,
+      210.0,
+      568.0,
+      239.0
+     ],
+     "score": 0.659,
+     "area": 1443,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 42.2
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video07_02143.jpg#0",
+   "image": "TRK_video07_02143.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "high",
+   "prompts": {
+    "INPUT": [
+     486.3,
+     364.9,
+     571.3,
+     398.9
+    ],
+    "M0": [
+     470.5,
+     358.9,
+     558.9,
+     392.9
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      486.3,
+      364.9,
+      571.3,
+      398.9
+     ],
+     "sam_box": [
+      472.0,
+      360.0,
+      558.0,
+      394.0
+     ],
+     "score": 0.8404,
+     "area": 1557,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 44.2
+    },
+    "M0": {
+     "prompt": [
+      470.5,
+      358.9,
+      558.9,
+      392.9
+     ],
+     "sam_box": [
+      471.0,
+      360.0,
+      558.0,
+      393.0
+     ],
+     "score": 0.9095,
+     "area": 1588,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 43.4
+    },
+    "_timing": {
+     "embed_ms": 1308.5
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      530.0,
+      182.0,
+      615.0,
+      216.0
+     ],
+     "prompt": [
+      530.0,
+      182.0,
+      615.0,
+      216.0
+     ],
+     "sam_box": [
+      533.0,
+      182.0,
+      618.0,
+      216.0
+     ],
+     "score": 0.8796,
+     "area": 1611,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 40.7
+    },
+    "16": {
+     "human_box": [
+      448.0,
+      184.0,
+      534.0,
+      220.0
+     ],
+     "prompt": [
+      448.0,
+      184.0,
+      534.0,
+      220.0
+     ],
+     "sam_box": [
+      449.0,
+      182.0,
+      536.0,
+      217.0
+     ],
+     "score": 0.8904,
+     "area": 1647,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 46.5
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      470.5,
+      358.9,
+      558.9,
+      392.9
+     ],
+     "sam_box": [
+      466.0,
+      357.0,
+      556.0,
+      395.0
+     ],
+     "score": 0.6424,
+     "area": 2388,
+     "kept_components": 1,
+     "dropped_components": 6,
+     "predict_ms": 40.9
+    },
+    "-2": {
+     "prompt": [
+      470.5,
+      358.9,
+      558.9,
+      392.9
+     ],
+     "sam_box": [
+      476.0,
+      355.0,
+      565.0,
+      396.0
+     ],
+     "score": 0.5671,
+     "area": 1429,
+     "kept_components": 2,
+     "dropped_components": 3,
+     "predict_ms": 40.8
+    },
+    "2": {
+     "prompt": [
+      470.5,
+      358.9,
+      558.9,
+      392.9
+     ],
+     "sam_box": [
+      478.0,
+      359.0,
+      574.0,
+      395.0
+     ],
+     "score": 0.7611,
+     "area": 2440,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 40.5
+    },
+    "4": {
+     "prompt": [
+      470.5,
+      358.9,
+      558.9,
+      392.9
+     ],
+     "sam_box": [
+      473.0,
+      362.0,
+      562.0,
+      391.0
+     ],
+     "score": 0.5815,
+     "area": 2001,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 41.1
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video13_00286.jpg#0",
+   "image": "TRK_video13_00286.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "medium",
+   "prompts": {
+    "INPUT": [
+     773.8,
+     324.6,
+     837.8,
+     358.6
+    ],
+    "M0": [
+     769.3,
+     339.0,
+     816.2,
+     357.3
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      773.8,
+      324.6,
+      837.8,
+      358.6
+     ],
+     "sam_box": [
+      771.0,
+      322.0,
+      838.0,
+      360.0
+     ],
+     "score": 0.7093,
+     "area": 1478,
+     "kept_components": 2,
+     "dropped_components": 0,
+     "predict_ms": 47.5
+    },
+    "M0": {
+     "prompt": [
+      769.3,
+      339.0,
+      816.2,
+      357.3
+     ],
+     "sam_box": [
+      772.0,
+      339.0,
+      816.0,
+      359.0
+     ],
+     "score": 0.8735,
+     "area": 748,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 52.2
+    },
+    "_timing": {
+     "embed_ms": 1374.3
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      753.0,
+      336.0,
+      817.0,
+      373.0
+     ],
+     "prompt": [
+      753.0,
+      336.0,
+      817.0,
+      373.0
+     ],
+     "sam_box": [
+      758.0,
+      342.0,
+      813.0,
+      371.0
+     ],
+     "score": 0.8332,
+     "area": 999,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.2
+    },
+    "16": {
+     "human_box": [
+      767.0,
+      330.0,
+      824.0,
+      360.0
+     ],
+     "prompt": [
+      767.0,
+      330.0,
+      824.0,
+      360.0
+     ],
+     "sam_box": [
+      769.0,
+      333.0,
+      822.0,
+      355.0
+     ],
+     "score": 0.8356,
+     "area": 940,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.3
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      769.3,
+      339.0,
+      816.2,
+      357.3
+     ],
+     "sam_box": [
+      770.0,
+      339.0,
+      814.0,
+      358.0
+     ],
+     "score": 0.8622,
+     "area": 640,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.4
+    },
+    "-2": {
+     "prompt": [
+      769.3,
+      339.0,
+      816.2,
+      357.3
+     ],
+     "sam_box": [
+      770.0,
+      339.0,
+      815.0,
+      358.0
+     ],
+     "score": 0.8724,
+     "area": 664,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.7
+    },
+    "2": {
+     "prompt": [
+      769.3,
+      339.0,
+      816.2,
+      357.3
+     ],
+     "sam_box": [
+      771.0,
+      338.0,
+      816.0,
+      358.0
+     ],
+     "score": 0.8664,
+     "area": 697,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.0
+    },
+    "4": {
+     "prompt": [
+      769.3,
+      339.0,
+      816.2,
+      357.3
+     ],
+     "sam_box": [
+      772.0,
+      338.0,
+      816.0,
+      357.0
+     ],
+     "score": 0.8722,
+     "area": 678,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 46.9
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video13_00637.jpg#0",
+   "image": "TRK_video13_00637.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "medium",
+   "prompts": {
+    "INPUT": [
+     692.0,
+     636.0,
+     750.0,
+     659.2
+    ],
+    "M0": [
+     692.7,
+     640.1,
+     745.7,
+     657.7
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      692.0,
+      636.0,
+      750.0,
+      659.2
+     ],
+     "sam_box": [
+      691.0,
+      638.0,
+      749.0,
+      659.0
+     ],
+     "score": 0.7939,
+     "area": 1025,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.8
+    },
+    "M0": {
+     "prompt": [
+      692.7,
+      640.1,
+      745.7,
+      657.7
+     ],
+     "sam_box": [
+      692.0,
+      640.0,
+      747.0,
+      659.0
+     ],
+     "score": 0.8199,
+     "area": 795,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.8
+    },
+    "_timing": {
+     "embed_ms": 1444.0
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      709.0,
+      662.0,
+      778.0,
+      689.0
+     ],
+     "prompt": [
+      709.0,
+      662.0,
+      778.0,
+      689.0
+     ],
+     "sam_box": [
+      712.0,
+      665.0,
+      770.0,
+      688.0
+     ],
+     "score": 0.8217,
+     "area": 920,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.5
+    },
+    "16": {
+     "human_box": [
+      668.0,
+      587.0,
+      728.0,
+      616.0
+     ],
+     "prompt": [
+      668.0,
+      587.0,
+      728.0,
+      616.0
+     ],
+     "sam_box": [
+      678.0,
+      588.0,
+      724.0,
+      616.0
+     ],
+     "score": 0.7946,
+     "area": 1012,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.7
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      692.7,
+      640.1,
+      745.7,
+      657.7
+     ],
+     "sam_box": [
+      693.0,
+      638.0,
+      752.0,
+      659.0
+     ],
+     "score": 0.7827,
+     "area": 755,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.3
+    },
+    "-2": {
+     "prompt": [
+      692.7,
+      640.1,
+      745.7,
+      657.7
+     ],
+     "sam_box": [
+      696.0,
+      643.0,
+      748.0,
+      661.0
+     ],
+     "score": 0.8412,
+     "area": 675,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.8
+    },
+    "2": {
+     "prompt": [
+      692.7,
+      640.1,
+      745.7,
+      657.7
+     ],
+     "sam_box": [
+      689.0,
+      634.0,
+      754.0,
+      661.0
+     ],
+     "score": 0.7945,
+     "area": 1340,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 49.1
+    },
+    "4": {
+     "prompt": [
+      692.7,
+      640.1,
+      745.7,
+      657.7
+     ],
+     "sam_box": [
+      691.0,
+      635.0,
+      759.0,
+      658.0
+     ],
+     "score": 0.8014,
+     "area": 1013,
+     "kept_components": 2,
+     "dropped_components": 0,
+     "predict_ms": 49.4
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video13_01170.jpg#0",
+   "image": "TRK_video13_01170.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "high",
+   "prompts": {
+    "INPUT": [
+     1021.1,
+     324.3,
+     1094.9,
+     371.9
+    ],
+    "M0": [
+     1035.6,
+     338.6,
+     1080.4,
+     356.3
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      1021.1,
+      324.3,
+      1094.9,
+      371.9
+     ],
+     "sam_box": [
+      1016.0,
+      332.0,
+      1106.0,
+      369.0
+     ],
+     "score": 0.8984,
+     "area": 2724,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.9
+    },
+    "M0": {
+     "prompt": [
+      1035.6,
+      338.6,
+      1080.4,
+      356.3
+     ],
+     "sam_box": [
+      1036.0,
+      338.0,
+      1081.0,
+      358.0
+     ],
+     "score": 0.869,
+     "area": 631,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.2
+    },
+    "_timing": {
+     "embed_ms": 1455.7
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      1036.0,
+      301.0,
+      1092.0,
+      332.0
+     ],
+     "prompt": [
+      1036.0,
+      301.0,
+      1092.0,
+      332.0
+     ],
+     "sam_box": [
+      1040.0,
+      300.0,
+      1093.0,
+      333.0
+     ],
+     "score": 0.8269,
+     "area": 1313,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.8
+    },
+    "16": {
+     "human_box": [
+      1030.0,
+      349.0,
+      1083.0,
+      386.0
+     ],
+     "prompt": [
+      1030.0,
+      349.0,
+      1083.0,
+      386.0
+     ],
+     "sam_box": [
+      1032.0,
+      346.0,
+      1084.0,
+      387.0
+     ],
+     "score": 0.8111,
+     "area": 1515,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.2
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      1035.6,
+      338.6,
+      1080.4,
+      356.3
+     ],
+     "sam_box": [
+      1038.0,
+      335.0,
+      1077.0,
+      357.0
+     ],
+     "score": 0.818,
+     "area": 705,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.7
+    },
+    "-2": {
+     "prompt": [
+      1035.6,
+      338.6,
+      1080.4,
+      356.3
+     ],
+     "sam_box": [
+      1038.0,
+      335.0,
+      1080.0,
+      357.0
+     ],
+     "score": 0.8524,
+     "area": 652,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.5
+    },
+    "2": {
+     "prompt": [
+      1035.6,
+      338.6,
+      1080.4,
+      356.3
+     ],
+     "sam_box": [
+      1036.0,
+      341.0,
+      1081.0,
+      361.0
+     ],
+     "score": 0.8708,
+     "area": 585,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.8
+    },
+    "4": {
+     "prompt": [
+      1035.6,
+      338.6,
+      1080.4,
+      356.3
+     ],
+     "sam_box": [
+      1033.0,
+      343.0,
+      1082.0,
+      360.0
+     ],
+     "score": 0.871,
+     "area": 606,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.1
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video13_01518.jpg#0",
+   "image": "TRK_video13_01518.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "medium",
+   "prompts": {
+    "INPUT": [
+     1027.0,
+     519.1,
+     1081.0,
+     540.0
+    ],
+    "M0": [
+     1034.2,
+     517.8,
+     1072.1,
+     535.0
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      1027.0,
+      519.1,
+      1081.0,
+      540.0
+     ],
+     "sam_box": [
+      1032.0,
+      517.0,
+      1074.0,
+      535.0
+     ],
+     "score": 0.8291,
+     "area": 501,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.5
+    },
+    "M0": {
+     "prompt": [
+      1034.2,
+      517.8,
+      1072.1,
+      535.0
+     ],
+     "sam_box": [
+      1035.0,
+      517.0,
+      1072.0,
+      534.0
+     ],
+     "score": 0.855,
+     "area": 425,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.2
+    },
+    "_timing": {
+     "embed_ms": 1466.7
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      1031.0,
+      510.0,
+      1077.0,
+      536.0
+     ],
+     "prompt": [
+      1031.0,
+      510.0,
+      1077.0,
+      536.0
+     ],
+     "sam_box": [
+      1037.0,
+      512.0,
+      1072.0,
+      531.0
+     ],
+     "score": 0.8474,
+     "area": 509,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.6
+    },
+    "16": {
+     "human_box": [
+      1032.0,
+      484.0,
+      1069.0,
+      510.0
+     ],
+     "prompt": [
+      1032.0,
+      484.0,
+      1069.0,
+      510.0
+     ],
+     "sam_box": [
+      1036.0,
+      485.0,
+      1068.0,
+      505.0
+     ],
+     "score": 0.8513,
+     "area": 472,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 46.5
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      1034.2,
+      517.8,
+      1072.1,
+      535.0
+     ],
+     "sam_box": [
+      1034.0,
+      517.0,
+      1071.0,
+      534.0
+     ],
+     "score": 0.8563,
+     "area": 440,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.6
+    },
+    "-2": {
+     "prompt": [
+      1034.2,
+      517.8,
+      1072.1,
+      535.0
+     ],
+     "sam_box": [
+      1035.0,
+      517.0,
+      1071.0,
+      534.0
+     ],
+     "score": 0.8554,
+     "area": 413,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.9
+    },
+    "2": {
+     "prompt": [
+      1034.2,
+      517.8,
+      1072.1,
+      535.0
+     ],
+     "sam_box": [
+      1035.0,
+      516.0,
+      1071.0,
+      535.0
+     ],
+     "score": 0.8603,
+     "area": 475,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.7
+    },
+    "4": {
+     "prompt": [
+      1034.2,
+      517.8,
+      1072.1,
+      535.0
+     ],
+     "sam_box": [
+      1035.0,
+      514.0,
+      1071.0,
+      531.0
+     ],
+     "score": 0.8539,
+     "area": 426,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.2
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video13_01765.jpg#0",
+   "image": "TRK_video13_01765.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "low",
+   "prompts": {
+    "INPUT": [
+     957.7,
+     444.0,
+     981.0,
+     466.0
+    ],
+    "M0": [
+     960.2,
+     447.1,
+     975.4,
+     457.8
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      957.7,
+      444.0,
+      981.0,
+      466.0
+     ],
+     "sam_box": [
+      957.0,
+      444.0,
+      978.0,
+      460.0
+     ],
+     "score": 0.8204,
+     "area": 229,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.1
+    },
+    "M0": {
+     "prompt": [
+      960.2,
+      447.1,
+      975.4,
+      457.8
+     ],
+     "sam_box": [
+      959.0,
+      446.0,
+      977.0,
+      459.0
+     ],
+     "score": 0.8477,
+     "area": 173,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.2
+    },
+    "_timing": {
+     "embed_ms": 1469.6
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      951.0,
+      475.0,
+      989.0,
+      497.0
+     ],
+     "prompt": [
+      951.0,
+      475.0,
+      989.0,
+      497.0
+     ],
+     "sam_box": [
+      950.0,
+      477.0,
+      985.0,
+      493.0
+     ],
+     "score": 0.8167,
+     "area": 397,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.7
+    },
+    "16": {
+     "human_box": [
+      950.0,
+      433.0,
+      990.0,
+      458.0
+     ],
+     "prompt": [
+      950.0,
+      433.0,
+      990.0,
+      458.0
+     ],
+     "sam_box": [
+      947.0,
+      436.0,
+      988.0,
+      455.0
+     ],
+     "score": 0.7819,
+     "area": 492,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.2
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      960.2,
+      447.1,
+      975.4,
+      457.8
+     ],
+     "sam_box": [
+      961.0,
+      448.0,
+      977.0,
+      460.0
+     ],
+     "score": 0.8214,
+     "area": 143,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.8
+    },
+    "-2": {
+     "prompt": [
+      960.2,
+      447.1,
+      975.4,
+      457.8
+     ],
+     "sam_box": [
+      960.0,
+      448.0,
+      976.0,
+      460.0
+     ],
+     "score": 0.8398,
+     "area": 138,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.7
+    },
+    "2": {
+     "prompt": [
+      960.2,
+      447.1,
+      975.4,
+      457.8
+     ],
+     "sam_box": [
+      958.0,
+      444.0,
+      974.0,
+      458.0
+     ],
+     "score": 0.8319,
+     "area": 166,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.2
+    },
+    "4": {
+     "prompt": [
+      960.2,
+      447.1,
+      975.4,
+      457.8
+     ],
+     "sam_box": [
+      961.0,
+      444.0,
+      975.0,
+      457.0
+     ],
+     "score": 0.8269,
+     "area": 153,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.6
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video14_00198.jpg#0",
+   "image": "TRK_video14_00198.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "high",
+   "prompts": {
+    "INPUT": [
+     901.1,
+     824.2,
+     974.1,
+     854.2
+    ],
+    "M0": [
+     887.2,
+     827.8,
+     957.4,
+     858.2
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      901.1,
+      824.2,
+      974.1,
+      854.2
+     ],
+     "sam_box": [
+      889.0,
+      828.0,
+      957.0,
+      860.0
+     ],
+     "score": 0.8715,
+     "area": 1209,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.9
+    },
+    "M0": {
+     "prompt": [
+      887.2,
+      827.8,
+      957.4,
+      858.2
+     ],
+     "sam_box": [
+      887.0,
+      829.0,
+      956.0,
+      860.0
+     ],
+     "score": 0.9118,
+     "area": 1236,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.7
+    },
+    "_timing": {
+     "embed_ms": 1442.3
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      837.0,
+      784.0,
+      921.0,
+      829.0
+     ],
+     "prompt": [
+      837.0,
+      784.0,
+      921.0,
+      829.0
+     ],
+     "sam_box": [
+      842.0,
+      790.0,
+      915.0,
+      820.0
+     ],
+     "score": 0.8125,
+     "area": 1353,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.1
+    },
+    "16": {
+     "human_box": [
+      920.0,
+      848.0,
+      986.0,
+      887.0
+     ],
+     "prompt": [
+      920.0,
+      848.0,
+      986.0,
+      887.0
+     ],
+     "sam_box": [
+      919.0,
+      852.0,
+      982.0,
+      882.0
+     ],
+     "score": 0.8847,
+     "area": 1107,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.3
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      887.2,
+      827.8,
+      957.4,
+      858.2
+     ],
+     "sam_box": [
+      881.0,
+      820.0,
+      950.0,
+      852.0
+     ],
+     "score": 0.8198,
+     "area": 1237,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.5
+    },
+    "-2": {
+     "prompt": [
+      887.2,
+      827.8,
+      957.4,
+      858.2
+     ],
+     "sam_box": [
+      886.0,
+      824.0,
+      953.0,
+      856.0
+     ],
+     "score": 0.8861,
+     "area": 1301,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.6
+    },
+    "2": {
+     "prompt": [
+      887.2,
+      827.8,
+      957.4,
+      858.2
+     ],
+     "sam_box": [
+      893.0,
+      832.0,
+      960.0,
+      863.0
+     ],
+     "score": 0.8931,
+     "area": 1235,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.4
+    },
+    "4": {
+     "prompt": [
+      887.2,
+      827.8,
+      957.4,
+      858.2
+     ],
+     "sam_box": [
+      897.0,
+      836.0,
+      960.0,
+      865.0
+     ],
+     "score": 0.8683,
+     "area": 1186,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.9
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video14_00281.jpg#0",
+   "image": "TRK_video14_00281.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "medium",
+   "prompts": {
+    "INPUT": [
+     984.4,
+     681.9,
+     1074.4,
+     725.1
+    ],
+    "M0": [
+     1003.1,
+     688.6,
+     1066.4,
+     713.1
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      984.4,
+      681.9,
+      1074.4,
+      725.1
+     ],
+     "sam_box": [
+      997.0,
+      685.0,
+      1085.0,
+      717.0
+     ],
+     "score": 0.7154,
+     "area": 1933,
+     "kept_components": 1,
+     "dropped_components": 4,
+     "predict_ms": 49.1
+    },
+    "M0": {
+     "prompt": [
+      1003.1,
+      688.6,
+      1066.4,
+      713.1
+     ],
+     "sam_box": [
+      1006.0,
+      690.0,
+      1062.0,
+      715.0
+     ],
+     "score": 0.7864,
+     "area": 853,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.2
+    },
+    "_timing": {
+     "embed_ms": 1462.6
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      996.0,
+      702.0,
+      1056.0,
+      736.0
+     ],
+     "prompt": [
+      996.0,
+      702.0,
+      1056.0,
+      736.0
+     ],
+     "sam_box": [
+      1004.0,
+      702.0,
+      1059.0,
+      735.0
+     ],
+     "score": 0.8092,
+     "area": 1055,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.9
+    },
+    "16": {
+     "human_box": [
+      987.0,
+      670.0,
+      1062.0,
+      707.0
+     ],
+     "prompt": [
+      987.0,
+      670.0,
+      1062.0,
+      707.0
+     ],
+     "sam_box": [
+      990.0,
+      673.0,
+      1061.0,
+      712.0
+     ],
+     "score": 0.6988,
+     "area": 1820,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.8
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      1003.1,
+      688.6,
+      1066.4,
+      713.1
+     ],
+     "sam_box": [
+      1006.0,
+      691.0,
+      1062.0,
+      715.0
+     ],
+     "score": 0.746,
+     "area": 675,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.1
+    },
+    "-2": {
+     "prompt": [
+      1003.1,
+      688.6,
+      1066.4,
+      713.1
+     ],
+     "sam_box": [
+      1005.0,
+      691.0,
+      1063.0,
+      716.0
+     ],
+     "score": 0.7469,
+     "area": 1169,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.3
+    },
+    "2": {
+     "prompt": [
+      1003.1,
+      688.6,
+      1066.4,
+      713.1
+     ],
+     "sam_box": [
+      1007.0,
+      688.0,
+      1064.0,
+      715.0
+     ],
+     "score": 0.7631,
+     "area": 1219,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.8
+    },
+    "4": {
+     "prompt": [
+      1003.1,
+      688.6,
+      1066.4,
+      713.1
+     ],
+     "sam_box": [
+      1005.0,
+      688.0,
+      1061.0,
+      715.0
+     ],
+     "score": 0.7486,
+     "area": 862,
+     "kept_components": 2,
+     "dropped_components": 0,
+     "predict_ms": 50.6
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video14_00341.jpg#0",
+   "image": "TRK_video14_00341.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "high",
+   "prompts": {
+    "INPUT": [
+     829.8,
+     626.4,
+     943.2,
+     671.0
+    ],
+    "M0": [
+     846.7,
+     632.2,
+     922.7,
+     663.0
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      829.8,
+      626.4,
+      943.2,
+      671.0
+     ],
+     "sam_box": [
+      847.0,
+      632.0,
+      927.0,
+      669.0
+     ],
+     "score": 0.7915,
+     "area": 1697,
+     "kept_components": 1,
+     "dropped_components": 3,
+     "predict_ms": 49.3
+    },
+    "M0": {
+     "prompt": [
+      846.7,
+      632.2,
+      922.7,
+      663.0
+     ],
+     "sam_box": [
+      853.0,
+      634.0,
+      915.0,
+      665.0
+     ],
+     "score": 0.864,
+     "area": 1172,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.6
+    },
+    "_timing": {
+     "embed_ms": 1470.4
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      913.0,
+      638.0,
+      982.0,
+      677.0
+     ],
+     "prompt": [
+      913.0,
+      638.0,
+      982.0,
+      677.0
+     ],
+     "sam_box": [
+      917.0,
+      643.0,
+      977.0,
+      675.0
+     ],
+     "score": 0.8705,
+     "area": 1166,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.7
+    },
+    "16": {
+     "human_box": [
+      788.0,
+      626.0,
+      862.0,
+      662.0
+     ],
+     "prompt": [
+      788.0,
+      626.0,
+      862.0,
+      662.0
+     ],
+     "sam_box": [
+      790.0,
+      625.0,
+      855.0,
+      661.0
+     ],
+     "score": 0.831,
+     "area": 1444,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.9
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      846.7,
+      632.2,
+      922.7,
+      663.0
+     ],
+     "sam_box": [
+      863.0,
+      637.0,
+      927.0,
+      666.0
+     ],
+     "score": 0.7897,
+     "area": 1107,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 48.2
+    },
+    "-2": {
+     "prompt": [
+      846.7,
+      632.2,
+      922.7,
+      663.0
+     ],
+     "sam_box": [
+      862.0,
+      635.0,
+      919.0,
+      666.0
+     ],
+     "score": 0.847,
+     "area": 1135,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.2
+    },
+    "2": {
+     "prompt": [
+      846.7,
+      632.2,
+      922.7,
+      663.0
+     ],
+     "sam_box": [
+      847.0,
+      633.0,
+      907.0,
+      665.0
+     ],
+     "score": 0.8158,
+     "area": 1183,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.6
+    },
+    "4": {
+     "prompt": [
+      846.7,
+      632.2,
+      922.7,
+      663.0
+     ],
+     "sam_box": [
+      839.0,
+      630.0,
+      900.0,
+      665.0
+     ],
+     "score": 0.7686,
+     "area": 1218,
+     "kept_components": 1,
+     "dropped_components": 3,
+     "predict_ms": 48.7
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video14_00433.jpg#0",
+   "image": "TRK_video14_00433.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "high",
+   "prompts": {
+    "INPUT": [
+     867.0,
+     702.0,
+     930.0,
+     736.0
+    ],
+    "M0": [
+     875.3,
+     706.4,
+     923.8,
+     733.6
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      867.0,
+      702.0,
+      930.0,
+      736.0
+     ],
+     "sam_box": [
+      872.0,
+      706.0,
+      927.0,
+      735.0
+     ],
+     "score": 0.8199,
+     "area": 918,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.6
+    },
+    "M0": {
+     "prompt": [
+      875.3,
+      706.4,
+      923.8,
+      733.6
+     ],
+     "sam_box": [
+      877.0,
+      707.0,
+      922.0,
+      734.0
+     ],
+     "score": 0.8284,
+     "area": 805,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.7
+    },
+    "_timing": {
+     "embed_ms": 1469.7
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      847.0,
+      687.0,
+      915.0,
+      721.0
+     ],
+     "prompt": [
+      847.0,
+      687.0,
+      915.0,
+      721.0
+     ],
+     "sam_box": [
+      852.0,
+      689.0,
+      912.0,
+      718.0
+     ],
+     "score": 0.8446,
+     "area": 1292,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 47.7
+    },
+    "16": {
+     "human_box": [
+      854.0,
+      699.0,
+      920.0,
+      735.0
+     ],
+     "prompt": [
+      854.0,
+      699.0,
+      920.0,
+      735.0
+     ],
+     "sam_box": [
+      855.0,
+      703.0,
+      914.0,
+      732.0
+     ],
+     "score": 0.7979,
+     "area": 1166,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 48.8
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      875.3,
+      706.4,
+      923.8,
+      733.6
+     ],
+     "sam_box": [
+      875.0,
+      705.0,
+      926.0,
+      731.0
+     ],
+     "score": 0.819,
+     "area": 762,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.7
+    },
+    "-2": {
+     "prompt": [
+      875.3,
+      706.4,
+      923.8,
+      733.6
+     ],
+     "sam_box": [
+      875.0,
+      707.0,
+      920.0,
+      734.0
+     ],
+     "score": 0.8432,
+     "area": 757,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.6
+    },
+    "2": {
+     "prompt": [
+      875.3,
+      706.4,
+      923.8,
+      733.6
+     ],
+     "sam_box": [
+      878.0,
+      708.0,
+      920.0,
+      735.0
+     ],
+     "score": 0.8532,
+     "area": 800,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.2
+    },
+    "4": {
+     "prompt": [
+      875.3,
+      706.4,
+      923.8,
+      733.6
+     ],
+     "sam_box": [
+      876.0,
+      708.0,
+      923.0,
+      736.0
+     ],
+     "score": 0.8424,
+     "area": 805,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.3
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video14_00503.jpg#0",
+   "image": "TRK_video14_00503.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "medium",
+   "prompts": {
+    "INPUT": [
+     711.5,
+     664.0,
+     761.0,
+     697.0
+    ],
+    "M0": [
+     703.3,
+     660.8,
+     760.2,
+     691.6
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      711.5,
+      664.0,
+      761.0,
+      697.0
+     ],
+     "sam_box": [
+      706.0,
+      664.0,
+      760.0,
+      691.0
+     ],
+     "score": 0.747,
+     "area": 928,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.9
+    },
+    "M0": {
+     "prompt": [
+      703.3,
+      660.8,
+      760.2,
+      691.6
+     ],
+     "sam_box": [
+      703.0,
+      663.0,
+      759.0,
+      690.0
+     ],
+     "score": 0.7747,
+     "area": 978,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.1
+    },
+    "_timing": {
+     "embed_ms": 1492.3
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      761.0,
+      665.0,
+      822.0,
+      701.0
+     ],
+     "prompt": [
+      761.0,
+      665.0,
+      822.0,
+      701.0
+     ],
+     "sam_box": [
+      762.0,
+      668.0,
+      823.0,
+      707.0
+     ],
+     "score": 0.7564,
+     "area": 1973,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.8
+    },
+    "16": {
+     "human_box": [
+      626.0,
+      653.0,
+      685.0,
+      694.0
+     ],
+     "prompt": [
+      626.0,
+      653.0,
+      685.0,
+      694.0
+     ],
+     "sam_box": [
+      626.0,
+      655.0,
+      681.0,
+      691.0
+     ],
+     "score": 0.7591,
+     "area": 1187,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.1
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      703.3,
+      660.8,
+      760.2,
+      691.6
+     ],
+     "sam_box": [
+      714.0,
+      664.0,
+      769.0,
+      692.0
+     ],
+     "score": 0.7689,
+     "area": 974,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.5
+    },
+    "-2": {
+     "prompt": [
+      703.3,
+      660.8,
+      760.2,
+      691.6
+     ],
+     "sam_box": [
+      709.0,
+      664.0,
+      762.0,
+      693.0
+     ],
+     "score": 0.8318,
+     "area": 1015,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.0
+    },
+    "2": {
+     "prompt": [
+      703.3,
+      660.8,
+      760.2,
+      691.6
+     ],
+     "sam_box": [
+      694.0,
+      663.0,
+      755.0,
+      691.0
+     ],
+     "score": 0.7378,
+     "area": 1132,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.7
+    },
+    "4": {
+     "prompt": [
+      703.3,
+      660.8,
+      760.2,
+      691.6
+     ],
+     "sam_box": [
+      694.0,
+      663.0,
+      741.0,
+      691.0
+     ],
+     "score": 0.6718,
+     "area": 907,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 49.5
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video17_00239.jpg#0",
+   "image": "TRK_video17_00239.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "low",
+   "prompts": {
+    "INPUT": [
+     800.0,
+     356.0,
+     858.0,
+     390.0
+    ],
+    "M0": [
+     809.0,
+     358.6,
+     854.6,
+     383.7
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      800.0,
+      356.0,
+      858.0,
+      390.0
+     ],
+     "sam_box": [
+      807.0,
+      358.0,
+      855.0,
+      385.0
+     ],
+     "score": 0.8409,
+     "area": 974,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.3
+    },
+    "M0": {
+     "prompt": [
+      809.0,
+      358.6,
+      854.6,
+      383.7
+     ],
+     "sam_box": [
+      808.0,
+      359.0,
+      855.0,
+      383.0
+     ],
+     "score": 0.8639,
+     "area": 855,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.7
+    },
+    "_timing": {
+     "embed_ms": 1464.8
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      667.0,
+      318.0,
+      723.0,
+      346.0
+     ],
+     "prompt": [
+      667.0,
+      318.0,
+      723.0,
+      346.0
+     ],
+     "sam_box": [
+      671.0,
+      322.0,
+      718.0,
+      340.0
+     ],
+     "score": 0.7777,
+     "area": 619,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.0
+    },
+    "16": {
+     "human_box": [
+      901.0,
+      429.0,
+      953.0,
+      468.0
+     ],
+     "prompt": [
+      901.0,
+      429.0,
+      953.0,
+      468.0
+     ],
+     "sam_box": [
+      901.0,
+      432.0,
+      957.0,
+      462.0
+     ],
+     "score": 0.7759,
+     "area": 1248,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.5
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      809.0,
+      358.6,
+      854.6,
+      383.7
+     ],
+     "sam_box": [
+      807.0,
+      360.0,
+      860.0,
+      385.0
+     ],
+     "score": 0.6761,
+     "area": 949,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 48.0
+    },
+    "-2": {
+     "prompt": [
+      809.0,
+      358.6,
+      854.6,
+      383.7
+     ],
+     "sam_box": [
+      810.0,
+      356.0,
+      855.0,
+      383.0
+     ],
+     "score": 0.8024,
+     "area": 911,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.7
+    },
+    "2": {
+     "prompt": [
+      809.0,
+      358.6,
+      854.6,
+      383.7
+     ],
+     "sam_box": [
+      820.0,
+      364.0,
+      867.0,
+      385.0
+     ],
+     "score": 0.8551,
+     "area": 783,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.8
+    },
+    "4": {
+     "prompt": [
+      809.0,
+      358.6,
+      854.6,
+      383.7
+     ],
+     "sam_box": [
+      810.0,
+      361.0,
+      861.0,
+      392.0
+     ],
+     "score": 0.7456,
+     "area": 1019,
+     "kept_components": 1,
+     "dropped_components": 2,
+     "predict_ms": 48.5
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video17_00359.jpg#0",
+   "image": "TRK_video17_00359.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "low",
+   "prompts": {
+    "INPUT": [
+     1563.6,
+     371.5,
+     1639.9,
+     417.3
+    ],
+    "M0": [
+     1575.2,
+     379.4,
+     1621.5,
+     405.0
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      1563.6,
+      371.5,
+      1639.9,
+      417.3
+     ],
+     "sam_box": [
+      1569.0,
+      375.0,
+      1631.0,
+      408.0
+     ],
+     "score": 0.817,
+     "area": 1367,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.2
+    },
+    "M0": {
+     "prompt": [
+      1575.2,
+      379.4,
+      1621.5,
+      405.0
+     ],
+     "sam_box": [
+      1575.0,
+      378.0,
+      1623.0,
+      404.0
+     ],
+     "score": 0.842,
+     "area": 908,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.5
+    },
+    "_timing": {
+     "embed_ms": 1478.4
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      1447.0,
+      376.0,
+      1497.0,
+      415.0
+     ],
+     "prompt": [
+      1447.0,
+      376.0,
+      1497.0,
+      415.0
+     ],
+     "sam_box": [
+      1440.0,
+      371.0,
+      1495.0,
+      408.0
+     ],
+     "score": 0.784,
+     "area": 1344,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.1
+    },
+    "16": {
+     "human_box": [
+      1723.0,
+      412.0,
+      1773.0,
+      445.0
+     ],
+     "prompt": [
+      1723.0,
+      412.0,
+      1773.0,
+      445.0
+     ],
+     "sam_box": [
+      1720.0,
+      415.0,
+      1773.0,
+      441.0
+     ],
+     "score": 0.6771,
+     "area": 835,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.0
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      1575.2,
+      379.4,
+      1621.5,
+      405.0
+     ],
+     "sam_box": [
+      1575.0,
+      380.0,
+      1626.0,
+      407.0
+     ],
+     "score": 0.6669,
+     "area": 1044,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.5
+    },
+    "-2": {
+     "prompt": [
+      1575.2,
+      379.4,
+      1621.5,
+      405.0
+     ],
+     "sam_box": [
+      1569.0,
+      380.0,
+      1601.0,
+      404.0
+     ],
+     "score": 0.7566,
+     "area": 526,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.3
+    },
+    "2": {
+     "prompt": [
+      1575.2,
+      379.4,
+      1621.5,
+      405.0
+     ],
+     "sam_box": [
+      1584.0,
+      379.0,
+      1626.0,
+      401.0
+     ],
+     "score": 0.7496,
+     "area": 707,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.0
+    },
+    "4": {
+     "prompt": [
+      1575.2,
+      379.4,
+      1621.5,
+      405.0
+     ],
+     "sam_box": [
+      1575.0,
+      377.0,
+      1638.0,
+      409.0
+     ],
+     "score": 0.6865,
+     "area": 1366,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.0
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video17_00602.jpg#0",
+   "image": "TRK_video17_00602.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "low",
+   "prompts": {
+    "INPUT": [
+     947.5,
+     369.7,
+     999.5,
+     400.7
+    ],
+    "M0": [
+     946.1,
+     374.7,
+     986.8,
+     400.4
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      947.5,
+      369.7,
+      999.5,
+      400.7
+     ],
+     "sam_box": [
+      944.0,
+      374.0,
+      989.0,
+      401.0
+     ],
+     "score": 0.8315,
+     "area": 942,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.3
+    },
+    "M0": {
+     "prompt": [
+      946.1,
+      374.7,
+      986.8,
+      400.4
+     ],
+     "sam_box": [
+      944.0,
+      375.0,
+      987.0,
+      401.0
+     ],
+     "score": 0.8606,
+     "area": 846,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.9
+    },
+    "_timing": {
+     "embed_ms": 1461.2
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      977.0,
+      461.0,
+      1036.0,
+      502.0
+     ],
+     "prompt": [
+      977.0,
+      461.0,
+      1036.0,
+      502.0
+     ],
+     "sam_box": [
+      973.0,
+      463.0,
+      1032.0,
+      495.0
+     ],
+     "score": 0.8295,
+     "area": 1102,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 46.6
+    },
+    "16": {
+     "human_box": [
+      923.0,
+      312.0,
+      965.0,
+      357.0
+     ],
+     "prompt": [
+      923.0,
+      312.0,
+      965.0,
+      357.0
+     ],
+     "sam_box": [
+      925.0,
+      319.0,
+      966.0,
+      349.0
+     ],
+     "score": 0.7966,
+     "area": 831,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.9
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      946.1,
+      374.7,
+      986.8,
+      400.4
+     ],
+     "sam_box": [
+      943.0,
+      373.0,
+      992.0,
+      405.0
+     ],
+     "score": 0.8259,
+     "area": 1134,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.0
+    },
+    "-2": {
+     "prompt": [
+      946.1,
+      374.7,
+      986.8,
+      400.4
+     ],
+     "sam_box": [
+      946.0,
+      373.0,
+      986.0,
+      402.0
+     ],
+     "score": 0.8105,
+     "area": 890,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.7
+    },
+    "2": {
+     "prompt": [
+      946.1,
+      374.7,
+      986.8,
+      400.4
+     ],
+     "sam_box": [
+      947.0,
+      369.0,
+      986.0,
+      397.0
+     ],
+     "score": 0.7582,
+     "area": 793,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.7
+    },
+    "4": {
+     "prompt": [
+      946.1,
+      374.7,
+      986.8,
+      400.4
+     ],
+     "sam_box": [
+      947.0,
+      372.0,
+      986.0,
+      403.0
+     ],
+     "score": 0.7677,
+     "area": 953,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.0
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video17_00674.jpg#0",
+   "image": "TRK_video17_00674.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "medium",
+   "prompts": {
+    "INPUT": [
+     509.0,
+     475.5,
+     571.5,
+     525.2
+    ],
+    "M0": [
+     523.0,
+     490.0,
+     560.0,
+     513.0
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      509.0,
+      475.5,
+      571.5,
+      525.2
+     ],
+     "sam_box": [
+      519.0,
+      489.0,
+      565.0,
+      513.0
+     ],
+     "score": 0.7529,
+     "area": 810,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.9
+    },
+    "M0": {
+     "prompt": [
+      523.0,
+      490.0,
+      560.0,
+      513.0
+     ],
+     "sam_box": [
+      523.0,
+      490.0,
+      560.0,
+      512.0
+     ],
+     "score": 0.8621,
+     "area": 593,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.8
+    },
+    "_timing": {
+     "embed_ms": 1475.5
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      567.0,
+      404.0,
+      616.0,
+      442.0
+     ],
+     "prompt": [
+      567.0,
+      404.0,
+      616.0,
+      442.0
+     ],
+     "sam_box": [
+      569.0,
+      407.0,
+      614.0,
+      437.0
+     ],
+     "score": 0.8401,
+     "area": 906,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.8
+    },
+    "16": {
+     "human_box": [
+      431.0,
+      484.0,
+      479.0,
+      514.0
+     ],
+     "prompt": [
+      431.0,
+      484.0,
+      479.0,
+      514.0
+     ],
+     "sam_box": [
+      433.0,
+      486.0,
+      479.0,
+      511.0
+     ],
+     "score": 0.8192,
+     "area": 871,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.1
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      523.0,
+      490.0,
+      560.0,
+      513.0
+     ],
+     "sam_box": [
+      532.0,
+      485.0,
+      571.0,
+      508.0
+     ],
+     "score": 0.7722,
+     "area": 688,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.0
+    },
+    "-2": {
+     "prompt": [
+      523.0,
+      490.0,
+      560.0,
+      513.0
+     ],
+     "sam_box": [
+      526.0,
+      488.0,
+      568.0,
+      511.0
+     ],
+     "score": 0.8535,
+     "area": 632,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.2
+    },
+    "2": {
+     "prompt": [
+      523.0,
+      490.0,
+      560.0,
+      513.0
+     ],
+     "sam_box": [
+      521.0,
+      491.0,
+      555.0,
+      513.0
+     ],
+     "score": 0.8273,
+     "area": 560,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.9
+    },
+    "4": {
+     "prompt": [
+      523.0,
+      490.0,
+      560.0,
+      513.0
+     ],
+     "sam_box": [
+      520.0,
+      492.0,
+      548.0,
+      513.0
+     ],
+     "score": 0.8123,
+     "area": 396,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.7
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video17_00740.jpg#0",
+   "image": "TRK_video17_00740.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "medium",
+   "prompts": {
+    "INPUT": [
+     546.8,
+     536.4,
+     614.9,
+     584.2
+    ],
+    "M0": [
+     563.1,
+     547.4,
+     603.4,
+     570.3
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      546.8,
+      536.4,
+      614.9,
+      584.2
+     ],
+     "sam_box": [
+      561.0,
+      536.0,
+      612.0,
+      581.0
+     ],
+     "score": 0.7879,
+     "area": 1646,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.9
+    },
+    "M0": {
+     "prompt": [
+      563.1,
+      547.4,
+      603.4,
+      570.3
+     ],
+     "sam_box": [
+      564.0,
+      548.0,
+      607.0,
+      571.0
+     ],
+     "score": 0.8574,
+     "area": 758,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.9
+    },
+    "_timing": {
+     "embed_ms": 1449.8
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      537.0,
+      487.0,
+      577.0,
+      516.0
+     ],
+     "prompt": [
+      537.0,
+      487.0,
+      577.0,
+      516.0
+     ],
+     "sam_box": [
+      540.0,
+      488.0,
+      577.0,
+      512.0
+     ],
+     "score": 0.8095,
+     "area": 688,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.9
+    },
+    "16": {
+     "human_box": [
+      583.0,
+      549.0,
+      637.0,
+      591.0
+     ],
+     "prompt": [
+      583.0,
+      549.0,
+      637.0,
+      591.0
+     ],
+     "sam_box": [
+      586.0,
+      556.0,
+      638.0,
+      584.0
+     ],
+     "score": 0.7137,
+     "area": 869,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 48.3
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      563.1,
+      547.4,
+      603.4,
+      570.3
+     ],
+     "sam_box": [
+      565.0,
+      548.0,
+      609.0,
+      572.0
+     ],
+     "score": 0.7544,
+     "area": 634,
+     "kept_components": 3,
+     "dropped_components": 1,
+     "predict_ms": 48.0
+    },
+    "-2": {
+     "prompt": [
+      563.1,
+      547.4,
+      603.4,
+      570.3
+     ],
+     "sam_box": [
+      563.0,
+      543.0,
+      605.0,
+      566.0
+     ],
+     "score": 0.8289,
+     "area": 749,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.2
+    },
+    "2": {
+     "prompt": [
+      563.1,
+      547.4,
+      603.4,
+      570.3
+     ],
+     "sam_box": [
+      563.0,
+      551.0,
+      606.0,
+      572.0
+     ],
+     "score": 0.8519,
+     "area": 695,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 77.5
+    },
+    "4": {
+     "prompt": [
+      563.1,
+      547.4,
+      603.4,
+      570.3
+     ],
+     "sam_box": [
+      563.0,
+      553.0,
+      607.0,
+      572.0
+     ],
+     "score": 0.8492,
+     "area": 703,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 76.7
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video18_00190.jpg#0",
+   "image": "TRK_video18_00190.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "medium",
+   "prompts": {
+    "INPUT": [
+     1197.5,
+     443.5,
+     1244.5,
+     477.5
+    ],
+    "M0": [
+     1191.2,
+     453.8,
+     1228.8,
+     474.8
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      1197.5,
+      443.5,
+      1244.5,
+      477.5
+     ],
+     "sam_box": [
+      1192.0,
+      454.0,
+      1230.0,
+      476.0
+     ],
+     "score": 0.7786,
+     "area": 567,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.4
+    },
+    "M0": {
+     "prompt": [
+      1191.2,
+      453.8,
+      1228.8,
+      474.8
+     ],
+     "sam_box": [
+      1191.0,
+      455.0,
+      1228.0,
+      476.0
+     ],
+     "score": 0.8571,
+     "area": 511,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 52.8
+    },
+    "_timing": {
+     "embed_ms": 1394.4
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      1141.0,
+      446.0,
+      1186.0,
+      476.0
+     ],
+     "prompt": [
+      1141.0,
+      446.0,
+      1186.0,
+      476.0
+     ],
+     "sam_box": [
+      1143.0,
+      453.0,
+      1180.0,
+      474.0
+     ],
+     "score": 0.8255,
+     "area": 508,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.4
+    },
+    "16": {
+     "human_box": [
+      1256.0,
+      444.0,
+      1302.0,
+      480.0
+     ],
+     "prompt": [
+      1256.0,
+      444.0,
+      1302.0,
+      480.0
+     ],
+     "sam_box": [
+      1261.0,
+      449.0,
+      1296.0,
+      473.0
+     ],
+     "score": 0.7988,
+     "area": 495,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.3
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      1191.2,
+      453.8,
+      1228.8,
+      474.8
+     ],
+     "sam_box": [
+      1187.0,
+      456.0,
+      1212.0,
+      477.0
+     ],
+     "score": 0.6235,
+     "area": 299,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 76.9
+    },
+    "-2": {
+     "prompt": [
+      1191.2,
+      453.8,
+      1228.8,
+      474.8
+     ],
+     "sam_box": [
+      1184.0,
+      453.0,
+      1219.0,
+      477.0
+     ],
+     "score": 0.8206,
+     "area": 491,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.9
+    },
+    "2": {
+     "prompt": [
+      1191.2,
+      453.8,
+      1228.8,
+      474.8
+     ],
+     "sam_box": [
+      1202.0,
+      456.0,
+      1238.0,
+      474.0
+     ],
+     "score": 0.8155,
+     "area": 487,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.5
+    },
+    "4": {
+     "prompt": [
+      1191.2,
+      453.8,
+      1228.8,
+      474.8
+     ],
+     "sam_box": [
+      1200.0,
+      457.0,
+      1232.0,
+      472.0
+     ],
+     "score": 0.6447,
+     "area": 372,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.8
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video18_00307.jpg#0",
+   "image": "TRK_video18_00307.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "medium",
+   "prompts": {
+    "INPUT": [
+     935.0,
+     519.0,
+     974.0,
+     551.0
+    ],
+    "M0": [
+     937.3,
+     522.6,
+     968.3,
+     546.2
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      935.0,
+      519.0,
+      974.0,
+      551.0
+     ],
+     "sam_box": [
+      937.0,
+      523.0,
+      970.0,
+      548.0
+     ],
+     "score": 0.8252,
+     "area": 489,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.7
+    },
+    "M0": {
+     "prompt": [
+      937.3,
+      522.6,
+      968.3,
+      546.2
+     ],
+     "sam_box": [
+      937.0,
+      523.0,
+      969.0,
+      547.0
+     ],
+     "score": 0.8357,
+     "area": 448,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.1
+    },
+    "_timing": {
+     "embed_ms": 1466.3
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      1007.0,
+      454.0,
+      1051.0,
+      488.0
+     ],
+     "prompt": [
+      1007.0,
+      454.0,
+      1051.0,
+      488.0
+     ],
+     "sam_box": [
+      1012.0,
+      457.0,
+      1047.0,
+      482.0
+     ],
+     "score": 0.8293,
+     "area": 586,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.3
+    },
+    "16": {
+     "human_box": [
+      913.0,
+      552.0,
+      961.0,
+      578.0
+     ],
+     "prompt": [
+      913.0,
+      552.0,
+      961.0,
+      578.0
+     ],
+     "sam_box": [
+      918.0,
+      554.0,
+      957.0,
+      574.0
+     ],
+     "score": 0.8282,
+     "area": 560,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.7
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      937.3,
+      522.6,
+      968.3,
+      546.2
+     ],
+     "sam_box": [
+      940.0,
+      519.0,
+      972.0,
+      544.0
+     ],
+     "score": 0.612,
+     "area": 453,
+     "kept_components": 3,
+     "dropped_components": 1,
+     "predict_ms": 50.8
+    },
+    "-2": {
+     "prompt": [
+      937.3,
+      522.6,
+      968.3,
+      546.2
+     ],
+     "sam_box": [
+      944.0,
+      517.0,
+      974.0,
+      539.0
+     ],
+     "score": 0.8135,
+     "area": 411,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.2
+    },
+    "2": {
+     "prompt": [
+      937.3,
+      522.6,
+      968.3,
+      546.2
+     ],
+     "sam_box": [
+      932.0,
+      531.0,
+      964.0,
+      551.0
+     ],
+     "score": 0.646,
+     "area": 289,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 52.8
+    },
+    "4": {
+     "prompt": [
+      937.3,
+      522.6,
+      968.3,
+      546.2
+     ],
+     "sam_box": [
+      933.0,
+      522.0,
+      967.0,
+      550.0
+     ],
+     "score": 0.6768,
+     "area": 683,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.9
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video18_00471.jpg#0",
+   "image": "TRK_video18_00471.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "medium",
+   "prompts": {
+    "INPUT": [
+     1183.0,
+     565.0,
+     1225.0,
+     597.0
+    ],
+    "M0": [
+     1186.1,
+     569.8,
+     1218.2,
+     591.2
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      1183.0,
+      565.0,
+      1225.0,
+      597.0
+     ],
+     "sam_box": [
+      1187.0,
+      572.0,
+      1218.0,
+      592.0
+     ],
+     "score": 0.7997,
+     "area": 396,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.5
+    },
+    "M0": {
+     "prompt": [
+      1186.1,
+      569.8,
+      1218.2,
+      591.2
+     ],
+     "sam_box": [
+      1188.0,
+      572.0,
+      1216.0,
+      592.0
+     ],
+     "score": 0.8359,
+     "area": 350,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.6
+    },
+    "_timing": {
+     "embed_ms": 1467.7
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      1036.0,
+      568.0,
+      1080.0,
+      603.0
+     ],
+     "prompt": [
+      1036.0,
+      568.0,
+      1080.0,
+      603.0
+     ],
+     "sam_box": [
+      1039.0,
+      572.0,
+      1074.0,
+      598.0
+     ],
+     "score": 0.8346,
+     "area": 551,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.8
+    },
+    "16": {
+     "human_box": [
+      1245.0,
+      480.0,
+      1288.0,
+      510.0
+     ],
+     "prompt": [
+      1245.0,
+      480.0,
+      1288.0,
+      510.0
+     ],
+     "sam_box": [
+      1246.0,
+      486.0,
+      1282.0,
+      504.0
+     ],
+     "score": 0.814,
+     "area": 469,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.1
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      1186.1,
+      569.8,
+      1218.2,
+      591.2
+     ],
+     "sam_box": [
+      1184.0,
+      570.0,
+      1229.0,
+      591.0
+     ],
+     "score": 0.5791,
+     "area": 607,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 50.6
+    },
+    "-2": {
+     "prompt": [
+      1186.1,
+      569.8,
+      1218.2,
+      591.2
+     ],
+     "sam_box": [
+      1177.0,
+      576.0,
+      1205.0,
+      597.0
+     ],
+     "score": 0.7229,
+     "area": 323,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.7
+    },
+    "2": {
+     "prompt": [
+      1186.1,
+      569.8,
+      1218.2,
+      591.2
+     ],
+     "sam_box": [
+      1197.0,
+      566.0,
+      1228.0,
+      585.0
+     ],
+     "score": 0.7462,
+     "area": 330,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.0
+    },
+    "4": {
+     "prompt": [
+      1186.1,
+      569.8,
+      1218.2,
+      591.2
+     ],
+     "sam_box": [
+      1187.0,
+      568.0,
+      1220.0,
+      593.0
+     ],
+     "score": 0.6244,
+     "area": 465,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.5
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video18_00648.jpg#0",
+   "image": "TRK_video18_00648.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "medium",
+   "prompts": {
+    "INPUT": [
+     1362.0,
+     220.0,
+     1399.0,
+     254.0
+    ],
+    "M0": [
+     1366.3,
+     224.1,
+     1396.4,
+     245.3
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      1362.0,
+      220.0,
+      1399.0,
+      254.0
+     ],
+     "sam_box": [
+      1367.0,
+      225.0,
+      1395.0,
+      247.0
+     ],
+     "score": 0.8162,
+     "area": 415,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.2
+    },
+    "M0": {
+     "prompt": [
+      1366.3,
+      224.1,
+      1396.4,
+      245.3
+     ],
+     "sam_box": [
+      1368.0,
+      225.0,
+      1395.0,
+      246.0
+     ],
+     "score": 0.8246,
+     "area": 387,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.2
+    },
+    "_timing": {
+     "embed_ms": 1498.1
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      1281.0,
+      234.0,
+      1319.0,
+      264.0
+     ],
+     "prompt": [
+      1281.0,
+      234.0,
+      1319.0,
+      264.0
+     ],
+     "sam_box": [
+      1283.0,
+      241.0,
+      1314.0,
+      260.0
+     ],
+     "score": 0.826,
+     "area": 436,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.5
+    },
+    "16": {
+     "human_box": [
+      1416.0,
+      251.0,
+      1457.0,
+      278.0
+     ],
+     "prompt": [
+      1416.0,
+      251.0,
+      1457.0,
+      278.0
+     ],
+     "sam_box": [
+      1419.0,
+      258.0,
+      1453.0,
+      273.0
+     ],
+     "score": 0.783,
+     "area": 341,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.5
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      1366.3,
+      224.1,
+      1396.4,
+      245.3
+     ],
+     "sam_box": [
+      1358.0,
+      225.0,
+      1382.0,
+      245.0
+     ],
+     "score": 0.691,
+     "area": 317,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.6
+    },
+    "-2": {
+     "prompt": [
+      1366.3,
+      224.1,
+      1396.4,
+      245.3
+     ],
+     "sam_box": [
+      1360.0,
+      225.0,
+      1390.0,
+      246.0
+     ],
+     "score": 0.8212,
+     "area": 421,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.9
+    },
+    "2": {
+     "prompt": [
+      1366.3,
+      224.1,
+      1396.4,
+      245.3
+     ],
+     "sam_box": [
+      1374.0,
+      226.0,
+      1402.0,
+      247.0
+     ],
+     "score": 0.8298,
+     "area": 398,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.4
+    },
+    "4": {
+     "prompt": [
+      1366.3,
+      224.1,
+      1396.4,
+      245.3
+     ],
+     "sam_box": [
+      1378.0,
+      228.0,
+      1411.0,
+      249.0
+     ],
+     "score": 0.6693,
+     "area": 399,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 81.9
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video18_00859.jpg#0",
+   "image": "TRK_video18_00859.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "high",
+   "prompts": {
+    "INPUT": [
+     995.8,
+     392.3,
+     1070.4,
+     429.3
+    ],
+    "M0": [
+     1012.3,
+     404.6,
+     1052.7,
+     421.2
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      995.8,
+      392.3,
+      1070.4,
+      429.3
+     ],
+     "sam_box": [
+      1011.0,
+      404.0,
+      1054.0,
+      422.0
+     ],
+     "score": 0.7207,
+     "area": 528,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.4
+    },
+    "M0": {
+     "prompt": [
+      1012.3,
+      404.6,
+      1052.7,
+      421.2
+     ],
+     "sam_box": [
+      1013.0,
+      405.0,
+      1053.0,
+      421.0
+     ],
+     "score": 0.8021,
+     "area": 421,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.1
+    },
+    "_timing": {
+     "embed_ms": 1431.2
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      1075.0,
+      436.0,
+      1122.0,
+      461.0
+     ],
+     "prompt": [
+      1075.0,
+      436.0,
+      1122.0,
+      461.0
+     ],
+     "sam_box": [
+      1077.0,
+      438.0,
+      1116.0,
+      455.0
+     ],
+     "score": 0.8049,
+     "area": 455,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.1
+    },
+    "16": {
+     "human_box": [
+      937.0,
+      382.0,
+      990.0,
+      412.0
+     ],
+     "prompt": [
+      937.0,
+      382.0,
+      990.0,
+      412.0
+     ],
+     "sam_box": [
+      944.0,
+      386.0,
+      988.0,
+      406.0
+     ],
+     "score": 0.8307,
+     "area": 582,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.4
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      1012.3,
+      404.6,
+      1052.7,
+      421.2
+     ],
+     "sam_box": [
+      1025.0,
+      415.0,
+      1064.0,
+      424.0
+     ],
+     "score": 0.6013,
+     "area": 238,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 52.2
+    },
+    "-2": {
+     "prompt": [
+      1012.3,
+      404.6,
+      1052.7,
+      421.2
+     ],
+     "sam_box": [
+      1022.0,
+      410.0,
+      1058.0,
+      427.0
+     ],
+     "score": 0.8076,
+     "area": 401,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 79.8
+    },
+    "2": {
+     "prompt": [
+      1012.3,
+      404.6,
+      1052.7,
+      421.2
+     ],
+     "sam_box": [
+      1010.0,
+      400.0,
+      1043.0,
+      416.0
+     ],
+     "score": 0.671,
+     "area": 332,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 82.1
+    },
+    "4": {
+     "prompt": [
+      1012.3,
+      404.6,
+      1052.7,
+      421.2
+     ],
+     "sam_box": [
+      1008.0,
+      403.0,
+      1033.0,
+      414.0
+     ],
+     "score": 0.5661,
+     "area": 146,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.5
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video20_00064.jpg#0",
+   "image": "TRK_video20_00064.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "medium",
+   "prompts": {
+    "INPUT": [
+     607.0,
+     360.0,
+     656.0,
+     382.7
+    ],
+    "M0": [
+     608.4,
+     365.5,
+     652.1,
+     385.0
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      607.0,
+      360.0,
+      656.0,
+      382.7
+     ],
+     "sam_box": [
+      608.0,
+      364.0,
+      652.0,
+      386.0
+     ],
+     "score": 0.8495,
+     "area": 598,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.5
+    },
+    "M0": {
+     "prompt": [
+      608.4,
+      365.5,
+      652.1,
+      385.0
+     ],
+     "sam_box": [
+      608.0,
+      365.0,
+      652.0,
+      386.0
+     ],
+     "score": 0.8572,
+     "area": 586,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.5
+    },
+    "_timing": {
+     "embed_ms": 1426.5
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      583.0,
+      344.0,
+      638.0,
+      376.0
+     ],
+     "prompt": [
+      583.0,
+      344.0,
+      638.0,
+      376.0
+     ],
+     "sam_box": [
+      588.0,
+      352.0,
+      632.0,
+      372.0
+     ],
+     "score": 0.8286,
+     "area": 578,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.6
+    },
+    "16": {
+     "human_box": [
+      625.0,
+      351.0,
+      680.0,
+      377.0
+     ],
+     "prompt": [
+      625.0,
+      351.0,
+      680.0,
+      377.0
+     ],
+     "sam_box": [
+      630.0,
+      354.0,
+      676.0,
+      374.0
+     ],
+     "score": 0.8484,
+     "area": 585,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.8
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      608.4,
+      365.5,
+      652.1,
+      385.0
+     ],
+     "sam_box": [
+      604.0,
+      364.0,
+      649.0,
+      382.0
+     ],
+     "score": 0.8494,
+     "area": 546,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.6
+    },
+    "-2": {
+     "prompt": [
+      608.4,
+      365.5,
+      652.1,
+      385.0
+     ],
+     "sam_box": [
+      607.0,
+      365.0,
+      649.0,
+      384.0
+     ],
+     "score": 0.8299,
+     "area": 461,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.9
+    },
+    "2": {
+     "prompt": [
+      608.4,
+      365.5,
+      652.1,
+      385.0
+     ],
+     "sam_box": [
+      610.0,
+      365.0,
+      652.0,
+      386.0
+     ],
+     "score": 0.8702,
+     "area": 619,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.0
+    },
+    "4": {
+     "prompt": [
+      608.4,
+      365.5,
+      652.1,
+      385.0
+     ],
+     "sam_box": [
+      612.0,
+      365.0,
+      655.0,
+      385.0
+     ],
+     "score": 0.8698,
+     "area": 580,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.1
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video20_00178.jpg#0",
+   "image": "TRK_video20_00178.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "medium",
+   "prompts": {
+    "INPUT": [
+     657.2,
+     406.2,
+     715.2,
+     436.2
+    ],
+    "M0": [
+     672.5,
+     403.8,
+     720.9,
+     426.1
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      657.2,
+      406.2,
+      715.2,
+      436.2
+     ],
+     "sam_box": [
+      672.0,
+      404.0,
+      722.0,
+      427.0
+     ],
+     "score": 0.8581,
+     "area": 773,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.9
+    },
+    "M0": {
+     "prompt": [
+      672.5,
+      403.8,
+      720.9,
+      426.1
+     ],
+     "sam_box": [
+      672.0,
+      404.0,
+      722.0,
+      426.0
+     ],
+     "score": 0.8746,
+     "area": 744,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.8
+    },
+    "_timing": {
+     "embed_ms": 1492.5
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      660.0,
+      387.0,
+      719.0,
+      416.0
+     ],
+     "prompt": [
+      660.0,
+      387.0,
+      719.0,
+      416.0
+     ],
+     "sam_box": [
+      663.0,
+      390.0,
+      715.0,
+      413.0
+     ],
+     "score": 0.8832,
+     "area": 839,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.9
+    },
+    "16": {
+     "human_box": [
+      672.0,
+      433.0,
+      726.0,
+      462.0
+     ],
+     "prompt": [
+      672.0,
+      433.0,
+      726.0,
+      462.0
+     ],
+     "sam_box": [
+      677.0,
+      435.0,
+      723.0,
+      455.0
+     ],
+     "score": 0.7796,
+     "area": 613,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 52.0
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      672.5,
+      403.8,
+      720.9,
+      426.1
+     ],
+     "sam_box": [
+      671.0,
+      401.0,
+      721.0,
+      423.0
+     ],
+     "score": 0.8476,
+     "area": 721,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.1
+    },
+    "-2": {
+     "prompt": [
+      672.5,
+      403.8,
+      720.9,
+      426.1
+     ],
+     "sam_box": [
+      671.0,
+      403.0,
+      721.0,
+      425.0
+     ],
+     "score": 0.8662,
+     "area": 748,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.4
+    },
+    "2": {
+     "prompt": [
+      672.5,
+      403.8,
+      720.9,
+      426.1
+     ],
+     "sam_box": [
+      673.0,
+      406.0,
+      723.0,
+      428.0
+     ],
+     "score": 0.8891,
+     "area": 780,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.8
+    },
+    "4": {
+     "prompt": [
+      672.5,
+      403.8,
+      720.9,
+      426.1
+     ],
+     "sam_box": [
+      673.0,
+      409.0,
+      722.0,
+      430.0
+     ],
+     "score": 0.8914,
+     "area": 730,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.9
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video20_00250.jpg#0",
+   "image": "TRK_video20_00250.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "medium",
+   "prompts": {
+    "INPUT": [
+     705.0,
+     351.9,
+     771.0,
+     368.7
+    ],
+    "M0": [
+     709.4,
+     348.3,
+     759.2,
+     372.7
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      705.0,
+      351.9,
+      771.0,
+      368.7
+     ],
+     "sam_box": [
+      708.0,
+      348.0,
+      776.0,
+      372.0
+     ],
+     "score": 0.7726,
+     "area": 994,
+     "kept_components": 1,
+     "dropped_components": 1,
+     "predict_ms": 50.5
+    },
+    "M0": {
+     "prompt": [
+      709.4,
+      348.3,
+      759.2,
+      372.7
+     ],
+     "sam_box": [
+      708.0,
+      348.0,
+      756.0,
+      373.0
+     ],
+     "score": 0.822,
+     "area": 863,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.3
+    },
+    "_timing": {
+     "embed_ms": 1516.7
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      705.0,
+      378.0,
+      769.0,
+      415.0
+     ],
+     "prompt": [
+      705.0,
+      378.0,
+      769.0,
+      415.0
+     ],
+     "sam_box": [
+      706.0,
+      383.0,
+      764.0,
+      413.0
+     ],
+     "score": 0.8172,
+     "area": 1188,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.3
+    },
+    "16": {
+     "human_box": [
+      701.0,
+      322.0,
+      764.0,
+      360.0
+     ],
+     "prompt": [
+      701.0,
+      322.0,
+      764.0,
+      360.0
+     ],
+     "sam_box": [
+      703.0,
+      324.0,
+      755.0,
+      354.0
+     ],
+     "score": 0.7762,
+     "area": 990,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.3
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      709.4,
+      348.3,
+      759.2,
+      372.7
+     ],
+     "sam_box": [
+      710.0,
+      359.0,
+      755.0,
+      374.0
+     ],
+     "score": 0.6031,
+     "area": 424,
+     "kept_components": 1,
+     "dropped_components": 2,
+     "predict_ms": 48.5
+    },
+    "-2": {
+     "prompt": [
+      709.4,
+      348.3,
+      759.2,
+      372.7
+     ],
+     "sam_box": [
+      708.0,
+      354.0,
+      755.0,
+      378.0
+     ],
+     "score": 0.8043,
+     "area": 778,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.7
+    },
+    "2": {
+     "prompt": [
+      709.4,
+      348.3,
+      759.2,
+      372.7
+     ],
+     "sam_box": [
+      708.0,
+      344.0,
+      756.0,
+      369.0
+     ],
+     "score": 0.7876,
+     "area": 866,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.8
+    },
+    "4": {
+     "prompt": [
+      709.4,
+      348.3,
+      759.2,
+      372.7
+     ],
+     "sam_box": [
+      709.0,
+      342.0,
+      760.0,
+      370.0
+     ],
+     "score": 0.7548,
+     "area": 986,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.9
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video20_00376.jpg#0",
+   "image": "TRK_video20_00376.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "medium",
+   "prompts": {
+    "INPUT": [
+     729.2,
+     316.0,
+     820.1,
+     367.8
+    ],
+    "M0": [
+     744.0,
+     329.9,
+     789.0,
+     353.1
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      729.2,
+      316.0,
+      820.1,
+      367.8
+     ],
+     "sam_box": [
+      740.0,
+      319.0,
+      792.0,
+      373.0
+     ],
+     "score": 0.7828,
+     "area": 2279,
+     "kept_components": 1,
+     "dropped_components": 3,
+     "predict_ms": 47.6
+    },
+    "M0": {
+     "prompt": [
+      744.0,
+      329.9,
+      789.0,
+      353.1
+     ],
+     "sam_box": [
+      743.0,
+      330.0,
+      789.0,
+      354.0
+     ],
+     "score": 0.8086,
+     "area": 911,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.3
+    },
+    "_timing": {
+     "embed_ms": 1517.6
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      723.0,
+      351.0,
+      781.0,
+      380.0
+     ],
+     "prompt": [
+      723.0,
+      351.0,
+      781.0,
+      380.0
+     ],
+     "sam_box": [
+      727.0,
+      352.0,
+      786.0,
+      379.0
+     ],
+     "score": 0.8412,
+     "area": 1165,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.3
+    },
+    "16": {
+     "human_box": [
+      782.0,
+      280.0,
+      855.0,
+      329.0
+     ],
+     "prompt": [
+      782.0,
+      280.0,
+      855.0,
+      329.0
+     ],
+     "sam_box": [
+      786.0,
+      288.0,
+      848.0,
+      322.0
+     ],
+     "score": 0.8401,
+     "area": 1564,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.9
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      744.0,
+      329.9,
+      789.0,
+      353.1
+     ],
+     "sam_box": [
+      743.0,
+      328.0,
+      788.0,
+      352.0
+     ],
+     "score": 0.8259,
+     "area": 875,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.9
+    },
+    "-2": {
+     "prompt": [
+      744.0,
+      329.9,
+      789.0,
+      353.1
+     ],
+     "sam_box": [
+      743.0,
+      329.0,
+      788.0,
+      352.0
+     ],
+     "score": 0.8008,
+     "area": 770,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.1
+    },
+    "2": {
+     "prompt": [
+      744.0,
+      329.9,
+      789.0,
+      353.1
+     ],
+     "sam_box": [
+      746.0,
+      328.0,
+      790.0,
+      353.0
+     ],
+     "score": 0.7882,
+     "area": 919,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 48.8
+    },
+    "4": {
+     "prompt": [
+      744.0,
+      329.9,
+      789.0,
+      353.1
+     ],
+     "sam_box": [
+      745.0,
+      329.0,
+      788.0,
+      355.0
+     ],
+     "score": 0.7485,
+     "area": 908,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 50.4
+    }
+   }
+  },
+  {
+   "set": "track_confirm",
+   "box_id": "in0/TRK_video20_01470.jpg#0",
+   "image": "TRK_video20_01470.jpg",
+   "label": "drone",
+   "mode": "refine",
+   "r1_action": "refine",
+   "r1_confidence": "medium",
+   "prompts": {
+    "INPUT": [
+     841.0,
+     540.9,
+     954.8,
+     586.7
+    ],
+    "M0": [
+     867.1,
+     551.3,
+     932.6,
+     576.7
+    ]
+   },
+   "results": {
+    "INPUT": {
+     "prompt": [
+      841.0,
+      540.9,
+      954.8,
+      586.7
+     ],
+     "sam_box": [
+      840.0,
+      541.0,
+      972.0,
+      582.0
+     ],
+     "score": 0.5685,
+     "area": 3301,
+     "kept_components": 2,
+     "dropped_components": 0,
+     "predict_ms": 50.8
+    },
+    "M0": {
+     "prompt": [
+      867.1,
+      551.3,
+      932.6,
+      576.7
+     ],
+     "sam_box": [
+      868.0,
+      554.0,
+      927.0,
+      581.0
+     ],
+     "score": 0.7836,
+     "area": 1351,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.2
+    },
+    "_timing": {
+     "embed_ms": 1553.9
+    }
+   },
+   "keyframes": {
+    "-16": {
+     "human_box": [
+      531.0,
+      521.0,
+      608.0,
+      569.0
+     ],
+     "prompt": [
+      531.0,
+      521.0,
+      608.0,
+      569.0
+     ],
+     "sam_box": [
+      533.0,
+      524.0,
+      604.0,
+      565.0
+     ],
+     "score": 0.8873,
+     "area": 1235,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 49.5
+    },
+    "16": {
+     "human_box": [
+      1089.0,
+      497.0,
+      1158.0,
+      538.0
+     ],
+     "prompt": [
+      1089.0,
+      497.0,
+      1158.0,
+      538.0
+     ],
+     "sam_box": [
+      1088.0,
+      505.0,
+      1152.0,
+      534.0
+     ],
+     "score": 0.7554,
+     "area": 1068,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.4
+    }
+   },
+   "neighbours": {
+    "-4": {
+     "prompt": [
+      867.1,
+      551.3,
+      932.6,
+      576.7
+     ],
+     "sam_box": [
+      867.0,
+      550.0,
+      930.0,
+      581.0
+     ],
+     "score": 0.7481,
+     "area": 1499,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 46.8
+    },
+    "-2": {
+     "prompt": [
+      867.1,
+      551.3,
+      932.6,
+      576.7
+     ],
+     "sam_box": [
+      873.0,
+      553.0,
+      931.0,
+      581.0
+     ],
+     "score": 0.5716,
+     "area": 1073,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 47.9
+    },
+    "2": {
+     "prompt": [
+      867.1,
+      551.3,
+      932.6,
+      576.7
+     ],
+     "sam_box": [
+      872.0,
+      555.0,
+      932.0,
+      581.0
+     ],
+     "score": 0.6772,
+     "area": 1130,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 51.1
+    },
+    "4": {
+     "prompt": [
+      867.1,
+      551.3,
+      932.6,
+      576.7
+     ],
+     "sam_box": [
+      867.0,
+      550.0,
+      942.0,
+      581.0
+     ],
+     "score": 0.7136,
+     "area": 1432,
+     "kept_components": 1,
+     "dropped_components": 0,
+     "predict_ms": 46.8
+    }
+   }
+  }
+ ]
+}

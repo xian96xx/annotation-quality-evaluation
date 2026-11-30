@@ -62,6 +62,18 @@ python v5_prod_pipeline/aqe.py run --input D:\data\frames --workdir runs\job4 --
 
 **无人机数据请注意**（DUT Anti-UAV，口径包含桨盘）：E1 在两个 30 框的集上都差一点没过预注册线（+0.023 / +0.019），合并 60 框描述为 +0.021，CI [+0.005, +0.038]；SAM 会漏掉细而淡的桨叶和桨盘。为解决这个问题试过的 4 种后处理（只外扩、多掩码、放大提示等）都没有在全新数据上确认优于 E1，所以 v5 只保留 E1。在全新无人机数据上，E1 加完整分流（超小目标、低置信、SAM 不一致）自动通过 13/35 框，其中只有 1 个是 IoU 0.74 的边缘框。**用于无人机时请保留完整分流，不要单独依赖一致度。**详见 [`../v7_sam_refine/REPORT.md`](../v7_sam_refine/REPORT.md)。
 
+### 可选：视频里的超小目标用人工关键帧校准（v7 第五轮已确认的规则 A1）
+
+```powershell
+python v5_prod_pipeline/aqe.py run --input D:\data\seq01 --workdir runs\job5 --sequence --sam-env ..\_envs\sam2-cu128 --sam-device cuda --sam-keyframe-calib
+```
+
+适用条件：序列模式（`--sequence` 或视频输入）+ 开启 SAM + 同一轨迹里有人工关键帧，即带 `flags.aqe_skip` 的框，同类别、同 `group_id`。对每个短边 < 35 px、且已采纳 SAM 的框，取前后各一个最近的关键帧（距离 ≤ `--keyframe-max-gap`，默认 16 帧；距离按序列内的帧序号计算）。在这些关键帧上用人工框提示 SAM，测出 SAM 框相对人工框的各边偏差（按 SAM 框宽高归一化，两帧取平均），再把这个偏差加到本帧的 SAM 框上。关键帧本身不会被改动；校准前的框记录在 `sam_json.keyframe_calib`，便于审计。
+
+- **证据**：DUT Anti-UAV tracking 的 8 段全新视频共 30 个超小帧，相对 E1 +0.119 IoU，CI [+0.069, +0.168]，IoU ≥ 0.75 从 7/30 增加到 18/30。
+- **它做的是口径对齐**：增益主要来自学到「人工框比 SAM 掩码大多少」（DUT tracking 的标注偏宽松），定位并没有变准。关键帧与中间帧口径不一致时，它会把不一致带进来（实测最差一帧 0.916 → 0.665）。
+- **分流不变**：只验证了精度，所以超小目标仍然一律送人工；判断是否超小时用校准前的框。只测过关键帧在 ±16 帧的情况；没有关键帧的框不受影响。详见 [`../v7_sam_refine/REPORT.md`](../v7_sam_refine/REPORT.md) 第 9 节。
+
 精度研究的完整过程（P2、校准、GrabCut 都未通过确认）见 [`../v6_precision_lab/REPORT.md`](../v6_precision_lab/REPORT.md)。
 
 `run` 的退出码：`0` 跑完并已导出；`10` 在等 local_client 作答；`1` 有调用失败（重跑同一命令即可续跑）；`2` 参数或输入错误。
@@ -100,13 +112,13 @@ python v5_prod_pipeline/aqe.py run --input D:\data\frames --workdir runs\job4 --
 ## 测试与演示
 
 ```powershell
-python -m unittest discover -s v5_prod_pipeline/tests -v      # 20 项，不联网、不需要 Key
+python -m unittest discover -s v5_prod_pipeline/tests -v      # 26 项，不联网、不需要 Key
 python v5_prod_pipeline/scripts/01_prepare_coco_demo.py       # 下载约 19 张 COCO val2017 公开图（CC BY 4.0 标注，约 2.7 MB，已 gitignore）
 python v5_prod_pipeline/aqe.py run --input v5_prod_pipeline/demo_data/coco/input/images --tasks v5_prod_pipeline/demo_data/coco/input/tasks.csv --workdir v5_prod_pipeline/runs/coco_demo --provider local_client
 python v5_prod_pipeline/scripts/02_eval_demo_vs_gt.py --workdir v5_prod_pipeline/runs/coco_demo   # 全部轮次完成后才读 GT
 ```
 
-单测覆盖：与 v4/v1 的协议一致性；Gemini / OpenAI / Ollama 三种请求格式（本地假服务）；429 重试、400 不重试、Key 脱敏；线程池确实并发执行；缓存续跑零重复调用；local_client 多轮闭环；非法答案拒收；序列模式开关；`--warm-cache`；视频抽帧；导出格式、原件不变、拒绝导出到输入目录；验收台的接口、写回、导出和路径穿越防护。
+单测覆盖：与 v4/v1 的协议一致性；Gemini / OpenAI / Ollama 三种请求格式（本地假服务）；429 重试、400 不重试、Key 脱敏；线程池确实并发执行；缓存续跑零重复调用；local_client 多轮闭环；非法答案拒收；序列模式开关；`--warm-cache`；视频抽帧；导出格式、原件不变、拒绝导出到输入目录；验收台的接口、写回、导出和路径穿越防护；SAM 阶段（E1 路由、与 v7 后处理逐值一致）和关键帧校准（只校准同轨迹 ±16 帧内的超小框、默认关闭、不改变超小目标分流、与 v7 公式一致）。
 
 ## 局限
 

@@ -57,6 +57,27 @@ def guarded(prompt_box, sam_box, min_iou: float = GUARD_MIN_IOU):
     return (list(sam_box), True, agreement) if agreement >= min_iou else (list(prompt_box), False, agreement)
 
 
+# ---------------------------------------------------------------- v7 round-5 rule A1: keyframe calibration
+KEYFRAME_MIN_IOU = 0.5   # a keyframe counts only if SAM on it agrees with the human box at IoU >= 0.5
+KEYFRAME_MAX_GAP = 16    # frames; the distance confirmed in v7 round 5 (keyframes at t-16 and t+16)
+
+
+def keyframe_offsets(human, sam) -> list[float]:
+    """Per-side offsets [left, top, right, bottom] (positive = outward) that move the SAM box onto the human
+    keyframe box, as fractions of the SAM box width/height (same as v7 sam_refine.temporal.side_offsets)."""
+    w, h = float(sam[2]) - float(sam[0]), float(sam[3]) - float(sam[1])
+    if w <= 0 or h <= 0:
+        raise ValueError("degenerate SAM box")
+    return [(float(sam[0]) - float(human[0])) / w, (float(sam[1]) - float(human[1])) / h,
+            (float(human[2]) - float(sam[2])) / w, (float(human[3]) - float(sam[3])) / h]
+
+
+def apply_keyframe_offsets(box, offs) -> list[float]:
+    w, h = float(box[2]) - float(box[0]), float(box[3]) - float(box[1])
+    return [float(box[0]) - offs[0] * w, float(box[1]) - offs[1] * h,
+            float(box[2]) + offs[2] * w, float(box[3]) + offs[3] * h]
+
+
 # ---------------------------------------------------------------- worker (runs inside the SAM env)
 def _fake_predict(prompt):
     """Deterministic stand-in used by tests (AQE_SAM_FAKE=1): shrink the prompt by 2 px per side."""

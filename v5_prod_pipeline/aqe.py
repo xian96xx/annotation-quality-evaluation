@@ -61,6 +61,8 @@ def build_config(args, stored: dict | None) -> RunConfig:
         sequence=bool(args.sequence or s.get("sequence", False)),
         sam_env=str(Path(args.sam_env).resolve()) if args.sam_env else s.get("sam_env"),
         sam_device=args.sam_device or s.get("sam_device", "auto"),
+        sam_keyframe_calib=bool(args.sam_keyframe_calib or s.get("sam_keyframe_calib", False)),
+        keyframe_max_gap=args.keyframe_max_gap if args.keyframe_max_gap is not None else s.get("keyframe_max_gap", 16),
         workers=args.workers,
         rpm=args.rpm,
         max_attempts=args.max_attempts,
@@ -82,6 +84,9 @@ def cmd_run(args) -> int:
     if not cfg.inputs:
         print("error: --input is required on the first run of a workdir", file=sys.stderr)
         return EXIT_USAGE
+    if cfg.sam_keyframe_calib and not cfg.sam_env:
+        print("error: --sam-keyframe-calib needs --sam-env (it calibrates SAM boxes)", file=sys.stderr)
+        return EXIT_USAGE
     try:
         provider = make_provider(args.provider, args.model, args.timeout)
     except ProviderError as exc:
@@ -98,6 +103,7 @@ def _run_pipeline(pipe, cfg, provider, stored, args) -> int:
             "inputs": cfg.inputs, "tasks_csv": cfg.tasks_csv, "zero_box_classes": cfg.zero_box_classes,
             "video_every": cfg.video_every, "video_fps": cfg.video_fps, "video_max_frames": cfg.video_max_frames,
             "route": cfg.route, "sequence": cfg.sequence, "sam_env": cfg.sam_env, "sam_device": cfg.sam_device,
+            "sam_keyframe_calib": cfg.sam_keyframe_calib, "keyframe_max_gap": cfg.keyframe_max_gap,
             "tiny_px": cfg.triage.tiny_px,
             "review_confidence": cfg.triage.review_confidence, "audit_rate": cfg.triage.audit_rate, "seed": cfg.seed})
         pipe.conn.commit()
@@ -232,6 +238,11 @@ def main(argv=None) -> int:
                    help="enable SAM 2.1 boundary snapping (v7 rule E1: R1 -> SAM, R2 skipped); "
                         "dir made by v7_sam_refine/env/setup_sam_env.py")
     r.add_argument("--sam-device", default=None, choices=["auto", "cpu", "cuda"])
+    r.add_argument("--sam-keyframe-calib", action="store_true",
+                   help="v7 round-5 rule A1: tiny snapped boxes take the SAM->human offsets measured on the nearest "
+                        "human keyframes (aqe_skip boxes) of the same track; needs --sam-env and --sequence or video")
+    r.add_argument("--keyframe-max-gap", type=int, default=None,
+                   help="max frames between a box and a usable keyframe (default 16, the confirmed distance)")
     r.add_argument("--audit-rate", type=float, default=None, help="random audit share of auto-accepted boxes (default 0.15)")
     r.add_argument("--review-confidence", choices=["low", "medium"], default=None)
     r.add_argument("--tiny-px", type=float, default=None)

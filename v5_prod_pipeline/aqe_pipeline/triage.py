@@ -89,7 +89,10 @@ def box_signals(b: dict, cfg: TriageConfig) -> list[str]:
     if b["mode"] == "zero_box" and not final:
         reasons.append("zero_box_not_found")
         return reasons
-    size_ref = final or ref
+    sam = b.get("sam") or {}
+    # keyframe calibration (v7 round 5, A1) was confirmed for precision only: it must not lift a box out of the
+    # tiny-target review, so the size check uses the box before calibration
+    size_ref = (sam.get("keyframe_calib") or {}).get("sam_box_before") or final or ref
     if size_ref and geo.short_side(size_ref) < cfg.tiny_px:
         reasons.append("tiny_target")
     if any(_conf_flag(b.get(k, ""), cfg.review_confidence) for k in ("s1_confidence", "r1_confidence", "r2_confidence")):
@@ -103,7 +106,6 @@ def box_signals(b: dict, cfg: TriageConfig) -> list[str]:
     vlm_final = b.get("vlm_bbox") or final  # R2 result before optional SAM snapping
     if vlm_final and r1 and b.get("r2_action") == "adjust" and geo.box_iou(r1, vlm_final) < cfg.r2_change_iou:
         reasons.append("r2_large_change")
-    sam = b.get("sam") or {}
     if sam and sam.get("agreement", 0.0) < cfg.sam_agreement:  # v7: A >= 0.85 pool had 0-1 bad boxes
         reasons.append("sam_disagree")
     return reasons
