@@ -35,8 +35,13 @@ class SamBoxRefiner:
         if self.device == "cuda":
             self.torch.cuda.synchronize()
 
-    def refine_image(self, rgb: np.ndarray, boxes: dict[str, list[float]]) -> dict:
-        """rgb: HxWx3 uint8. boxes: {name: [x1,y1,x2,y2]} -> {name: {...}} plus timing."""
+    def refine_image(self, rgb: np.ndarray, boxes: dict[str, list[float]], multimask: bool = False) -> dict:
+        """rgb: HxWx3 uint8. boxes: {name: [x1,y1,x2,y2]} -> {name: {...}} plus timing.
+
+        The single-mask result ("sam_box", multimask_output=False) is always produced and unchanged.
+        With ``multimask=True`` a second call with multimask_output=True adds "multi": the box, score and
+        area of each of SAM's 3 candidate masks (same post-processing), used by round-4 rules X2/X3.
+        """
         out = {}
         with self.torch.inference_mode():
             t0 = time.perf_counter()
@@ -45,12 +50,19 @@ class SamBoxRefiner:
             t_embed = time.perf_counter() - t0
             for name, box in boxes.items():
                 t1 = time.perf_counter()
-                masks, scores, _ = self.predictor.predict(box=np.asarray(box, dtype=np.float32)[None, :],
-                                                          multimask_output=False)
+                prompt = np.asarray(box, dtype=np.float32)[None, :]
+                masks, scores, _ = self.predictor.predict(box=prompt, multimask_output=False)
                 self._sync()
                 mask = np.asarray(masks[0]) > 0
                 sam_box, stats = mask_to_box(mask)
                 out[name] = {"prompt": [float(v) for v in box], "sam_box": sam_box, "score": round(float(scores[0]), 4),
                              **stats, "predict_ms": round((time.perf_counter() - t1) * 1000, 1)}
+                if multimask:
+                    mm, ms, _ = self.predictor.predict(box=prompt, multimask_output=True)
+                    multi = []
+                    for m, s in zip(mm, ms):
+                        b, st = mask_to_box(np.asarray(m) > 0)
+                        multi.append({"box": b, "score": round(float(s), 4), "area": st["area"]})
+                    out[name]["multi"] = multi
         out["_timing"] = {"embed_ms": round(t_embed * 1000, 1)}
         return out

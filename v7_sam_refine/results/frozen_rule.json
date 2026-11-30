@@ -1,0 +1,16 @@
+{
+  "rule": "X4",
+  "description": "放大 10% 提示框后的 SAM 单掩码框",
+  "guard_min_iou": 0.7,
+  "expand_prompt": 0.1,
+  "multimask": false,
+  "applies_to": "boxes with r1_action == refine; keep boxes unchanged",
+  "selected_on": "round-3 drone set (DUT validation rows 400-2599), 30 refine boxes",
+  "explore_scores": {
+    "E1": 0.8596,
+    "X1": 0.8516,
+    "X4": 0.8695,
+    "X2": 0.8544,
+    "X3": 0.8408
+  }
+}

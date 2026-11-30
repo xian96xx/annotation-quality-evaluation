@@ -85,6 +85,9 @@ def main():
                     help="env_manifest.json written by env/setup_sam_env.py (default: <repo parent>/_envs/sam2-cpu)")
     ap.add_argument("--sets", default="heldout,heldout2,v5_demo", help="comma list: heldout, heldout2, heldout3, v5_demo")
     ap.add_argument("--tag", default="", help="suffix for the output file, e.g. heldout3")
+    ap.add_argument("--multimask", action="store_true", help="also record SAM's 3 multimask candidates (round 4)")
+    ap.add_argument("--expand-prompt", type=float, default=0.0,
+                    help="also prompt with the R1 box grown by this fraction per side, named M0x (round 4: 0.10)")
     args = ap.parse_args()
     manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
     anatomy = json.loads((REPO / "v6_precision_lab" / "results" / "v5_error_anatomy.json").read_text(encoding="utf-8"))
@@ -94,8 +97,8 @@ def main():
     for s in [x.strip() for x in args.sets.split(",") if x.strip()]:
         if s == "v5_demo":
             items += list(v5_items())
-        elif s == "drone":
-            items += list(run_db_items("drone", V7 / "runs" / "drone_r1" / "run.sqlite"))
+        elif s.startswith("drone"):  # drone (round 3), drone2 (round-4 confirmation)
+            items += list(run_db_items(s, V7 / "runs" / f"{s}_r1" / "run.sqlite"))
         else:
             items += list(v6_items(s, shrink))
     sam = SamBoxRefiner(manifest["checkpoint"], device=args.device)
@@ -103,7 +106,12 @@ def main():
     t0 = time.perf_counter()
     for k, it in enumerate(items, 1):
         rgb = np.asarray(load_image(Path(it["path"])))
-        it["results"] = sam.refine_image(rgb, it["prompts"])
+        if args.expand_prompt > 0 and "M0" in it["prompts"]:  # round-4 rule X4: R1 box grown by a fraction per side
+            x1, y1, x2, y2 = it["prompts"]["M0"]
+            dx, dy = args.expand_prompt * (x2 - x1), args.expand_prompt * (y2 - y1)
+            h, w = rgb.shape[:2]
+            it["prompts"]["M0x"] = [max(0.0, x1 - dx), max(0.0, y1 - dy), min(float(w), x2 + dx), min(float(h), y2 + dy)]
+        it["results"] = sam.refine_image(rgb, it["prompts"], multimask=args.multimask)
         it.pop("path")
         if k % 10 == 0 or k == len(items):
             print(f"  {k}/{len(items)}", flush=True)
@@ -116,7 +124,8 @@ def main():
             "images": len(items), "prompts": len(preds),
             "embed_ms_median": sorted(embeds)[len(embeds) // 2], "predict_ms_median": sorted(preds)[len(preds) // 2],
             "torch": sam.torch.__version__, "sam2": md.version("SAM-2"),
-            "checkpoint_sha256": manifest.get("checkpoint_sha256")}
+            "checkpoint_sha256": manifest.get("checkpoint_sha256"),
+            "multimask": bool(args.multimask), "expand_prompt": args.expand_prompt}
     out = V7 / "results" / f"sam_outputs_{sam.device}{'_' + args.tag if args.tag else ''}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"meta": meta, "items": items}, ensure_ascii=False, indent=1), encoding="utf-8")

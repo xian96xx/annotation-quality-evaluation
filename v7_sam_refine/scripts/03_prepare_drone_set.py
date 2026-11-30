@@ -1,17 +1,23 @@
-"""Build the pre-registered drone validation set (PLAN.md round 3) from DUT Anti-UAV (public, gitignored).
+"""Build the pre-registered drone sets (PLAN.md rounds 3 and 4) from DUT Anti-UAV (public, gitignored).
 
-Source: HF datasets-server rows of aegean-ai/dut-anti-uav, config "detection", split "validation"
-(dataset card licence: Apache-2.0; human GT boxes in xyxy pixels). Rows 400-2599 are scanned
-(v4 used rows 0-159; range widened to 2599 before any answer, see PLAN.md). Only targets with no neighbouring drone and 3 px clear of the image border.
-  refine   30: tiny 12-34 px 10 / small 35-59 8 / medium 60-119 8 / large >=120 4 (amended, PLAN.md),
-               defects loose 9 / clipped 9 / drift 6 / clean 6 via v4 `inject_defect` (read-only import)
-  zero_box  6: single-drone images, tiny 2 / small 2 / medium 2 (tasks.csv)
-Writes data/drone/input/images/*.jpg (+ X-AnyLabeling JSON for refine) and data/drone/_eval/gt_key.json.
-Only counts are printed, so the local-client blind run never sees coordinates.
+Source: HF datasets-server rows of aegean-ai/dut-anti-uav, config "detection"
+(dataset card licence: Apache-2.0; human GT boxes in xyxy pixels; GT includes rotor/propeller discs).
+Only targets with no neighbouring drone, 3 px clear of the image border and longest side <= 0.8 x image short side.
+
+  --name drone   round 3 (validation rows 400-2599; v4 used rows 0-159), seed 20261205
+                 refine 30: tiny 12-34 px 10 / small 35-59 8 / medium 60-119 8 / large >=120 4 (amended, PLAN.md)
+                 zero_box 6: tiny 2 / small 2 / medium 2
+  --name drone2  round 4 confirmation (TEST split rows 0-2199, never inspected before), seed 20261206
+                 refine 30: tiny 10 / small 10 / medium 10, each loose 3 / clipped 3 / drift 2 / clean 2
+                 zero_box 6: tiny 2 / small 2 / medium 2
+Defects via v4 `inject_defect` (read-only import). Writes data/<name>/input/images/*.jpg (+ X-AnyLabeling JSON
+for refine), data/<name>/input/tasks.csv and data/<name>/_eval/gt_key.json. Only counts are printed, so the
+local-client blind run never sees coordinates.
 """
 
 from __future__ import annotations
 
+import argparse
 import importlib.util
 import io
 import json
@@ -24,20 +30,30 @@ from PIL import Image
 
 V7 = Path(__file__).resolve().parent.parent
 REPO = V7.parent
-OUT = V7 / "data" / "drone"
 ROWS_URL = ("https://datasets-server.huggingface.co/rows?dataset=aegean-ai%2Fdut-anti-uav"
-            "&config=detection&split=validation&offset={o}&length=100")
+            "&config=detection&split={split}&offset={o}&length=100")
 UA = {"User-Agent": "aqe-v7-drone/0.1"}
-SEED = 20261205
-# Final strata (amended before any answer; DUT rows 400-2599 contain only 4 valid large drones, see PLAN.md)
-STRATA = {"tiny": (12, 35, 10), "small": (35, 60, 8), "medium": (60, 120, 8), "large": (120, 10_000, 4)}
-DEFECTS = {
-    "tiny": ["loose_box"] * 3 + ["clipped_edge"] * 3 + ["offset_drift"] * 2 + ["clean_gt"] * 2,
-    "small": ["loose_box"] * 2 + ["clipped_edge"] * 3 + ["offset_drift"] * 2 + ["clean_gt"],
-    "medium": ["loose_box"] * 2 + ["clipped_edge"] * 2 + ["offset_drift"] * 2 + ["clean_gt"] * 2,
-    "large": ["loose_box"] * 2 + ["clipped_edge"] + ["clean_gt"],
+L3C3D2K2 = ["loose_box"] * 3 + ["clipped_edge"] * 3 + ["offset_drift"] * 2 + ["clean_gt"] * 2
+CONFIGS = {
+    "drone": {
+        "split": "validation", "offsets": range(400, 2600, 100), "seed": 20261205,
+        # final strata (amended before any answer; rows 400-2599 contain only 4 valid large drones, see PLAN.md)
+        "strata": {"tiny": (12, 35, 10), "small": (35, 60, 8), "medium": (60, 120, 8), "large": (120, 10_000, 4)},
+        "defects": {
+            "tiny": L3C3D2K2,
+            "small": ["loose_box"] * 2 + ["clipped_edge"] * 3 + ["offset_drift"] * 2 + ["clean_gt"],
+            "medium": ["loose_box"] * 2 + ["clipped_edge"] * 2 + ["offset_drift"] * 2 + ["clean_gt"] * 2,
+            "large": ["loose_box"] * 2 + ["clipped_edge"] + ["clean_gt"],
+        },
+        "zero_box": {"tiny": 2, "small": 2, "medium": 2},
+    },
+    "drone2": {
+        "split": "test", "offsets": range(0, 2200, 100), "seed": 20261206,
+        "strata": {"tiny": (12, 35, 10), "small": (35, 60, 10), "medium": (60, 120, 10)},
+        "defects": {"tiny": L3C3D2K2, "small": L3C3D2K2, "medium": L3C3D2K2},
+        "zero_box": {"tiny": 2, "small": 2, "medium": 2},
+    },
 }
-ZERO_BOX = {"tiny": 2, "small": 2, "medium": 2}
 
 
 def load(path: Path, name: str):
@@ -68,22 +84,29 @@ def get_json(url: str, cache: Path, tries: int = 6):
             time.sleep(wait)
 
 
-def stratum(short: float):
-    for name, (lo, hi, _) in STRATA.items():
+def stratum(short: float, strata: dict):
+    for name, (lo, hi, _) in strata.items():
         if lo <= short < hi:
             return name
     return None
 
 
 def main():
-    rng = random.Random(SEED)
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--name", choices=sorted(CONFIGS), default="drone")
+    args = ap.parse_args()
+    cfg = CONFIGS[args.name]
+    out = V7 / "data" / args.name
+    rng = random.Random(cfg["seed"])
     demo = load(REPO / "v5_prod_pipeline" / "scripts" / "01_prepare_coco_demo.py", "v5_demo_prep")
     v4 = demo.load_v4_prep()
+    strata = cfg["strata"]
 
-    cands = {k: [] for k in STRATA}
-    singles = {k: [] for k in STRATA}
-    for offset in range(400, 2600, 100):
-        for rw in get_json(ROWS_URL.format(o=offset), OUT / "raw" / f"rows_{offset:05d}.json").get("rows", []):
+    cands = {k: [] for k in strata}
+    singles = {k: [] for k in strata}
+    for offset in cfg["offsets"]:
+        page = get_json(ROWS_URL.format(split=cfg["split"], o=offset), out / "raw" / f"rows_{offset:05d}.json")
+        for rw in page.get("rows", []):
             r = rw["row"]
             w, h = int(r["width"]), int(r["height"])
             boxes = [[float(v) for v in b] for b in r.get("objects", {}).get("bbox", [])]
@@ -94,7 +117,7 @@ def main():
                 others = [o for j, o in enumerate(boxes) if j != i]
                 if any(demo.inter(demo.expand(b, 0.5), o) > 0 for o in others):
                     continue
-                s = stratum(min(bw, bh))
+                s = stratum(min(bw, bh), strata)
                 if s is None or max(bw, bh) > 0.8 * min(w, h):  # widened from 0.6 before any answer (PLAN.md)
                     continue
                 rec = {"image_id": str(r["image_id"]), "src": r["image"]["src"], "w": w, "h": h, "gt": [round(v, 1) for v in b],
@@ -106,7 +129,7 @@ def main():
 
     used: set[str] = set()
     chosen = []
-    for s, (_, _, n) in STRATA.items():
+    for s, (_, _, n) in strata.items():
         pool = singles[s] + cands[s]  # prefer single-drone images, keep multi-drone as fallback
         rng.shuffle(pool)
         picked = []
@@ -118,30 +141,40 @@ def main():
                 used.add(c["image_id"])
         if len(picked) < n:
             raise SystemExit(f"not enough refine candidates in {s}: {len(picked)}/{n}")
-        defects = list(DEFECTS[s])
+        defects = list(cfg["defects"][s])
         rng.shuffle(defects)
         chosen += [("refine", s, c, d) for c, d in zip(picked, defects)]
-    for s, n in ZERO_BOX.items():
+    for s, n in cfg["zero_box"].items():
         picked = [c for c in singles[s] if c["image_id"] not in used][:n]
         if len(picked) < n:
             raise SystemExit(f"not enough single-drone zero-box candidates in {s}")
         used.update(c["image_id"] for c in picked)
         chosen += [("zero_box", s, c, "zero_box") for c in picked]
 
-    img_dir = OUT / "input" / "images"
+    img_dir = out / "input" / "images"
     img_dir.mkdir(parents=True, exist_ok=True)
     key, tasks = {}, ["image,label"]
     for case, s, c, d in chosen:
         fname = f"DUT_{c['image_id']}.jpg"
         dest = img_dir / fname
         if not dest.is_file():
-            raw = urllib.request.urlopen(urllib.request.Request(c["src"], headers=UA), timeout=60).read()
+            for attempt in range(1, 6):  # the local proxy occasionally drops TLS handshakes
+                try:
+                    with urllib.request.urlopen(urllib.request.Request(c["src"], headers=UA), timeout=60) as resp:
+                        raw = resp.read()
+                    break
+                except OSError as exc:
+                    if attempt == 5:
+                        raise
+                    print(f"  image download failed ({exc}); retry {attempt}", flush=True)
+                    time.sleep(3.0 * attempt)
             Image.open(io.BytesIO(raw)).convert("RGB").save(dest, quality=95)
         with Image.open(dest) as im:
             if im.size != (c["w"], c["h"]):
                 raise SystemExit(f"size mismatch for {fname}: {im.size} vs {(c['w'], c['h'])}")
         entry = {"case": case, "stratum": s, "label": "drone", "gt_bbox": c["gt"], "defect_type": d,
-                 "size_bucket": v4.size_bucket(c["gt"]), "n_drones": c["n_drones"], "dut_image_id": c["image_id"]}
+                 "size_bucket": v4.size_bucket(c["gt"]), "n_drones": c["n_drones"], "dut_image_id": c["image_id"],
+                 "dut_split": cfg["split"]}
         if case == "zero_box":
             tasks.append(f"{fname},drone")
             entry["input_bbox"] = None
@@ -152,13 +185,13 @@ def main():
             dest.with_suffix(".json").write_text(json.dumps(doc, indent=2), encoding="utf-8")
             entry.update(input_bbox=inp, iou_before=v4.box_iou(inp, c["gt"]))
         key[fname] = entry
-    (OUT / "input" / "tasks.csv").write_text("\n".join(tasks) + "\n", encoding="utf-8")
-    (OUT / "_eval").mkdir(parents=True, exist_ok=True)
-    (OUT / "_eval" / "gt_key.json").write_text(json.dumps(key, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out / "input" / "tasks.csv").write_text("\n".join(tasks) + "\n", encoding="utf-8")
+    (out / "_eval").mkdir(parents=True, exist_ok=True)
+    (out / "_eval" / "gt_key.json").write_text(json.dumps(key, ensure_ascii=False, indent=2), encoding="utf-8")
     counts = {}
     for case, s, _, _ in chosen:
         counts[f"{case}:{s}"] = counts.get(f"{case}:{s}", 0) + 1
-    print(f"prepared {len(chosen)} drone tasks {counts} -> {OUT / 'input'}")
+    print(f"prepared {len(chosen)} drone tasks {counts} -> {out / 'input'}")
 
 
 if __name__ == "__main__":

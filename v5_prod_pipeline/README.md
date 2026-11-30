@@ -60,7 +60,7 @@ python v5_prod_pipeline/aqe.py run --input D:\data\frames --workdir runs\job4 --
 
 开启后流程为 S1（零框时）→ R1 → SAM，**跳过 R2**。R1 判 refine 的框采用守卫后的 SAM 框（IoU ≥ 0.70），判 keep 的框保持不动。所有框都计算一致度 A = IoU(SAM, VLM)，A < 0.85 时以 `sam_disagree` 送人工。在全新的 COCO 留出集上，相对只用 R1 提升 +0.027 IoU（CI [+0.011, +0.044]），自动通过的框里没有坏框；VLM 调用减少约 45%。RTX 4060 Laptop 上每张图约 0.08 s。
 
-**无人机数据请注意**：在 DUT Anti-UAV 外部验证中，E1 的提升没有得到确认（+0.023，CI [−0.002, +0.045]），只确认了不伤害；SAM 会漏掉细而淡的桨叶和桨盘。用在无人机上时要保留 v5 的完整分流（超小目标、低置信、SAM 不一致），并先确认桨盘是否计入标注口径。详见 [`../v7_sam_refine/REPORT.md`](../v7_sam_refine/REPORT.md)。
+**无人机数据请注意**（DUT Anti-UAV，口径包含桨盘）：E1 在两个 30 框的集上都差一点没过预注册线（+0.023 / +0.019），合并 60 框描述为 +0.021，CI [+0.005, +0.038]；SAM 会漏掉细而淡的桨叶和桨盘。为解决这个问题试过的 4 种后处理（只外扩、多掩码、放大提示等）都没有在全新数据上确认优于 E1，所以 v5 只保留 E1。在全新无人机数据上，E1 加完整分流（超小目标、低置信、SAM 不一致）自动通过 13/35 框，其中只有 1 个是 IoU 0.74 的边缘框。**用于无人机时请保留完整分流，不要单独依赖一致度。**详见 [`../v7_sam_refine/REPORT.md`](../v7_sam_refine/REPORT.md)。
 
 精度研究的完整过程（P2、校准、GrabCut 都未通过确认）见 [`../v6_precision_lab/REPORT.md`](../v6_precision_lab/REPORT.md)。
 
