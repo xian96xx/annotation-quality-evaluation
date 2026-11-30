@@ -119,8 +119,13 @@ def records(set_name: str):
                "gt_w": round(g[2] - g[0], 1), "gt_h": round(g[3] - g[1], 1),
                "iou_INPUT": iou(it["results"]["INPUT"]["prompt"], g), "iou_R1": iou(it["results"]["M0"]["prompt"], g),
                "iou_INTERP": iou(interp_box(kf[name]["-16"]["box"], kf[name]["16"]["box"], 0.5), g)}
+        short = min(g[2] - g[0], g[3] - g[1])
+        cerr = lambda b: round((((b[0] + b[2]) - (g[0] + g[2])) ** 2 + ((b[1] + b[3]) - (g[1] + g[3])) ** 2) ** 0.5 / 2 / short, 4)  # noqa: E731
+        rec["cerr_INPUT"], rec["cerr_R1"] = cerr(it["results"]["INPUT"]["prompt"]), cerr(it["results"]["M0"]["prompt"])
         for r in RULES:
-            rec[f"iou_{r}"] = iou(apply_rule(r, it), g)
+            b = apply_rule(r, it)
+            rec[f"iou_{r}"] = iou(b, g)
+            rec[f"cerr_{r}"] = cerr(b)
         recs.append(rec)
     return recs
 
@@ -202,6 +207,11 @@ def confirm():
                  + ("**满足（确认）**" if ok else "**不满足**"))
         if not ok:
             break
+    L += ["", "### 中心误差（补充描述指标，确认数据生成前加入：框中心到 GT 中心的距离 / GT 短边，基本不受框宽松程度影响）", "",
+          "| 方案 | 均值 | 中位数 | ≤0.25 的帧数 |", "|---|---:|---:|---:|"]
+    for tag in ["INPUT", "R1"] + RULES:
+        v = sorted(r[f"cerr_{tag}"] for r in recs)
+        L.append(f"| {tag} | {mean(v):.3f} | {v[len(v) // 2]:.3f} | {sum(x <= 0.25 for x in v)}/{len(v)} |")
     L += ["", "### 分组", "", "| 分组 | n | R1 | E1 | B1 | A1 | A2 |", "|---|---:|---:|---:|---:|---:|---:|"]
     groups = {}
     for r in recs:
