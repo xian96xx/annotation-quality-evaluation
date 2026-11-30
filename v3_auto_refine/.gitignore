@@ -1,0 +1,19 @@
+# Generated experiment images & blind-review shuffles
+dataset/
+
+# SQLite databases & temporary blind run JSONs
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+results/blind_*.json
+results/raw_*.json
+results/accepted_boxes.json
+results/accept_summary.csv
+
+# Local secrets & Python cache
+.env
+.env.*
+__pycache__/
+*.py[cod]
