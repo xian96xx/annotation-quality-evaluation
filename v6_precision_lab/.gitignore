@@ -1,0 +1,9 @@
+# downloaded public data, run workdirs, queues and caches stay local
+data/
+runs/
+*.sqlite
+*.sqlite-*
+.env
+.env.*
+__pycache__/
+*.py[cod]

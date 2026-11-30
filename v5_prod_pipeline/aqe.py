@@ -200,7 +200,8 @@ def main(argv=None) -> int:
     r = sub.add_parser("run", help="ingest -> L1 rules -> VLM stages -> triage -> export")
     r.add_argument("--input", action="append", help="image folder, image file or video file (repeatable)")
     r.add_argument("--workdir", required=True)
-    r.add_argument("--provider", default="mock", choices=["mock", "local_client", "gemini", "openai", "ollama"])
+    r.add_argument("--provider", default="local_client", choices=["local_client", "ollama", "mock", "gemini", "openai"],
+                   help="zero-API first: local_client (default) / ollama (self-hosted); cloud APIs gemini/openai are optional")
     r.add_argument("--model", default=None)
     r.add_argument("--workers", type=int, default=4, help="concurrent API calls")
     r.add_argument("--rpm", type=float, default=0.0, help="max requests per minute (0 = unlimited)")

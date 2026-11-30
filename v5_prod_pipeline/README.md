@@ -22,26 +22,34 @@ flowchart LR
 
 ## 快速开始（仓库根目录，Python 3.10+，只依赖 Pillow；视频输入需要 OpenCV 或 ffmpeg）
 
+**以不用 API 为主流**：默认 provider 是 `local_client`，由本机能看图的客户端或智能体作答。其次是 `ollama`，即自己部署的本地模型（例如主机 GPU 上的 Qwen-VL）。云端 API（`gemini` / `openai`）只作为可选项。
+
 ```powershell
 pip install -r v5_prod_pipeline/requirements.txt
 
-# 0) 演练：mock provider 不做视觉推理（全部 keep / 未找到，并标为低置信），只验证读入、渲染、导出这条链路
+# 1) 主流：零 API 本地客户端（默认）。run 导出匿名队列（退出码 10）→ 在 queue\round_xxx\answers.json 作答 → import → 再 run，直到退出码 0
+python v5_prod_pipeline/aqe.py run    --input D:\data\frames --workdir runs\job1
+python v5_prod_pipeline/aqe.py import --workdir runs\job1 --answers runs\job1\queue\round_001\answers.json
+python v5_prod_pipeline/aqe.py run    --workdir runs\job1
+
+# 2) 主流：本地或自托管模型（不出本机或局域网），可以并发
+$env:OLLAMA_HOST = "http://127.0.0.1:11435"     # 例如经 SSH 隧道接到主机 GPU
+python v5_prod_pipeline/aqe.py run --input D:\data\frames --workdir runs\job2 --provider ollama --model qwen2.5vl:7b --workers 2
+
+# 3) 可选：云 API（Key 只从环境变量读取，不会打印或落盘）
+$env:GEMINI_API_KEY = "<你的 key>"            # 或 OPENAI_API_KEY (+ OPENAI_BASE_URL)
+python v5_prod_pipeline/aqe.py run --input D:\data\frames --workdir runs\job3 --provider gemini --model gemini-2.5-flash --workers 8 --rpm 120
+
+# 演练：mock provider 不做视觉推理（全部 keep / 未找到，并标为低置信），只验证读入、渲染、导出这条链路
 python v5_prod_pipeline/aqe.py run --input D:\data\frames --workdir runs\dry --provider mock
 
-# 1) 真实 API（Key 只从环境变量读取，不会打印或落盘）
-$env:GEMINI_API_KEY = "<你的 key>"            # 或 OPENAI_API_KEY (+ OPENAI_BASE_URL)，或 OLLAMA_HOST
-python v5_prod_pipeline/aqe.py run --input D:\data\frames --workdir runs\job1 --provider gemini --model gemini-2.5-flash --workers 8 --rpm 120
-
-# 2) 零 API 本地客户端：run 导出队列（退出码 10）→ 在 queue\round_xxx\answers.json 作答 → import → 再 run，直到退出码 0
-python v5_prod_pipeline/aqe.py run    --input D:\data\frames --workdir runs\job2 --provider local_client
-python v5_prod_pipeline/aqe.py import --workdir runs\job2 --answers runs\job2\queue\round_001\answers.json
-python v5_prod_pipeline/aqe.py run    --workdir runs\job2 --provider local_client
-
-# 3) 只看待人工的框（默认 http://127.0.0.1:8768；1/Space 采纳，2 需微调，3 不采纳并保留原框）
+# 只看待人工的框（默认 http://127.0.0.1:8768；1/Space 采纳，2 需微调，3 不采纳并保留原框）
 python v5_prod_pipeline/aqe.py review --workdir runs\job1
 python v5_prod_pipeline/aqe.py export --workdir runs\job1      # 验收后重新导出
 python v5_prod_pipeline/aqe.py status --workdir runs\job1
 ```
+
+精度研究（如何让框更准）见 [`../v6_precision_lab/REPORT.md`](../v6_precision_lab/REPORT.md)。
 
 `run` 的退出码：`0` 跑完并已导出；`10` 在等 local_client 作答；`1` 有调用失败（重跑同一命令即可续跑）；`2` 参数或输入错误。
 

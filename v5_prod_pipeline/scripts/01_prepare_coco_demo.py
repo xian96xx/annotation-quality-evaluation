@@ -26,6 +26,7 @@ import argparse
 import importlib.util
 import json
 import random
+import time
 import urllib.request
 from pathlib import Path
 
@@ -44,12 +45,19 @@ def load_v4_prep():
     return mod
 
 
-def fetch(url: str, dest: Path, timeout: int = 60) -> Path:
+def fetch(url: str, dest: Path, timeout: int = 60, retries: int = 4) -> Path:
     if dest.is_file() and dest.stat().st_size > 0:
         return dest
     dest.parent.mkdir(parents=True, exist_ok=True)
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-        data = r.read()
+    for attempt in range(1, retries + 1):  # proxies occasionally drop TLS handshakes
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+                data = r.read()
+            break
+        except OSError:
+            if attempt == retries:
+                raise
+            time.sleep(2.0 * attempt)
     tmp = dest.with_suffix(dest.suffix + ".part")
     tmp.write_bytes(data)
     tmp.replace(dest)
