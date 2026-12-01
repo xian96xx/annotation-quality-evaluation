@@ -5,11 +5,19 @@ v5–v7 的流水线里，S1（零框找目标）和 R1（粗框精修）都是 
 - 预注册：[`PREREG.md`](PREREG.md)，修订：[`PREREG_AMEND1.md`](PREREG_AMEND1.md)（改在 GPU 上跑，补开思考运行）。
 - 结果：[`REPORT.md`](REPORT.md)；逐题明细在 `results/*_vs_claude.csv`。
 
-**结论（Gemma 4 12B，关思考，预注册主判定）**
-- 不能替代 Claude 作答 R1：98 道非超小题上，本地 R1 的平均 IoU 是 0.594，Claude 是 0.856；差值 −0.262，95% CI [−0.306, −0.219]。
-- 修框也没有可靠增益：比原始粗框（0.635）还略低。
-- 失败主要出在读不准标尺坐标，而不是认不出目标。它永远判 refine、永远给 high 置信度。
-- 速度不是问题：GPU 上每题 2.8 s。
+**结论**（98 道非超小题，两条预注册判定）
+
+三个本地模型、四种配置，全部不能替代 Claude，也没有一个比原始粗框（0.635）好：
+
+| 作答 | R1 平均 IoU |
+|---|---:|
+| Claude | 0.856 |
+| Gemma 4 12B（关思考 / 开思考） | 0.594 / 0.632 |
+| qwen3.5:9b | 0.597 |
+| qwen3-vl:8b-instruct | 0.479 |
+
+- 原因不是认不出目标，而是不会读我们画的 0–100 标尺。本地模型的坐标基本不随目标位置变化：中心坐标的回归斜率只有 0.24–0.74，Claude 是 0.96。
+- 速度不是问题：GPU 上每题 2.8–5 s。
 
 ## 同一张卷是怎么保证的
 
@@ -56,7 +64,8 @@ v5 的 Ollama 接口新增了环境变量 `OLLAMA_THINK=on/off`，用来开关�
 | `scripts/01_run_sets.py` | 按 Claude 原运行存下的配置，在每个集上跑 v5 生产入口；工作目录在 `runs/<集>__<标签>`，含日志和回执 |
 | `scripts/02_eval.py` | 同卷核对 + 按预注册打分，输出 `results/<标签>_vs_claude.md/.csv` |
 | `scripts/03_overlay.py` | 本地模型落后 Claude 最多的题的叠加图（`results/*.jpg`，gitignore，不进仓库） |
+| `scripts/04_coord_bias.py` | 失败原因分析（描述性）：把框和真值换算到 0–100 标尺坐标后做回归，看作答者读标尺准不准 |
 | `scripts/lvlm_common.py` | 共用的统计函数和判定线（IoU、bootstrap 与 v6 相同） |
-| `tests/` | 7 个单元测试，只用合成数据 |
+| `tests/` | 8 个单元测试，只用合成数据 |
 
 `runs/` 不进仓库，里面有图片、渲染图、SAM 输出和数据库。

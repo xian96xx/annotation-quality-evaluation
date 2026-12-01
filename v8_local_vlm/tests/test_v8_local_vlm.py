@@ -25,6 +25,7 @@ def load(name, file):
 
 runner = load("v8_run_sets", "01_run_sets.py")
 evaluator = load("v8_eval", "02_eval.py")
+bias = load("v8_coord_bias", "04_coord_bias.py")
 
 
 def make_run_db(folder: Path, config: dict | None = None, boxes=(), calls=(), with_sam=True):
@@ -70,6 +71,18 @@ class TestStatsAndDecisions(unittest.TestCase):
         self.assertTrue(lc.non_inferior(-0.029))
         self.assertFalse(lc.non_inferior(-0.03))
         self.assertFalse(lc.non_inferior(-0.10))
+
+    def test_ruler_frame_and_bias_fit(self):
+        crop = [100, 200, 300, 400]  # 200 x 200 px crop
+        self.assertEqual(bias.to_ruler([150, 250, 250, 350], crop), [25.0, 25.0, 75.0, 75.0])
+        gt = [10, 30, 50, 70, 90]
+        slope, icpt, err = bias.fit(gt, [x for x in gt])
+        self.assertAlmostEqual(slope, 1.0)
+        self.assertAlmostEqual(icpt, 0.0)
+        self.assertAlmostEqual(err, 0.0)
+        slope, icpt, _ = bias.fit(gt, [0.25 * x + 40 for x in gt])  # answers shrunk toward the middle
+        self.assertAlmostEqual(slope, 0.25)
+        self.assertAlmostEqual(icpt, 40.0)
 
     def test_decision_and_fallback_rules(self):
         self.assertTrue(lc.decision_correct("keep", "clean_gt"))
