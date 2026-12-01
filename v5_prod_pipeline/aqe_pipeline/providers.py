@@ -212,9 +212,16 @@ class OpenAICompatProvider(BaseProvider):
 class OllamaProvider(BaseProvider):
     name = "ollama"
 
-    def __init__(self, model: str, host: str = "http://127.0.0.1:11434", timeout: float = 180.0):
+    def __init__(self, model: str, host: str = "http://127.0.0.1:11434", timeout: float = 180.0,
+                 think: bool | None = None):
         super().__init__(model, timeout)
         self.host = host.rstrip("/")
+        self.think = think  # None = server default; False switches thinking off on thinking-capable models
+
+    @property
+    def cache_id(self) -> str:
+        base = f"{self.name}:{self.model}"
+        return base if self.think is None else f"{base}:think={'on' if self.think else 'off'}"
 
     def complete(self, prompt, image_bytes, stage="", mime="image/jpeg"):
         payload = {
@@ -224,6 +231,8 @@ class OllamaProvider(BaseProvider):
             "options": {"temperature": 0.1},
             "messages": [{"role": "user", "content": prompt, "images": [base64.b64encode(image_bytes).decode("ascii")]}],
         }
+        if self.think is not None:
+            payload["think"] = self.think
         data = http_post_json(f"{self.host}/api/chat", payload, {}, self.timeout, [])
         try:
             text = str(data["message"]["content"]).strip()
@@ -256,6 +265,18 @@ def call_with_retries(provider: BaseProvider, prompt: str, image_bytes: bytes, s
     raise ProviderError(f"gave up after {max_attempts} attempts: {last}")
 
 
+def env_flag(var: str) -> bool | None:
+    """Optional on/off switch from the environment: unset or empty -> None (keep the default)."""
+    raw = os.environ.get(var, "").strip().lower()
+    if not raw:
+        return None
+    if raw in ("1", "true", "on", "yes"):
+        return True
+    if raw in ("0", "false", "off", "no"):
+        return False
+    raise ProviderError(f"{var} must be on/off (got {raw!r})")
+
+
 def make_provider(name: str, model: str | None = None, timeout: float = 90.0) -> BaseProvider:
     name = (name or "mock").strip().lower()
     env_model = os.environ.get("VLM_MODEL", "").strip()
@@ -272,7 +293,8 @@ def make_provider(name: str, model: str | None = None, timeout: float = 90.0) ->
                                     os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").strip(), timeout)
     if name == "ollama":
         return OllamaProvider(model or env_model or "qwen2.5vl:7b",
-                              os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").strip(), max(timeout, 180.0))
+                              os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").strip(), max(timeout, 180.0),
+                              think=env_flag("OLLAMA_THINK"))
     raise ProviderError(f"unknown provider: {name}")
 
 

@@ -3,10 +3,12 @@
 All HTTP traffic goes to a local fake server; no external API is contacted and no real key is used.
 """
 
+import os
 import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from v5_test_helpers import TEST_KEY, FakeVLMServer, build_dataset, make_image, rect_shape, write_sidecar
 
@@ -58,6 +60,28 @@ class TestProviderWireFormats(unittest.TestCase):
     def test_missing_key_is_usage_error(self):
         with self.assertRaises(pv.ProviderError):
             pv.GeminiProvider("gemini-test", "")
+
+    def test_ollama_think_switch_payload_and_cache_id(self):
+        sent = []
+
+        def fake_post(url, payload, headers, timeout, secrets):
+            sent.append(payload)
+            return {"message": {"content": "{}"}, "prompt_eval_count": 1, "eval_count": 1}
+
+        with mock.patch.object(pv, "http_post_json", fake_post):
+            with mock.patch.dict(os.environ, {"OLLAMA_THINK": ""}):
+                default = pv.make_provider("ollama", "m")
+            with mock.patch.dict(os.environ, {"OLLAMA_THINK": "off"}):
+                off = pv.make_provider("ollama", "m")
+            default.complete("p", JPEG)
+            off.complete("p", JPEG)
+        self.assertNotIn("think", sent[0], "unset switch must keep the server default")
+        self.assertIs(sent[1]["think"], False)
+        self.assertEqual(default.cache_id, "ollama:m", "default cache key must not change")
+        self.assertEqual(off.cache_id, "ollama:m:think=off")
+        with mock.patch.dict(os.environ, {"OLLAMA_THINK": "maybe"}):
+            with self.assertRaises(pv.ProviderError):
+                pv.make_provider("ollama", "m")
 
 
 class TestConcurrentPipelineOverHTTP(unittest.TestCase):
