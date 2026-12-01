@@ -27,7 +27,8 @@ runner = load("v8_run_sets", "01_run_sets.py")
 evaluator = load("v8_eval", "02_eval.py")
 
 
-def make_run_db(folder: Path, config: dict | None = None, boxes=(), calls=()):
+def make_run_db(folder: Path, config: dict | None = None, boxes=(), calls=(), with_sam=True):
+    """with_sam=False mimics the older v6 heldout / heldout2 schema that has no sam_json column."""
     folder.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(folder / "run.sqlite")
     conn.executescript(
@@ -35,16 +36,19 @@ def make_run_db(folder: Path, config: dict | None = None, boxes=(), calls=()):
         "CREATE TABLE images(image_id INTEGER PRIMARY KEY, rel_path TEXT);"
         "CREATE TABLE boxes(box_id TEXT, file_stem TEXT, image_id INTEGER, mode TEXT, route TEXT, work_bbox_json TEXT,"
         " s1_bbox_json TEXT, r1_bbox_json TEXT, final_bbox_json TEXT, r1_action TEXT, r1_confidence TEXT,"
-        " guardrail_note TEXT, r1_reason TEXT, s1_found INTEGER, needs_review INTEGER, sam_json TEXT);"
+        " guardrail_note TEXT, r1_reason TEXT, s1_found INTEGER, needs_review INTEGER"
+        + (", sam_json TEXT);" if with_sam else ");") +
         "CREATE TABLE vlm_calls(box_id TEXT, stage TEXT, status TEXT, latency_ms REAL);")
     if config is not None:
         conn.execute("INSERT INTO meta VALUES('config', ?)", (json.dumps(config),))
     for i, b in enumerate(boxes, 1):
         conn.execute("INSERT INTO images VALUES(?, ?)", (i, b["image"]))
-        conn.execute("INSERT INTO boxes VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                     (b["box_id"], b["stem"], i, b["mode"], b.get("route", "vlm"), json.dumps(b.get("input", [0, 0, 10, 10])),
-                      "", json.dumps(b["r1"]), json.dumps(b["e1"]), b["action"], "medium", b.get("note", "ok"),
-                      "reason", None, b.get("review", 0), json.dumps({"accepted": b.get("sam", False)})))
+        vals = (b["box_id"], b["stem"], i, b["mode"], b.get("route", "vlm"), json.dumps(b.get("input", [0, 0, 10, 10])),
+                "", json.dumps(b["r1"]), json.dumps(b["e1"]), b["action"], "medium", b.get("note", "ok"),
+                "reason", None, b.get("review", 0))
+        if with_sam:
+            vals += (json.dumps({"accepted": b.get("sam", False)}),)
+        conn.execute(f"INSERT INTO boxes VALUES({','.join('?' * len(vals))})", vals)
     conn.executemany("INSERT INTO vlm_calls VALUES(?,?,?,?)", calls)
     conn.commit()
     conn.close()
@@ -126,6 +130,16 @@ class TestRunReader(unittest.TestCase):
         self.assertTrue(out["a.jpg"]["sam_accepted"])
         self.assertEqual(out["b.jpg"]["review"], 1)
         self.assertTrue(lc.is_fallback(out["b.jpg"]["note"]))
+
+    def test_load_run_accepts_the_older_schema_without_sam_json(self):
+        with tempfile.TemporaryDirectory() as td:
+            run = Path(td) / "old"
+            make_run_db(run, with_sam=False, boxes=[
+                {"box_id": "b1", "stem": "s1", "image": "a.jpg", "mode": "refine", "r1": [1, 1, 9, 9],
+                 "e1": [1, 1, 9, 9], "action": "refine"}])
+            out = evaluator.load_run(run)
+        self.assertEqual(out["a.jpg"]["r1"], [1, 1, 9, 9])
+        self.assertFalse(out["a.jpg"]["sam_accepted"])
 
 
 if __name__ == "__main__":

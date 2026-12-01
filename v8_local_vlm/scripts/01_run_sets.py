@@ -75,7 +75,7 @@ def main() -> int:
     if args.answerer == "ollama" and not args.model:
         ap.error("--model is required with --answerer ollama")
     tag = tag_for(args.answerer, args.model, args.think)
-    env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUNBUFFERED="1")  # progress lines reach v8_run.log live
     if args.answerer == "ollama":
         env["OLLAMA_HOST"] = args.ollama_host
         if args.think == "default":

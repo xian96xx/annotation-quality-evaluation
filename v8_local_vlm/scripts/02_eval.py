@@ -41,8 +41,8 @@ def load_run(workdir: Path) -> dict[str, dict]:
             errors[c["status"]] += 1
     out = {}
     for r in rows:
-        def jb(col):
-            return json.loads(r[col]) if r[col] else None
+        def jb(col):  # older run databases (v6 heldout / heldout2) predate the sam_json column
+            return json.loads(r[col]) if col in r.keys() and r[col] else None
         name = Path(r["rel_path"]).name
         if name in out:
             raise ValueError(f"{workdir}: more than one VLM box on {name}")
