@@ -42,5 +42,29 @@ class TestTriage(unittest.TestCase):
         self.assertAlmostEqual(s["a"], 0.36, places=2)
 
 
+class TestConfirmHelpers(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("v10_confirm", Path(__file__).resolve().parent.parent / "scripts" / "02_confirm.py")
+        cls.cf = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.cf)
+
+    def test_binomial_tail(self):
+        self.assertAlmostEqual(self.cf.binom_sf(0, 5, 0.3), 1.0)
+        self.assertAlmostEqual(self.cf.binom_sf(3, 3, 0.5), 0.125)
+        self.assertAlmostEqual(self.cf.binom_sf(2, 3, 0.5), 0.5)
+
+    def test_summarize_counts(self):
+        recs = [{"decision": "REVIEW", "iou_final": 0.6, "iou_sam3": 0.2},
+                {"decision": "KEEP", "iou_final": 1.0, "iou_sam3": 0.9},
+                {"decision": "REPLACE", "iou_final": 0.7, "iou_sam3": 0.7},
+                {"decision": "REPLACE", "iou_final": 0.4, "iou_sam3": 0.4}]
+        s = self.cf.summarize(recs)
+        self.assertEqual((s["review"], s["auto"], s["auto_bad"], s["auto_gross"]), (1, 3, 2, 1))
+        self.assertEqual((s["gross"], s["caught"]), (2, 1))
+        self.assertAlmostEqual(s["final_fixed"], (1.0 + 0.7 + 0.4 + 1.0) / 4)
+
+
 if __name__ == "__main__":
     unittest.main()

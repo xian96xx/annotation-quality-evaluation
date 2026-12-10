@@ -2,6 +2,7 @@
 
     <sam3-env>\\Scripts\\python.exe v9_sam3_geometry/scripts/01_run_sam3.py
     ... 01_run_sam3.py --images a.jpg b.jpg --label "traffic light" --out <file>     (smoke test on other images)
+    ... 01_run_sam3.py --input-dir <set>/input/images --set-name <name> --out <file>  (a question folder, e.g. v10)
 
 Items come from the original Claude runs (<module>/runs/<set>_r1): image, label, mode and the coarse box
 (refine items: the injected coarse box; zero-box items: none). Every instance with score >= --keep (default 0.05)
@@ -37,6 +38,21 @@ def exam_items():
                    "coarse": json.loads(r["work_bbox_json"]) if r["mode"] == "refine" else None}
 
 
+def folder_items(input_dir: Path, set_name: str):
+    """X-AnyLabeling question folder: one target shape per image (protected neighbours carry flags.aqe_skip).
+    Reads only the coarse box and the label, never ground truth."""
+    for jp in sorted(Path(input_dir).glob("*.json")):
+        doc = json.loads(jp.read_text(encoding="utf-8"))
+        tgt = [s for s in doc["shapes"] if not (s.get("flags") or {}).get("aqe_skip")]
+        if len(tgt) != 1:
+            raise ValueError(f"{jp.name}: expected one target shape, found {len(tgt)}")
+        xs = [p[0] for p in tgt[0]["points"]]
+        ys = [p[1] for p in tgt[0]["points"]]
+        img = jp.with_name(doc.get("imagePath") or jp.with_suffix(".jpg").name)
+        yield {"set": set_name, "box_id": jp.stem, "image": img.name, "path": str(img), "label": tgt[0]["label"],
+               "mode": "refine", "coarse": [min(xs), min(ys), max(xs), max(ys)]}
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
@@ -45,6 +61,8 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--images", nargs="*", help="smoke test: these image files instead of the exam")
     ap.add_argument("--label", default=None, help="text prompt for --images")
+    ap.add_argument("--input-dir", default=None, help="question folder (X-AnyLabeling JSON + images) instead of the exam")
+    ap.add_argument("--set-name", default="folder", help="set name recorded for --input-dir items")
     ap.add_argument("--out", default=str(V9 / "results" / "sam3_outputs.json"))
     args = ap.parse_args()
 
@@ -62,6 +80,8 @@ def main() -> int:
     if args.images:
         todo = [{"set": "smoke", "box_id": Path(p).stem, "image": Path(p).name, "path": p, "label": args.label,
                  "mode": "smoke", "coarse": None} for p in args.images]
+    elif args.input_dir:
+        todo = list(folder_items(Path(args.input_dir), args.set_name))
     else:
         todo = list(exam_items())
     if args.limit:

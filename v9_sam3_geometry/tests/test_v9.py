@@ -12,6 +12,9 @@ import v9_select as sel  # noqa: E402
 spec = importlib.util.spec_from_file_location("v9_eval", SCRIPTS / "02_eval.py")
 ev = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ev)
+spec_run = importlib.util.spec_from_file_location("v9_run", SCRIPTS / "01_run_sam3.py")
+run = importlib.util.module_from_spec(spec_run)
+spec_run.loader.exec_module(run)  # torch is imported only inside main()
 
 A = {"box": [0, 0, 100, 100], "score": 0.9}     # target
 B = {"box": [90, 0, 190, 100], "score": 0.95}   # neighbour, overlaps the target a little
@@ -38,6 +41,24 @@ class TestSelection(unittest.TestCase):
         loose = [0, 0, 190, 100]  # a loose coarse box covering target and neighbour
         self.assertTrue(sel.ambiguous([A, B], loose))
         self.assertFalse(sel.ambiguous([A, B], [0, 0, 100, 100]))
+
+
+class TestFolderItems(unittest.TestCase):
+    def test_reads_target_shape_and_skips_protected_neighbours(self):
+        import json
+        import tempfile
+
+        def rect(label, b, skip=False):
+            x1, y1, x2, y2 = b
+            return {"label": label, "points": [[x1, y1], [x2, y1], [x2, y2], [x1, y2]], "flags": {"aqe_skip": True} if skip else {}}
+
+        with tempfile.TemporaryDirectory() as td:
+            doc = {"shapes": [rect("cat", [10, 20, 50, 60]), rect("cat", [55, 20, 90, 60], skip=True)], "imagePath": "a.jpg"}
+            (Path(td) / "a.json").write_text(json.dumps(doc), encoding="utf-8")
+            items = list(run.folder_items(Path(td), "fresh"))
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["coarse"], [10, 20, 50, 60])
+        self.assertEqual((items[0]["label"], items[0]["image"], items[0]["set"], items[0]["mode"]), ("cat", "a.jpg", "fresh", "refine"))
 
 
 class TestBuild(unittest.TestCase):
