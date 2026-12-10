@@ -1,0 +1,12 @@
+# run outputs with crops / overlays, model caches and envs stay local
+runs/
+results/*.jpg
+smoke/
+*.safetensors
+*.pt
+__pycache__/
+*.py[cod]
+.env
+.env.*
+results/*.log
+results/*.err

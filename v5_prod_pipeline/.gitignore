@@ -1,0 +1,9 @@
+# run workdirs, demo data and caches stay local
+runs/
+demo_data/
+*.sqlite
+*.sqlite-*
+.env
+.env.*
+__pycache__/
+*.py[cod]

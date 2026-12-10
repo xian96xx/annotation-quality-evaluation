@@ -1,0 +1,107 @@
+﻿ambiguous,c_e1,c_r1,defect,domain,image,input,label,mode,n_kept,oracle,sam2,seconds,selected,set,v9
+False,0.8905,0.8718,clipped_edge,coco,000000025603.jpg,0.7986,chair,refine,9,0.9027,0.7831,0.416,True,heldout,0.9027
+False,0.7944,0.6469,offset_drift,coco,000000030785.jpg,0.5167,broccoli,refine,10,0.8155,0.7884,0.401,True,heldout,0.8155
+False,0.9649,0.9273,offset_drift,coco,000000029640.jpg,0.4672,carrot,refine,17,0.9611,0.8268,0.399,True,heldout,0.9611
+False,0.9051,0.9451,clipped_edge,coco,000000054593.jpg,0.785,person,refine,7,0.9006,0.8146,0.399,True,heldout,0.9006
+False,0.9304,0.8778,loose_box,coco,000000020059.jpg,0.4583,zebra,refine,2,0.8999,0.9487,0.403,True,heldout,0.8999
+False,0.9317,0.8704,loose_box,coco,000000018519.jpg,0.4596,person,refine,1,0.9688,0.7083,0.391,True,heldout,0.9688
+False,0.9327,0.8719,loose_box,coco,000000032735.jpg,0.5198,skis,refine,4,0.9347,0.8045,0.402,True,heldout,0.9347
+False,0.9241,0.9315,offset_drift,coco,000000039914.jpg,0.4737,kite,refine,1,0.9612,0.5901,0.402,True,heldout,0.9612
+False,1.0,1.0,clean_gt,coco,000000025424.jpg,1.0,tennis racket,refine,1,1.0,0.7082,0.434,True,heldout,0.9433
+False,0.7542,0.7542,clipped_edge,coco,000000001584.jpg,0.7542,person,refine,9,0.862,0.6646,0.417,True,heldout,0.862
+False,0.9475,0.8389,offset_drift,coco,000000047571.jpg,0.4684,horse,refine,1,0.9268,0.0972,0.408,True,heldout,0.9268
+False,0.7815,0.7971,loose_box,coco,000000025986.jpg,0.4475,cup,refine,1,0.7943,0.9149,0.41,True,heldout,0.7943
+False,0.9816,0.9604,clipped_edge,coco,000000042528.jpg,0.754,cell phone,refine,1,0.9219,0.9015,0.403,True,heldout,0.9219
+False,0.8986,0.8681,clipped_edge,coco,000000007977.jpg,0.7621,skateboard,refine,1,0.8795,0.6168,0.398,True,heldout,0.8795
+False,0.8177,0.798,clean_gt,coco,000000016228.jpg,1.0,train,refine,0,1.0,0.9379,0.397,False,heldout,1.0
+False,0.958,0.8322,clipped_edge,coco,000000023751.jpg,0.7904,kite,refine,1,0.7904,0.5465,0.397,True,heldout,0.3159
+False,0.8453,0.8934,clipped_edge,coco,000000000872.jpg,0.5719,baseball glove,refine,1,0.8684,0.5582,1.484,True,heldout,0.8684
+False,0.9766,0.847,loose_box,coco,000000009772.jpg,0.4794,tv,refine,1,0.9665,0.4613,0.403,True,heldout,0.9665
+False,0.9045,0.8219,offset_drift,coco,000000001761.jpg,0.5513,airplane,refine,2,0.8965,0.749,0.398,True,heldout,0.8965
+False,0.4486,0.4486,offset_drift,coco,000000009400.jpg,0.4486,cup,refine,7,0.8385,0.5834,0.396,True,heldout,0.8385
+True,0.6188,0.6188,clipped_edge,coco,000000031322.jpg,0.8141,boat,refine,13,0.8844,0.6909,0.406,True,heldout2,0.8844
+False,0.8979,0.9284,offset_drift,coco,000000044699.jpg,0.49,sheep,refine,6,0.8738,0.8185,0.415,True,heldout2,0.8738
+True,0.7428,0.7239,clipped_edge,coco,000000018491.jpg,0.5647,person,refine,10,0.7087,0.6394,0.399,True,heldout2,0.7087
+False,0.8682,0.8635,loose_box,coco,000000013923.jpg,0.5735,couch,refine,1,0.8844,0.8712,0.395,True,heldout2,0.8844
+False,0.9269,0.9483,offset_drift,coco,000000014226.jpg,0.5546,laptop,refine,1,0.9744,0.7455,0.393,True,heldout2,0.9744
+False,1.0,1.0,clean_gt,coco,000000013177.jpg,1.0,bicycle,refine,1,1.0,0.9337,0.396,True,heldout2,0.2943
+False,0.9042,0.8923,loose_box,coco,000000026564.jpg,0.4522,bottle,refine,1,0.8726,0.6831,0.393,True,heldout2,0.8726
+False,0.8958,0.9069,clipped_edge,coco,000000039405.jpg,0.7466,person,refine,105,0.9113,0.5012,0.434,True,heldout2,0.9113
+False,0.9767,0.8569,clipped_edge,coco,000000015272.jpg,0.5653,traffic light,refine,1,0.9881,0.5059,0.398,True,heldout2,0.9881
+False,0.9357,0.9357,clipped_edge,coco,000000012670.jpg,0.8179,teddy bear,refine,1,0.8932,0.6429,0.396,True,heldout2,0.8932
+False,1.0,1.0,clean_gt,coco,000000024610.jpg,1.0,laptop,refine,1,1.0,0.9522,0.395,True,heldout2,0.9373
+False,0.7936,0.826,offset_drift,coco,000000038118.jpg,0.5379,person,refine,1,0.9317,0.7413,0.397,True,heldout2,0.9317
+False,0.8666,0.705,loose_box,coco,000000033221.jpg,0.4839,truck,refine,1,0.8421,0.6166,0.413,True,heldout2,0.8421
+False,0.776,0.7794,clipped_edge,coco,000000006954.jpg,0.7946,person,refine,6,0.7946,0.6589,0.405,True,heldout3,0.7794
+False,0.5057,0.5057,offset_drift,coco,000000036494.jpg,0.5057,person,refine,58,0.6194,0.5886,0.4,True,heldout3,0.6194
+False,0.4893,0.4893,offset_drift,coco,000000008277.jpg,0.4893,broccoli,refine,13,0.4893,0.6516,0.419,True,heldout3,0.2609
+False,0.919,0.89,clipped_edge,coco,000000039484.jpg,0.7438,car,refine,13,0.85,0.8608,0.394,True,heldout3,0.85
+False,0.7919,0.7919,clipped_edge,coco,000000008844.jpg,0.7919,banana,refine,53,0.7919,0.6961,0.404,True,heldout3,0.1178
+False,0.8377,0.7799,offset_drift,coco,000000046031.jpg,0.4509,mouse,refine,2,0.8228,0.5976,0.421,True,heldout3,0.8228
+False,0.9349,0.8996,clipped_edge,coco,000000002532.jpg,0.5441,skis,refine,1,0.9195,0.5716,0.4,True,heldout3,0.9195
+False,0.9048,0.8936,clipped_edge,coco,000000021465.jpg,0.7571,vase,refine,1,0.9249,0.735,0.388,True,heldout3,0.9249
+False,0.8916,0.8416,clipped_edge,coco,000000030828.jpg,0.5713,parking meter,refine,1,0.8528,0.5687,0.407,True,heldout3,0.8528
+False,0.9358,0.8619,loose_box,coco,000000045550.jpg,0.5247,sandwich,refine,1,0.9345,0.6109,0.411,True,heldout3,0.9345
+False,0.8545,0.9428,offset_drift,coco,000000036936.jpg,0.4635,potted plant,refine,0,0.4635,0.6142,0.41,False,heldout3,0.4635
+False,1.0,1.0,clean_gt,coco,000000025394.jpg,1.0,bottle,refine,27,1.0,0.8842,0.401,True,heldout3,0.8589
+False,0.944,0.8044,loose_box,coco,000000036660.jpg,0.4489,cell phone,refine,4,0.9347,0.9484,0.391,True,heldout3,0.9347
+False,0.7957,0.7246,clipped_edge,coco,000000002431.jpg,0.6028,cup,refine,2,0.9208,0.484,0.412,True,heldout3,0.9208
+False,0.8295,0.7264,loose_box,coco,000000022755.jpg,0.494,bus,refine,1,0.9666,0.8027,0.393,True,heldout3,0.9666
+False,0.8038,0.706,loose_box,coco,000000027972.jpg,0.4341,surfboard,refine,1,0.8135,0.7951,0.393,True,heldout3,0.8135
+False,0.9343,0.8457,offset_drift,coco,000000055150.jpg,0.5295,backpack,refine,1,0.9558,0.8338,0.404,True,heldout3,0.9558
+False,0.7493,0.8113,loose_box,coco,000000030504.jpg,0.4147,backpack,refine,1,0.8971,0.4442,0.388,True,heldout3,0.8971
+False,1.0,1.0,clean_gt,coco,000000023034.jpg,1.0,person,refine,3,1.0,0.8898,0.394,True,heldout3,0.9236
+False,0.8135,0.8052,clean_gt,coco,000000037740.jpg,1.0,potted plant,refine,1,1.0,0.825,0.392,True,heldout3,0.8449
+False,0.8635,0.8284,loose_box,coco,000000002685.jpg,0.4077,handbag,refine,0,0.4077,0.5386,0.417,False,heldout3,0.4077
+False,0.5366,0.5366,offset_drift,coco,000000018150.jpg,0.5366,couch,refine,0,0.5366,0.7077,0.394,False,heldout3,0.5366
+False,0.9599,0.9577,clipped_edge,coco,000000047121.jpg,0.6247,bottle,refine,1,0.9396,0.7148,0.396,True,heldout3,0.9396
+False,0.9514,0.9144,clipped_edge,coco,000000009483.jpg,0.6498,tv,refine,1,0.927,0.5404,0.412,True,heldout3,0.927
+True,0.9537,0.9129,offset_drift,coco,000000002149.jpg,0.508,apple,refine,11,0.9636,0.3383,0.411,True,heldout3,0.9636
+False,0.9355,0.8878,clipped_edge,drone,DUT_00562.jpg,0.731,drone,refine,1,0.9181,0.8114,0.408,True,drone,0.9181
+False,0.9241,0.8981,loose_box,drone,DUT_00997.jpg,0.4323,drone,refine,1,0.833,0.8402,0.429,True,drone,0.833
+False,0.898,0.769,clipped_edge,drone,DUT_00470.jpg,0.4825,drone,refine,1,0.8519,0.5915,0.407,True,drone,0.8519
+False,0.9393,0.8673,loose_box,drone,DUT_01451.jpg,0.4285,drone,refine,1,0.8615,0.9655,0.415,True,drone,0.8615
+False,0.9412,0.8924,clipped_edge,drone,DUT_01527.jpg,0.7674,drone,refine,1,0.7977,0.9188,0.423,True,drone,0.7977
+False,0.9276,0.9142,offset_drift,drone,DUT_00450.jpg,0.5064,drone,refine,1,0.9497,0.9359,0.447,True,drone,0.9497
+False,0.7175,0.8857,offset_drift,drone,DUT_01338.jpg,0.4986,drone,refine,1,0.8045,0.7844,0.434,True,drone,0.8045
+False,1.0,1.0,clean_gt,drone,DUT_01285.jpg,1.0,drone,refine,1,1.0,0.9323,0.417,True,drone,0.7965
+False,0.9513,0.832,clipped_edge,drone,DUT_02037.jpg,0.65,drone,refine,1,0.8238,0.6413,0.406,True,drone,0.8238
+False,1.0,1.0,clean_gt,drone,DUT_00452.jpg,1.0,drone,refine,1,1.0,0.9614,0.427,True,drone,0.8755
+False,0.9941,0.9035,offset_drift,drone,DUT_00442.jpg,0.5076,drone,refine,1,0.9246,0.9025,0.439,True,drone,0.9246
+False,0.8078,0.8459,loose_box,drone,DUT_02035.jpg,0.3865,drone,refine,0,0.3865,0.5573,0.407,False,drone,0.3865
+False,0.9296,0.9511,clipped_edge,drone,DUT_00553.jpg,0.6183,drone,refine,1,0.8631,0.8513,0.413,True,drone,0.8631
+False,0.8289,0.8517,clean_gt,drone,DUT_02033.jpg,1.0,drone,refine,1,1.0,0.853,0.409,True,drone,0.8159
+False,0.9244,0.8162,loose_box,drone,DUT_01092.jpg,0.4209,drone,refine,1,0.9393,0.9293,0.426,True,drone,0.9393
+False,0.5773,0.5753,offset_drift,drone,DUT_01374.jpg,0.5418,drone,refine,1,0.6106,0.654,0.419,True,drone,0.6106
+False,0.9594,0.8847,clipped_edge,drone,DUT_00401.jpg,0.7863,drone,refine,1,0.9456,0.8075,0.412,True,drone,0.9456
+False,0.6803,0.7411,loose_box,drone,DUT_01425.jpg,0.4351,drone,refine,1,0.6692,0.9177,0.422,True,drone,0.6692
+False,0.9409,0.9542,clean_gt,drone,DUT_00404.jpg,1.0,drone,refine,1,1.0,0.9432,0.466,True,drone,0.9405
+False,0.9772,0.9179,loose_box,drone,DUT_00403.jpg,0.4606,drone,refine,1,0.9836,0.9804,0.432,True,drone,0.9836
+False,0.7461,0.9078,zero_box,drone,DUT_00578.jpg,,drone,zero_box,1,0.7901,,0.408,True,drone,0.7901
+False,0.9362,0.8498,zero_box,drone,DUT_00539.jpg,,drone,zero_box,1,0.8123,,0.406,True,drone,0.8123
+False,0.9503,0.8743,zero_box,drone,DUT_02133.jpg,,drone,zero_box,1,0.9025,,0.406,True,drone,0.9025
+False,0.7505,0.8379,zero_box,drone,DUT_01502.jpg,,drone,zero_box,1,0.7657,,0.424,True,drone,0.7657
+False,0.8815,0.8823,clipped_edge,drone,DUT_01238.jpg,0.656,drone,refine,2,0.819,0.7655,0.401,True,drone2,0.819
+False,0.9757,0.8637,loose_box,drone,DUT_01465.jpg,0.4588,drone,refine,1,0.9319,0.9928,0.41,True,drone2,0.9319
+False,0.8853,0.8411,clipped_edge,drone,DUT_00524.jpg,0.6359,drone,refine,0,0.6359,0.8695,0.418,False,drone2,0.6359
+False,1.0,1.0,clean_gt,drone,DUT_01380.jpg,1.0,drone,refine,1,1.0,0.8941,0.4,True,drone2,0.8573
+False,0.8564,0.9478,clipped_edge,drone,DUT_01565.jpg,0.7625,drone,refine,1,0.7907,0.7213,0.405,True,drone2,0.7907
+False,0.9148,0.752,loose_box,drone,DUT_00372.jpg,0.4475,drone,refine,1,0.8833,0.904,0.418,True,drone2,0.8833
+False,0.886,0.9346,loose_box,drone,DUT_01476.jpg,0.4636,drone,refine,1,0.7851,0.8254,0.408,True,drone2,0.7851
+False,0.9167,0.8466,offset_drift,drone,DUT_00450.jpg,0.5901,drone,refine,1,0.8644,0.8995,0.399,True,drone2,0.8644
+False,0.8546,0.9214,offset_drift,drone,DUT_01847.jpg,0.5035,drone,refine,1,0.8982,0.8236,0.423,True,drone2,0.8982
+False,1.0,1.0,clean_gt,drone,DUT_01184.jpg,1.0,drone,refine,1,1.0,0.8983,0.395,True,drone2,0.8877
+False,0.9483,0.9292,offset_drift,drone,DUT_01247.jpg,0.5176,drone,refine,1,0.9279,0.7522,0.41,True,drone2,0.9279
+False,0.9462,0.9578,offset_drift,drone,DUT_01350.jpg,0.584,drone,refine,1,0.917,0.95,0.41,True,drone2,0.917
+False,1.0,1.0,clean_gt,drone,DUT_00096.jpg,1.0,drone,refine,1,1.0,0.9515,0.412,True,drone2,0.8936
+False,0.9268,0.9434,clipped_edge,drone,DUT_00049.jpg,0.7769,drone,refine,1,0.7769,0.7537,0.406,True,drone2,0.7127
+False,0.9186,0.9182,clipped_edge,drone,DUT_01197.jpg,0.737,drone,refine,2,0.9474,0.6636,0.4,True,drone2,0.9474
+False,0.9469,0.9177,loose_box,drone,DUT_01057.jpg,0.4027,drone,refine,1,0.912,0.9514,0.415,True,drone2,0.912
+False,0.9127,0.9062,loose_box,drone,DUT_00074.jpg,0.4241,drone,refine,1,0.9141,0.9541,0.402,True,drone2,0.9141
+False,0.931,0.8756,clipped_edge,drone,DUT_01062.jpg,0.7629,drone,refine,1,0.8416,0.7372,0.406,True,drone2,0.8416
+False,1.0,1.0,clean_gt,drone,DUT_01229.jpg,1.0,drone,refine,1,1.0,0.9422,0.398,True,drone2,0.8975
+False,0.7397,0.8029,loose_box,drone,DUT_01195.jpg,0.4107,drone,refine,1,0.7472,0.8272,0.397,True,drone2,0.7472
+False,0.8382,0.9144,zero_box,drone,DUT_01918.jpg,,drone,zero_box,1,0.7652,,0.417,True,drone2,0.7652
+False,0.8818,0.8578,zero_box,drone,DUT_00185.jpg,,drone,zero_box,1,0.8825,,0.417,True,drone2,0.8825
+False,0.6542,0.6542,zero_box,drone,DUT_00279.jpg,,drone,zero_box,1,0.8087,,0.406,True,drone2,0.8087
+False,0.9482,0.9183,zero_box,drone,DUT_01387.jpg,,drone,zero_box,1,0.8997,,0.414,True,drone2,0.8997

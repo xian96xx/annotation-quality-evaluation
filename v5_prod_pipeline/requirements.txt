@@ -1,0 +1,3 @@
+pillow>=10.0.0
+# optional: video input via OpenCV (otherwise ffmpeg on PATH is used)
+# opencv-python>=4.8

@@ -1,0 +1,24 @@
+# Generated visual comparison images & downloaded raw public dataset frames
+dataset/visual_inputs/
+dataset/exp_small_target/
+dataset/raw_usc/
+
+# SQLite database and journal/WAL files
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Temporary blind-review queue/import manifests & local summary snapshots
+results/blind_*.json
+results/exp_small_target_*.json
+results/summary_*.md
+
+# Local environment secrets
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.py[cod]

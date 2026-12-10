@@ -1,0 +1,9 @@
+# run workdirs (images, views, SAM outputs, queues) and caches stay local
+runs/
+*.sqlite
+*.sqlite-*
+results/*.jpg
+.env
+.env.*
+__pycache__/
+*.py[cod]

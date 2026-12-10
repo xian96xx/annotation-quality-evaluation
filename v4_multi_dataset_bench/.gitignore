@@ -1,0 +1,10 @@
+dataset/
+results/*.sqlite
+results/*.sqlite-*
+results/raw_*.json
+results/blind_*.json
+results/accepted_boxes.json
+results/accept_summary.csv
+.env
+__pycache__/
+*.pyc

@@ -1,0 +1,182 @@
+﻿image,case,defect,label,iou_coarse,iou_sam3,decision,iou_final
+000000000139.jpg,normal,clean_gt,tv,1.0,0.8963,KEEP,1.0
+000000000632.jpg,normal,offset_drift,potted plant,0.5102,0.8948,REPLACE,0.8948
+000000000802.jpg,normal,loose_box,oven,0.5214,0.9643,REPLACE,0.9643
+000000000885.jpg,normal,clean_gt,tennis racket,1.0,0.8767,KEEP,1.0
+000000001296.jpg,normal,loose_box,cell phone,0.4853,0.9584,REPLACE,0.9584
+000000001353.jpg,normal,clean_gt,train,1.0,1.0,REVIEW,1.0
+000000002153.jpg,crowded,offset_drift,person,0.5268,0.922,REPLACE,0.922
+000000002261.jpg,normal,loose_box,surfboard,0.4235,0.8793,REPLACE,0.8793
+000000002299.jpg,crowded,clipped_edge,person,0.7303,0.6131,REPLACE,0.6131
+000000002473.jpg,normal,offset_drift,skis,0.4745,0.8803,REPLACE,0.8803
+000000002592.jpg,normal,loose_box,cup,0.5108,0.9727,REPLACE,0.9727
+000000003501.jpg,crowded,offset_drift,broccoli,0.4948,0.9577,REPLACE,0.9577
+000000003553.jpg,normal,clipped_edge,skateboard,0.7839,0.93,REPLACE,0.93
+000000003845.jpg,crowded,offset_drift,carrot,0.46,0.9335,REPLACE,0.9335
+000000004134.jpg,crowded,clipped_edge,person,0.6168,0.8352,REPLACE,0.8352
+000000004495.jpg,normal,clean_gt,tv,1.0,0.9182,KEEP,1.0
+000000004765.jpg,normal,offset_drift,surfboard,0.4858,0.8809,REPLACE,0.8809
+000000005001.jpg,normal,offset_drift,scissors,0.5746,0.5746,REVIEW,0.5746
+000000005600.jpg,normal,loose_box,spoon,0.4689,0.9206,REPLACE,0.9206
+000000006471.jpg,normal,offset_drift,baseball bat,0.4957,0.9141,REPLACE,0.9141
+000000006614.jpg,normal,clipped_edge,orange,0.7596,0.9675,REPLACE,0.9675
+000000006763.jpg,normal,clean_gt,tv,1.0,0.8228,REPLACE,0.8228
+000000007088.jpg,normal,clipped_edge,umbrella,0.633,0.5522,REPLACE,0.5522
+000000007278.jpg,normal,clean_gt,surfboard,1.0,0.8574,KEEP,1.0
+000000007281.jpg,crowded,clipped_edge,horse,0.6055,0.9082,REPLACE,0.9082
+000000007386.jpg,crowded,offset_drift,bicycle,0.4476,0.9541,REPLACE,0.9541
+000000007574.jpg,normal,loose_box,sink,0.418,0.9232,REPLACE,0.9232
+000000007816.jpg,normal,offset_drift,motorcycle,0.5459,0.9566,REPLACE,0.9566
+000000007818.jpg,normal,clean_gt,wine glass,1.0,0.7931,REPLACE,0.7931
+000000008211.jpg,normal,clean_gt,motorcycle,1.0,0.953,KEEP,1.0
+000000008899.jpg,normal,clean_gt,bicycle,1.0,0.8574,KEEP,1.0
+000000009378.jpg,normal,clipped_edge,frisbee,0.8191,0.8902,REPLACE,0.8902
+000000009891.jpg,crowded,clipped_edge,car,0.5726,0.8746,REPLACE,0.8746
+000000010764.jpg,normal,loose_box,baseball glove,0.5239,0.5563,REPLACE,0.5563
+000000010977.jpg,normal,clipped_edge,toilet,0.7663,0.8902,REPLACE,0.8902
+000000011051.jpg,normal,loose_box,tie,0.4918,0.9201,REPLACE,0.9201
+000000011122.jpg,normal,loose_box,stop sign,0.408,0.8977,REPLACE,0.8977
+000000011149.jpg,crowded,offset_drift,bicycle,0.5109,0.9615,REPLACE,0.9615
+000000011197.jpg,normal,offset_drift,car,0.5426,0.9189,REPLACE,0.9189
+000000011511.jpg,normal,clipped_edge,handbag,0.7737,0.9538,REPLACE,0.9538
+000000011699.jpg,normal,clean_gt,handbag,1.0,0.9346,KEEP,1.0
+000000012280.jpg,normal,loose_box,suitcase,0.5312,0.9391,REPLACE,0.9391
+000000012576.jpg,normal,loose_box,cup,0.4294,0.9329,REPLACE,0.9329
+000000012639.jpg,normal,offset_drift,baseball glove,0.4703,0.9255,REPLACE,0.9255
+000000012667.jpg,normal,offset_drift,banana,0.5193,0.8514,REPLACE,0.8514
+000000013201.jpg,normal,clipped_edge,skateboard,0.8135,0.8866,REPLACE,0.8866
+000000013291.jpg,normal,clipped_edge,frisbee,0.5975,0.9689,REPLACE,0.9689
+000000013659.jpg,crowded,clipped_edge,chair,0.5828,0.7935,REPLACE,0.7935
+000000013729.jpg,normal,clipped_edge,couch,0.6002,0.287,REVIEW,0.6002
+000000014007.jpg,normal,clipped_edge,cat,0.7471,0.9518,REPLACE,0.9518
+000000015254.jpg,crowded,clipped_edge,carrot,0.8101,0.4359,REVIEW,0.8101
+000000015338.jpg,normal,clean_gt,bus,1.0,0.8539,KEEP,1.0
+000000015440.jpg,normal,clean_gt,bus,1.0,0.8405,REPLACE,0.8405
+000000015517.jpg,crowded,offset_drift,bus,0.5384,0.8218,REPLACE,0.8218
+000000015597.jpg,normal,clean_gt,skateboard,1.0,0.901,KEEP,1.0
+000000015751.jpg,crowded,offset_drift,bird,0.453,0.901,REPLACE,0.901
+000000015956.jpg,normal,loose_box,horse,0.418,0.8576,REPLACE,0.8576
+000000016439.jpg,normal,loose_box,laptop,0.4249,0.9479,REPLACE,0.9479
+000000016451.jpg,normal,offset_drift,backpack,0.5178,0.5178,REVIEW,0.5178
+000000016502.jpg,normal,clean_gt,sheep,1.0,0.9393,KEEP,1.0
+000000016598.jpg,normal,loose_box,cell phone,0.4514,0.9259,REPLACE,0.9259
+000000017029.jpg,normal,clipped_edge,frisbee,0.5747,0.868,REPLACE,0.868
+000000017178.jpg,crowded,offset_drift,horse,0.5366,0.8949,REPLACE,0.8949
+000000017379.jpg,normal,clipped_edge,tv,0.7701,0.8715,REPLACE,0.8715
+000000017627.jpg,crowded,offset_drift,car,0.4808,0.908,REPLACE,0.908
+000000017714.jpg,normal,offset_drift,pizza,0.4954,0.8962,REPLACE,0.8962
+000000017899.jpg,crowded,clipped_edge,chair,0.7541,0.9013,REPLACE,0.9013
+000000017905.jpg,normal,loose_box,traffic light,0.5382,0.4606,REPLACE,0.4606
+000000018380.jpg,normal,clean_gt,knife,1.0,0.8726,KEEP,1.0
+000000018575.jpg,crowded,clipped_edge,bottle,0.7434,0.9456,REPLACE,0.9456
+000000018770.jpg,normal,loose_box,tie,0.4096,0.5892,REVIEW,0.4096
+000000019402.jpg,normal,offset_drift,pizza,0.5929,0.5929,REVIEW,0.5929
+000000019432.jpg,crowded,offset_drift,chair,0.4607,0.9213,REPLACE,0.9213
+000000020247.jpg,normal,clipped_edge,bear,0.511,0.921,REPLACE,0.921
+000000020333.jpg,normal,clean_gt,tie,1.0,0.8801,KEEP,1.0
+000000021503.jpg,normal,loose_box,remote,0.4982,0.8296,REPLACE,0.8296
+000000021879.jpg,normal,clipped_edge,surfboard,0.8059,0.876,REPLACE,0.876
+000000022192.jpg,normal,clean_gt,handbag,1.0,0.905,KEEP,1.0
+000000022396.jpg,normal,loose_box,airplane,0.4439,0.9607,REPLACE,0.9607
+000000022479.jpg,normal,offset_drift,skateboard,0.4709,0.9238,REPLACE,0.9238
+000000022935.jpg,normal,loose_box,sports ball,0.477,0.9615,REPLACE,0.9615
+000000022969.jpg,normal,loose_box,giraffe,0.4256,0.876,REPLACE,0.876
+000000023023.jpg,normal,clipped_edge,handbag,0.7812,0.906,REPLACE,0.906
+000000023126.jpg,crowded,offset_drift,horse,0.4858,0.2385,REVIEW,0.4858
+000000023272.jpg,normal,clipped_edge,cat,0.6154,0.9193,REPLACE,0.9193
+000000023781.jpg,crowded,clipped_edge,carrot,0.5647,0.8685,REPLACE,0.8685
+000000024567.jpg,crowded,clipped_edge,hot dog,0.7377,0.8452,REPLACE,0.8452
+000000025057.jpg,normal,clipped_edge,frisbee,0.551,0.9174,REPLACE,0.9174
+000000026204.jpg,crowded,clipped_edge,car,0.5434,0.9647,REPLACE,0.9647
+000000026690.jpg,normal,loose_box,refrigerator,0.5284,0.5284,REVIEW,0.5284
+000000026941.jpg,crowded,clipped_edge,suitcase,0.8066,0.8386,REPLACE,0.8386
+000000027620.jpg,normal,clipped_edge,keyboard,0.5541,0.9415,REPLACE,0.9415
+000000027696.jpg,normal,clipped_edge,knife,0.7411,0.7808,REPLACE,0.7808
+000000027932.jpg,normal,loose_box,baseball glove,0.4855,0.5502,REPLACE,0.5502
+000000028449.jpg,crowded,clipped_edge,elephant,0.5951,0.6609,REPLACE,0.6609
+000000029393.jpg,normal,loose_box,dog,0.4023,0.9751,REPLACE,0.9751
+000000029984.jpg,crowded,offset_drift,chair,0.5238,0.9483,REPLACE,0.9483
+000000030213.jpg,normal,loose_box,refrigerator,0.5185,0.5185,REVIEW,0.5185
+000000030494.jpg,normal,clean_gt,dog,1.0,0.9854,KEEP,1.0
+000000031248.jpg,crowded,offset_drift,book,0.4798,0.0,REVIEW,0.4798
+000000031269.jpg,crowded,clipped_edge,zebra,0.7856,0.964,REPLACE,0.964
+000000031620.jpg,crowded,offset_drift,person,0.5476,0.9873,REPLACE,0.9873
+000000031735.jpg,normal,loose_box,potted plant,0.4627,0.8157,REPLACE,0.8157
+000000031749.jpg,normal,clean_gt,clock,1.0,0.6014,REPLACE,0.6014
+000000032038.jpg,normal,clipped_edge,bottle,0.7427,0.7702,REPLACE,0.7702
+000000032081.jpg,normal,clipped_edge,tennis racket,0.7979,0.9782,REPLACE,0.9782
+000000032285.jpg,normal,clean_gt,toilet,1.0,0.9786,KEEP,1.0
+000000032334.jpg,normal,offset_drift,wine glass,0.5736,0.5638,REPLACE,0.5638
+000000032570.jpg,normal,loose_box,surfboard,0.461,0.8424,REPLACE,0.8424
+000000032811.jpg,normal,clipped_edge,bird,0.5947,0.8404,REPLACE,0.8404
+000000032817.jpg,normal,loose_box,toilet,0.4301,0.9522,REPLACE,0.9522
+000000033638.jpg,crowded,offset_drift,oven,0.5197,0.5197,REVIEW,0.5197
+000000033854.jpg,crowded,offset_drift,motorcycle,0.5023,0.5839,REVIEW,0.5023
+000000034139.jpg,normal,loose_box,handbag,0.4906,0.7633,REPLACE,0.7633
+000000034760.jpg,normal,offset_drift,toilet,0.5,0.9223,REPLACE,0.9223
+000000034873.jpg,crowded,offset_drift,chair,0.5595,0.9334,REPLACE,0.9334
+000000035279.jpg,normal,clean_gt,bottle,1.0,0.9356,KEEP,1.0
+000000035682.jpg,crowded,clipped_edge,cup,0.5873,0.9745,REPLACE,0.9745
+000000035770.jpg,normal,offset_drift,toilet,0.4833,0.8553,REPLACE,0.8553
+000000036844.jpg,crowded,offset_drift,potted plant,0.5627,0.7421,REPLACE,0.7421
+000000037777.jpg,normal,loose_box,oven,0.506,0.3722,REVIEW,0.506
+000000038048.jpg,normal,clipped_edge,fire hydrant,0.6046,0.9216,REPLACE,0.9216
+000000038576.jpg,normal,clipped_edge,tv,0.7681,0.9782,REPLACE,0.9782
+000000038678.jpg,normal,loose_box,donut,0.4567,0.922,REPLACE,0.922
+000000038829.jpg,crowded,clipped_edge,motorcycle,0.8067,0.8397,REPLACE,0.8397
+000000039480.jpg,normal,clipped_edge,tennis racket,0.7354,0.9529,REPLACE,0.9529
+000000039551.jpg,normal,clipped_edge,tennis racket,0.5483,0.9028,REPLACE,0.9028
+000000039769.jpg,normal,loose_box,remote,0.4113,0.9335,REPLACE,0.9335
+000000039951.jpg,normal,clipped_edge,tennis racket,0.6489,0.8447,REPLACE,0.8447
+000000040083.jpg,normal,clipped_edge,bicycle,0.6202,0.9305,REPLACE,0.9305
+000000041872.jpg,crowded,clipped_edge,chair,0.6087,0.87,REPLACE,0.87
+000000041888.jpg,crowded,clipped_edge,bird,0.8079,0.8779,REPLACE,0.8779
+000000042276.jpg,normal,offset_drift,potted plant,0.5602,0.9633,REPLACE,0.9633
+000000042296.jpg,crowded,offset_drift,sports ball,0.5049,0.5049,REVIEW,0.5049
+000000042563.jpg,normal,clipped_edge,train,0.6304,0.891,REPLACE,0.891
+000000043314.jpg,normal,loose_box,skis,0.457,0.9718,REPLACE,0.9718
+000000043435.jpg,normal,clipped_edge,surfboard,0.5792,0.3214,REVIEW,0.5792
+000000043581.jpg,normal,loose_box,knife,0.401,0.9005,REPLACE,0.9005
+000000043737.jpg,normal,loose_box,clock,0.508,0.8181,REPLACE,0.8181
+000000043816.jpg,normal,offset_drift,baseball glove,0.4586,0.7222,REPLACE,0.7222
+000000044195.jpg,normal,clipped_edge,snowboard,0.6078,0.9109,REPLACE,0.9109
+000000044260.jpg,normal,loose_box,apple,0.4416,0.4416,REVIEW,0.4416
+000000044590.jpg,crowded,clipped_edge,motorcycle,0.7392,0.9276,REPLACE,0.9276
+000000044652.jpg,normal,clean_gt,airplane,1.0,0.9245,KEEP,1.0
+000000045472.jpg,normal,clean_gt,orange,1.0,0.2553,REVIEW,1.0
+000000047010.jpg,normal,loose_box,cow,0.4308,0.4308,REVIEW,0.4308
+000000047112.jpg,crowded,clipped_edge,wine glass,0.7494,0.9395,REPLACE,0.9395
+000000047769.jpg,normal,clipped_edge,tv,0.774,0.9431,REPLACE,0.9431
+000000047801.jpg,normal,loose_box,cake,0.4708,0.9233,REPLACE,0.9233
+000000047828.jpg,normal,clean_gt,boat,1.0,0.7837,REPLACE,0.7837
+000000048396.jpg,normal,clipped_edge,cup,0.8119,0.8224,REPLACE,0.8224
+000000048504.jpg,crowded,offset_drift,elephant,0.5272,0.9162,REPLACE,0.9162
+000000048555.jpg,crowded,clipped_edge,horse,0.7309,0.3518,REVIEW,0.7309
+000000048564.jpg,normal,loose_box,cell phone,0.5617,0.8873,REPLACE,0.8873
+000000048924.jpg,normal,offset_drift,backpack,0.4649,0.925,REPLACE,0.925
+000000049759.jpg,crowded,offset_drift,person,0.5199,0.9018,REVIEW,0.5199
+000000049761.jpg,crowded,clipped_edge,zebra,0.7494,0.916,REPLACE,0.916
+000000050145.jpg,crowded,offset_drift,bicycle,0.5647,0.7568,REPLACE,0.7568
+000000050149.jpg,crowded,clipped_edge,banana,0.5643,0.5643,REVIEW,0.5643
+000000050331.jpg,normal,loose_box,broccoli,0.454,0.752,REPLACE,0.752
+000000050638.jpg,normal,clean_gt,teddy bear,1.0,0.9212,KEEP,1.0
+000000050679.jpg,normal,loose_box,orange,0.5028,0.9628,REPLACE,0.9628
+000000050811.jpg,normal,loose_box,bowl,0.4689,0.934,REPLACE,0.934
+000000050828.jpg,normal,offset_drift,suitcase,0.5316,0.7183,REPLACE,0.7183
+000000050896.jpg,crowded,offset_drift,orange,0.4955,0.9649,REPLACE,0.9649
+000000051610.jpg,normal,loose_box,laptop,0.4975,0.9396,REPLACE,0.9396
+000000051961.jpg,normal,loose_box,parking meter,0.495,0.901,REPLACE,0.901
+000000052462.jpg,normal,loose_box,zebra,0.4599,0.8965,REPLACE,0.8965
+000000052996.jpg,normal,clipped_edge,book,0.818,0.9737,REPLACE,0.9737
+000000053505.jpg,normal,loose_box,toilet,0.6066,0.9027,REPLACE,0.9027
+000000053529.jpg,normal,offset_drift,dog,0.5239,0.9635,REPLACE,0.9635
+000000053626.jpg,crowded,clipped_edge,skis,0.6193,0.4312,REPLACE,0.4312
+000000054123.jpg,crowded,offset_drift,zebra,0.5158,0.9218,REPLACE,0.9218
+000000054592.jpg,normal,clean_gt,backpack,1.0,0.9563,REVIEW,1.0
+000000054628.jpg,normal,clipped_edge,potted plant,0.5547,0.8002,REPLACE,0.8002
+000000054967.jpg,crowded,offset_drift,car,0.4844,0.8805,REPLACE,0.8805
+000000055167.jpg,normal,clipped_edge,truck,0.8142,0.9492,REPLACE,0.9492
+000000055950.jpg,normal,loose_box,tennis racket,0.429,0.966,REPLACE,0.966
+000000056127.jpg,normal,offset_drift,oven,0.5366,0.9166,REPLACE,0.9166
+000000056344.jpg,normal,loose_box,keyboard,0.4556,0.9072,REPLACE,0.9072
+000000056350.jpg,crowded,clipped_edge,person,0.766,0.0764,REVIEW,0.766
