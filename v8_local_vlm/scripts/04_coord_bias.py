@@ -1,6 +1,6 @@
 """Descriptive failure analysis (not pre-registered): does each answerer read the 0-100 ruler correctly?
 
-    D:\\dev\\python\\python.exe -I v8_local_vlm/scripts/04_coord_bias.py <model-tag> [<model-tag> ...]
+    python -I v8_local_vlm/scripts/04_coord_bias.py <model-tag> [<model-tag> ...]
 
 For the scored items (non-tiny refine items with identical requests) where the answerer chose "refine", the R1 box
 and the GT box are both expressed in the ruler frame of the R1 view (crop -> 0..100). An answerer that reads the

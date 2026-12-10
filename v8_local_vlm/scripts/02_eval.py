@@ -1,6 +1,6 @@
 """Score a local model against Claude on the same exam, as pre-registered in ../PREREG.md. GT is read only here.
 
-    D:\\dev\\python\\python.exe -I v8_local_vlm/scripts/02_eval.py --model-tag gemma4-12b-it-q4_K_M_think-off_e1
+    python -I v8_local_vlm/scripts/02_eval.py --model-tag gemma4-12b-it-q4_K_M_think-off_e1
 
 Reads (all read-only): runs/<set>__claude_e1 and runs/<set>__<model-tag> (made by 01_run_sets.py), the original
 Claude runs <module>/runs/<set>_r1 (rendered views and R1 boxes) and <module>/data/<set>/_eval/gt_key.json.

@@ -1,7 +1,7 @@
 """Run the v5 production pipeline (rule E1: R1 -> guarded SAM, R2 skipped) on the v6/v7 eval sets.
 
-    D:\\dev\\python\\python.exe v8_local_vlm/scripts/01_run_sets.py --answerer claude-cache --sam-env <dir>
-    D:\\dev\\python\\python.exe v8_local_vlm/scripts/01_run_sets.py --answerer ollama --model gemma4:12b-it-q4_K_M \\
+    python v8_local_vlm/scripts/01_run_sets.py --answerer claude-cache --sam-env <dir>
+    python v8_local_vlm/scripts/01_run_sets.py --answerer ollama --model gemma4:12b-it-q4_K_M \\
         --think off --ollama-host http://127.0.0.1:11435 --sam-env <dir>
 
 claude-cache  provider local_client + --warm-cache <original Claude run.sqlite>. Claude's stored S1/R1 answers are

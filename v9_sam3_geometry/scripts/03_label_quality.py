@@ -1,6 +1,6 @@
 """Fast, no-training look at whether the label gap would matter for a detector trained on these boxes (descriptive).
 
-    D:\\dev\\python\\python.exe -I v9_sam3_geometry/scripts/03_label_quality.py
+    python -I v9_sam3_geometry/scripts/03_label_quality.py
 
 For the 98 scored refine items it compares the boxes of INPUT, SAM 3 (v9 rule), Claude R1 and Claude E1 with GT:
   1. pass rates at IoU 0.5 ... 0.95 and their mean (the box-quality analogue of COCO AP@[.5:.95]);

@@ -1,7 +1,7 @@
 """Score v9 (SAM 3 text prompt + rule selection, no LLM) on the v8 exam, as pre-registered in ../PREREG.md.
 GT is read only here.
 
-    D:\\dev\\python\\python.exe -I v9_sam3_geometry/scripts/02_eval.py
+    python -I v9_sam3_geometry/scripts/02_eval.py
 
 Reads results/sam3_outputs.json (01_run_sam3.py), the committed v8 per-item table for Claude and the coarse
 boxes' scores (v8_local_vlm/results/gemma4-12b-it-q4_K_M_think-off_e1_vs_claude.csv: only its Claude / INPUT

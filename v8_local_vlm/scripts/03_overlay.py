@@ -1,6 +1,6 @@
 """Contact sheet of the scored items where the local model trails Claude the most (R1), to eyeball failure modes.
 
-    D:\\dev\\python\\python.exe -I v8_local_vlm/scripts/03_overlay.py --model-tag <tag> [--n 12]
+    python -I v8_local_vlm/scripts/03_overlay.py --model-tag <tag> [--n 12]
 
 Needs results/<tag>_vs_claude.csv from 02_eval.py. Green (thick) = GT, white = INPUT, cyan = Claude R1,
 red = local R1. Writes results/<tag>_worst.jpg; *.jpg in results/ is gitignored (crops of COCO / DUT images).

@@ -1,6 +1,6 @@
 """Run SAM 3 (text prompt = the box's class label) on every VLM-routed box of the v8 exam. No GT is read here.
 
-    E:\\codex\\2026-11-30\\_envs\\sam3-cu128\\Scripts\\python.exe v9_sam3_geometry/scripts/01_run_sam3.py
+    <sam3-env>\\Scripts\\python.exe v9_sam3_geometry/scripts/01_run_sam3.py
     ... 01_run_sam3.py --images a.jpg b.jpg --label "traffic light" --out <file>     (smoke test on other images)
 
 Items come from the original Claude runs (<module>/runs/<set>_r1): image, label, mode and the coarse box
