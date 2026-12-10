@@ -1,0 +1,9 @@
+# generated question sets (COCO images), run logs and caches stay local
+data/
+results/*.jpg
+results/*.log
+results/*.err
+__pycache__/
+*.py[cod]
+.env
+.env.*
