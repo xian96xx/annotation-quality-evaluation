@@ -42,6 +42,25 @@ class TestTriage(unittest.TestCase):
         self.assertAlmostEqual(s["a"], 0.36, places=2)
 
 
+class TestRound2(unittest.TestCase):
+    def cross(self, sam2_box, sam3_box=FIX["box"]):
+        return {"sam3_box": sam3_box, "results": {"box125": {"sam_box": sam2_box}}}
+
+    def test_frozen_r2_values(self):
+        self.assertEqual(tr.FROZEN_R2["cross"], "box125")
+        self.assertEqual(tr.FROZEN_R2["t_cross"], 0.55)
+        self.assertEqual({k: tr.FROZEN_R2[k] for k in tr.FROZEN}, tr.FROZEN)
+
+    def test_replace_survives_only_when_sam2_agrees(self):
+        self.assertEqual(tr.decide_r2([FIX], COARSE, self.cross([20, 20, 80, 80]))[0], "REPLACE")
+        self.assertEqual(tr.decide_r2([FIX], COARSE, self.cross([0, 0, 100, 100]))[0], "REVIEW")  # IoU 0.36 < 0.55
+        self.assertEqual(tr.decide_r2([FIX], COARSE, None)[0], "REVIEW")
+
+    def test_keep_and_review_are_not_touched_by_the_cross_check(self):
+        self.assertEqual(tr.decide_r2([SAME], COARSE, None), ("KEEP", COARSE))
+        self.assertEqual(tr.decide_r2([FAR], COARSE, self.cross(FAR["box"], FAR["box"]))[0], "REVIEW")
+
+
 class TestConfirmHelpers(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

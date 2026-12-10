@@ -7,12 +7,16 @@ Candidate rules copied from v6 scripts/01_prepare_heldout.py (normal: isolated, 
 Images used by the v5 demo and v6 heldout / heldout2 / heldout3 are excluded. Per-category cap 6; targets
 normal 150 / crowded 50 (fewer if the pool runs out; reported). Defects via v4 `inject_defect` (read-only import):
 normal loose 54 / clipped 41 / drift 25 / clean 30, crowded clipped 25 / drift 25 (crowded only clipped / drift,
-as in v6), i.e. 27 / 33 / 25 / 15 % overall; scaled proportionally if fewer candidates. Seed 20261211.
-Writes data/fresh1/input/images/*.jpg + X-AnyLabeling JSON and data/fresh1/_eval/gt_key.json. Prints counts only.
+as in v6), i.e. 27 / 33 / 25 / 15 % overall; scaled proportionally if fewer candidates.
+Sets (in creation order, each excludes the images of the sets before it): fresh1 seed 20261211 (round 1),
+fresh2 seed 20261212 (round 2, PREREG_R2.md).
+    python -I v10_triage/scripts/01_build_fresh.py --name fresh2
+Writes data/<name>/input/images/*.jpg + X-AnyLabeling JSON and data/<name>/_eval/gt_key.json. Prints counts only.
 """
 
 from __future__ import annotations
 
+import argparse
 import importlib.util
 import json
 import random
@@ -21,12 +25,11 @@ from pathlib import Path
 
 V10 = Path(__file__).resolve().parent.parent
 REPO = V10.parent
-SEED = 20261211
+SEEDS = {"fresh1": 20261211, "fresh2": 20261212}  # creation order matters for exclusions
 TARGET = {"normal": 150, "crowded": 50}
 SPLIT = {"normal": {"loose_box": 54, "clipped_edge": 41, "offset_drift": 25, "clean_gt": 30},
          "crowded": {"clipped_edge": 25, "offset_drift": 25}}
 CAT_CAP = 6
-OUT = V10 / "data" / "fresh1"
 
 
 def load(path: Path, name: str):
@@ -48,12 +51,18 @@ def allocate(split: dict, n: int) -> list:
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    rng = random.Random(SEED)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--name", choices=list(SEEDS), default="fresh1")
+    args = ap.parse_args()
+    OUT = V10 / "data" / args.name
+    rng = random.Random(SEEDS[args.name])
     demo = load(REPO / "v5_prod_pipeline" / "scripts" / "01_prepare_coco_demo.py", "v5_demo_prep")
     v4 = demo.load_v4_prep()
     excluded = set()
+    earlier = list(SEEDS)[: list(SEEDS).index(args.name)]
     for p in [REPO / "v5_prod_pipeline" / "demo_data" / "coco" / "_eval" / "gt_key.json",
-              *[REPO / "v6_precision_lab" / "data" / n / "_eval" / "gt_key.json" for n in ("heldout", "heldout2", "heldout3")]]:
+              *[REPO / "v6_precision_lab" / "data" / n / "_eval" / "gt_key.json" for n in ("heldout", "heldout2", "heldout3")],
+              *[V10 / "data" / n / "_eval" / "gt_key.json" for n in earlier]]:
         excluded |= set(json.loads(p.read_text(encoding="utf-8")))
     coco = json.loads(demo.fetch(f"{demo.HF_BASE}/annotations/instances_val2017_mini500.json",
                                  REPO / "v6_precision_lab" / "data" / "raw" / "instances_val2017_mini500.json").read_text(encoding="utf-8"))

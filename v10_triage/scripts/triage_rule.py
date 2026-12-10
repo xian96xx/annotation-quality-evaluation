@@ -22,6 +22,33 @@ from v9_select import AMBIG_IOU, TAU, kept, select  # noqa: E402
 FROZEN = {"t_keep": 0.85, "t_low": 0.30, "ambiguous_to_review": True, "tau": TAU}
 
 
+# Round 2, frozen 2026-12-11 after development on the old exam + fresh1, before fresh2 was generated:
+# a REPLACE becomes REVIEW when SAM 2.1, prompted with the SAM 3 box grown 25 % per side, disagrees with it.
+FROZEN_R2 = {**FROZEN, "cross": "box125", "t_cross": 0.55}
+
+
+def cross_agreement(cross_rec, name: str = "box125"):
+    """IoU between the SAM 2.1 box (03_sam2_crosscheck.py record) and the SAM 3 box; None if unavailable."""
+    if not cross_rec or cross_rec.get("sam3_box") is None:
+        return None
+    r = cross_rec.get("results", {}).get(name)
+    if not r or not r.get("sam_box"):
+        return None
+    return iou(r["sam_box"], cross_rec["sam3_box"])
+
+
+def decide_r2(instances, coarse, cross_rec, cfg: dict = None):
+    """Round-1 decision, then a REPLACE goes to REVIEW when the SAM 2.1 cross-check is missing or below t_cross."""
+    cfg = cfg or FROZEN_R2
+    d, box = decide(instances, coarse, t_keep=cfg["t_keep"], t_low=cfg["t_low"],
+                    ambiguous_to_review=cfg["ambiguous_to_review"], tau=cfg["tau"])
+    if d == "REPLACE":
+        c = cross_agreement(cross_rec, cfg["cross"])
+        if c is None or c < cfg["t_cross"]:
+            return "REVIEW", list(coarse)
+    return d, box
+
+
 def signals(instances, coarse, tau: float = TAU) -> dict:
     sel = select(instances, coarse, tau)
     return {"found": sel is not None, "box": sel["box"] if sel else None, "score": sel["score"] if sel else 0.0,
