@@ -27,4 +27,5 @@ python -I v9_sam3_geometry/scripts/02_eval.py
 | `scripts/01_run_sam3.py` | 对卷子上每道题，用类别名作文字提示运行 SAM 3，保存所有分数 ≥ 0.05 的候选框 |
 | `scripts/v9_select.py` | 预注册的选择规则：保留分数 ≥ 0.5 的候选；refine 题取和粗框 IoU 最大的，没有重叠就保留粗框；zero-box 题取分数最高的 |
 | `scripts/02_eval.py` | 按预注册打分，并给出分组、上限、零框题、速度和阈值敏感性 |
+| `scripts/03_label_quality.py` | 不训练的快速分析：把框的误差拆成系统偏差和随机抖动，并按检测 mAP 的口径给出各 IoU 阈值的通过率 |
 | `tests/` | 5 个单元测试，只用合成数据 |
