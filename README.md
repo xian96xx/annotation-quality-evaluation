@@ -6,6 +6,8 @@
 
 *图像：USC MCL Drone Dataset，© 2019 University of Southern California；为裁剪叠框衍生图，[来源及许可](tracking-case/THIRD_PARTY_LICENSES.md)。仓库不含公司图片、视频、标注或私有配置。*
 
+> v1 之后的 v2–v10 实验（大模型辅助修框、SAM 贴边、本地模型评测、SAM 3 与分流规则）见文末 [后续实验](#后续实验)。
+
 ## 问题和方法
 
 长序列用少量关键帧生成中间帧时，边界可能漏包或过宽。规则可以检查越界等错误，但不能保证框贴合目标。评测应把**自动结果**和**质检覆盖**分开看。
@@ -63,3 +65,32 @@ python -m unittest discover -s tests -v
 使用者提出评测与保密要求，复核了 3 张公开样本并反馈边界问题；Codex 协助代码实现、实验运行、结果整理和文档。详细贡献应按实际情况说明，不应把 AI 辅助代码表述成全部独立研发。
 
 自写代码和文档采用 [MIT](LICENSE)；USC 图像及衍生图遵循 [USC 数据许可](tracking-case/THIRD_PARTY_LICENSES.md)，不由本仓库重新授权。上游软件、原项目和模型未随仓库分发。[公开前检查记录](PUBLICATION_CHECKLIST.md)。
+
+## 后续实验
+
+v1 之后，研究问题变成：能不能用多模态大模型和视觉模型代替人工拉框，并让人工只审少数框。每一版是一个独立目录，不改动前面的模块；结论以各模块的报告为准。
+
+| 模块 | 回答的问题 | 主要结论 |
+|---|---|---|
+| [v2_vlm_judge](v2_vlm_judge/README.md) | 大模型能不能判断框好不好 | 看局部裁剪图时召回 56%（14/25），0 误报；只看整图时 24% |
+| [v3_auto_refine](v3_auto_refine/README.md) | 0–100 标尺精修和零框找目标 | 见模块说明 |
+| [v4_multi_dataset_bench](v4_multi_dataset_bench/README.md) | 在 5 个公开数据集的合成缺陷上，大模型修框效果如何 | 平均 IoU 0.636 → 0.820；会改坏部分好框（好框从 1.0 降到 0.919） |
+| [v5_prod_pipeline](v5_prod_pipeline/README.md) | 端到端流水线：规则筛查、精修、零框、分流、审核 | 作答方可以是本机客户端、Ollama 本地模型，或可选的云端 API |
+| [v6_precision_lab](v6_precision_lab/REPORT.md) | 能不能把精度再往上提 | 没有一个方案被确认有效；目标清晰时上限约 0.91 |
+| [v7_sam_refine](v7_sam_refine/REPORT.md) | 大模型修框之后再接 SAM 2.1 贴边 | COCO 留出集上提升 0.027（95% CI [+0.011, +0.044]），无人机上不显著；另有关键帧校准的结果，见报告 |
+| [v8_local_vlm](v8_local_vlm/REPORT.md) | 本地模型能不能替代 Claude 作答 | 不能。Gemma 4、Qwen 的平均 IoU 是 0.48–0.63，Claude 是 0.856；本地模型读不准画在图上的标尺坐标 |
+| [v9_sam3_geometry](v9_sam3_geometry/REPORT.md) | 不用大模型，只用 SAM 3 修框 | 0.833，和 Claude 单独修框（0.856）统计上分不出高下，但没达到 Claude + SAM（0.881）的线 |
+| [v10_triage](v10_triage/REPORT.md) | 不用真值，决定哪些框送人工 | 在新题上，人工只审 13%，大错抓到 11/13；自动通过的框里坏框 7.6%，没达到预注册的 5% |
+
+**方法**：从 v7 开始，大部分实验先写预注册（`PREREG*.md`），再在没见过的新题上确认，结果不论好坏都按预注册写。
+
+**局限**
+- 缺陷是合成的。IoU 是与公开数据集真值的一致度，不是人工验收的准确率。
+- v2–v7 的作答方是 Gemini 客户端或 Claude，不是可部署的本地模型。
+- 这些结果不能推断真实业务效果，也不能推断人工耗时能省多少。
+
+**数据**：只用公开数据（COCO 2017 val、DUT Anti-UAV、USC MCL Drone）。数据和运行目录不进仓库，不含任何公司数据。
+
+**测试**：在各模块目录下运行 `python -m unittest discover -s tests`。
+
+**分工**：使用者提出研究问题和约束，并做方向决策；代码实现、实验运行和文档由 AI 编码助手协助完成。
