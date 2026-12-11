@@ -88,6 +88,7 @@ def main() -> int:
         raise FileNotFoundError(f"Missing {manifest_path}; run 04_build_v11_bench40.py first.")
 
     os.environ["HF_HUB_CACHE"] = str(args.hf_cache)
+    os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
     records = json.loads(manifest_path.read_text(encoding="utf-8"))
 
     runner = Sam3Runner.from_env_dir(args.sam3_env, model=args.model, device=args.device)

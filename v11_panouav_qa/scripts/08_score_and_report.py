@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+import csv
 import json
 import math
 from pathlib import Path
@@ -219,35 +220,109 @@ def build_report_markdown(
             lines.append(f"| `{key[0]}/{key[1]}` | `{key[2]}` | " + " | ".join(cells) + " |")
         lines.append("")
 
-    if sam3_payload and human_gt:
-        lines.append("## 3. SAM 3 (`v5 --geometry sam3`) 与级联分流结果")
-        lines.append("")
-        # Pick best available pvr_ctm_gts preds (prefer local_client if present, else ollama)
-        vlm_for_cascade = None
-        for key in sorted(grouped):
-            if key[2] == "pvr_ctm_gts":
-                vlm_for_cascade = grouped[key]
-                if key[0] == "local_client":
-                    break
-
-        for mode_name in ("full_erp", "local_crop"):
-            block = sam3_payload.get(mode_name)
-            if not block:
-                continue
-            sc = score_sam3_and_cascade(block["samples"], human_gt, vlm_for_cascade)
-            lines.append(f"### 模式：`{mode_name}`")
-            lines.append(
-                f"- 单跑 `v5 --geometry sam3`：送人工 **{sc['sam3_review_rate']:.1%}** "
-                f"({sc['sam3_review_count']}/{sc['n_eval']})，自动通过里坏框 **{sc['sam3_auto_bad_rate']:.1%}** "
-                f"({sc['sam3_auto_bad_count']}/{sc['sam3_auto_count']})，缺陷抓到率 **{sc['sam3_defect_catch']}**"
-            )
-            if "cascade" in sc:
-                c = sc["cascade"]
+    if human_gt and grouped:
+        pvr_arms = [(k, grouped[k]) for k in sorted(grouped) if k[2] == "pvr_ctm_gts"]
+        if sam3_payload:
+            lines.append("## 3. SAM 3 (`v5 --geometry sam3`) 与级联分流结果")
+            lines.append("")
+            for mode_name in ("full_erp", "local_crop"):
+                block = sam3_payload.get(mode_name)
+                if not block:
+                    continue
+                sc_base = score_sam3_and_cascade(block["samples"], human_gt, None)
+                lines.append(f"### 模式：`{mode_name}`")
                 lines.append(
-                    f"- 级联 `SAM 3 → PVR+CTM+GTS`：总送人工 **{c['review_rate']:.1%}** "
-                    f"({c['review_count']}/{sc['n_eval']})，自动通过里坏框 **{c['auto_bad_rate']:.1%}** "
-                    f"({c['auto_bad_count']}/{c['auto_count']})，缺陷抓到率 **{c['defect_catch']}**"
+                    f"- 单跑 `v5 --geometry sam3`：送人工 **{sc_base['sam3_review_rate']:.1%}** "
+                    f"({sc_base['sam3_review_count']}/{sc_base['n_eval']})，自动通过里坏框 **{sc_base['sam3_auto_bad_rate']:.1%}** "
+                    f"({sc_base['sam3_auto_bad_count']}/{sc_base['sam3_auto_count']})，缺陷抓到率 **{sc_base['sam3_defect_catch']}**"
                 )
+                for key, preds in pvr_arms:
+                    sc_cas = score_sam3_and_cascade(block["samples"], human_gt, preds)
+                    c = sc_cas["cascade"]
+                    lines.append(
+                        f"- 级联 `SAM 3 → {key[0]}/{key[1]} (PVR+CTM+GTS)`：总送人工 **{c['review_rate']:.1%}** "
+                        f"({c['review_count']}/{sc_cas['n_eval']})，自动通过里坏框 **{c['auto_bad_rate']:.1%}** "
+                        f"({c['auto_bad_count']}/{c['auto_count']})，缺陷抓到率 **{c['defect_catch']}**"
+                    )
+                lines.append("")
+        else:
+            lines.append("## 3. SAM 3 (`v5 --geometry sam3`) 与级联分流结果")
+            lines.append("")
+            lines.append("- 待运行：`sam3_results.json` 尚未生成（`facebook/sam3` 3.44 GB 权重拉取受限于代理单流速率）。")
+            lines.append("")
+
+        # Section 4: Pre-registered Pass/Fail Checklist
+        lines.append("## 4. 预注册判定核对（对照 `PREREG.md`）")
+        lines.append("")
+        for prov, mod in sorted({(k[0], k[1]) for k in grouped}):
+            bm = metrics_by_key.get((prov, mod, "baseline"))
+            pm = metrics_by_key.get((prov, mod, "pvr_ctm_gts"))
+            if not bm or not pm:
+                continue
+            c1_ok = (pm["defect_recall"] > bm["defect_recall"]) and (pm["false_alarm_rate"] <= 0.15)
+            lines.append(
+                f"- **判定 1（`{prov}/{mod}`：`pvr_ctm_gts` vs `baseline`）**："
+                f"缺陷召回 `{bm['defect_recall']:.1%} → {pm['defect_recall']:.1%}`，误报率 `{pm['false_alarm_rate']:.1%}`（要求 ≤ 15%）"
+                f" → **{'PASS' if c1_ok else 'FAIL'}**"
+            )
+            if prov == "ollama":
+                c2_ok = (pm["accuracy"] >= 0.75) and (pm["accuracy"] > bm["accuracy"])
+                lines.append(
+                    f"- **判定 2（本地 `{mod}` 可用性）**："
+                    f"准确率 `{bm['accuracy']:.1%} → {pm['accuracy']:.1%}`（要求 ≥ 75% 且高于 baseline）"
+                    f" → **{'PASS' if c2_ok else 'FAIL'}**"
+                )
+        full_block = sam3_payload.get("full_erp") if sam3_payload else None
+        if full_block:
+            sc_base = score_sam3_and_cascade(full_block["samples"], human_gt, None)
+            for key, preds in pvr_arms:
+                sc_cas = score_sam3_and_cascade(full_block["samples"], human_gt, preds)
+                c = sc_cas["cascade"]
+                c3_ok = c["auto_bad_rate"] < sc_base["sam3_auto_bad_rate"]
+                lines.append(
+                    f"- **判定 3（级联 `SAM 3 full_erp → {key[0]}/{key[1]}`）**："
+                    f"自动通过坏框率 `{sc_base['sam3_auto_bad_rate']:.1%} → {c['auto_bad_rate']:.1%}`（总送审 `{c['review_rate']:.1%}`）"
+                    f" → **{'PASS' if c3_ok else 'FAIL'}**"
+                )
+        else:
+            lines.append("- **判定 3（级联 `SAM 3 → PVR+CTM+GTS`）**：待 `sam3_results.json` 生成后判定。")
+        lines.append("")
+
+        # Section 5: Disagreement & Failure Anatomy
+        lines.append("## 5. 分歧与失效案例解剖")
+        lines.append("")
+        ollama_base = next((grouped[k] for k in sorted(grouped) if k[0] == "ollama" and k[2] == "baseline"), {})
+        ollama_pvr = next((grouped[k] for k in sorted(grouped) if k[0] == "ollama" and k[2] == "pvr_ctm_gts"), {})
+        client_base = next((grouped[k] for k in sorted(grouped) if k[0] == "local_client" and k[2] == "baseline"), {})
+        client_pvr = next((grouped[k] for k in sorted(grouped) if k[0] == "local_client" and k[2] == "pvr_ctm_gts"), {})
+        sam_full = ((sam3_payload or {}).get("full_erp") or {}).get("samples", {})
+
+        anatomy_rows: list[str] = []
+        for s in samples:
+            sid = s["sample_id"]
+            gt_rec = human_gt.get(sid)
+            if not gt_rec or gt_rec.get("human_valid") is None:
+                continue
+            hv = bool(gt_rec["human_valid"])
+            sam_dec = sam_full.get(sid, {}).get("decision", "-")
+            ob = ollama_base.get(sid)
+            op = ollama_pvr.get(sid)
+            cb = client_base.get(sid)
+            cp = client_pvr.get(sid)
+            sam_auto_err = sam_full and sam_dec != "REVIEW" and not hv
+            any_err = (op is not None and op != hv) or (cp is not None and cp != hv) or (cb is not None and cb != hv) or sam_auto_err
+            if any_err:
+                note = gt_rec.get("note") or "-"
+                anatomy_rows.append(
+                    f"| `{sid}` | `{s['category']}` | `{gt_rec['label']}` | `{sam_dec}` | "
+                    f"{'-' if ob is None else ob} / {'-' if op is None else op} | "
+                    f"{'-' if cb is None else cb} / {'-' if cp is None else cp} | {note} |"
+                )
+
+        if anatomy_rows:
+            lines.append("| sample_id | category | human_gt | SAM3_full | Gemma4 (base/pvr) | Client (base/pvr) | human_note |")
+            lines.append("|---|---|---|---|---|---|---|")
+            lines.extend(anatomy_rows[:30])
             lines.append("")
 
     if not human_gt:
@@ -261,6 +336,66 @@ def build_report_markdown(
         lines.append("")
 
     return "\n".join(lines) + "\n"
+
+
+def export_eval_csv(
+    samples: list[dict[str, Any]],
+    verdicts: list[dict[str, Any]],
+    human_gt: dict[str, dict[str, Any]],
+    sam3_payload: dict[str, Any] | None,
+    out_csv: Path,
+) -> None:
+    """Export auditable per-sample CSV (numeric/categorical only, no images)."""
+    grouped: dict[tuple[str, str, str], dict[str, bool]] = {}
+    for v in verdicts:
+        grouped.setdefault((v["provider"], v["model"], v["variant"]), {})[v["sample_id"]] = bool(v["is_valid"])
+
+    ollama_base = next((grouped[k] for k in sorted(grouped) if k[0] == "ollama" and k[2] == "baseline"), {})
+    ollama_pvr = next((grouped[k] for k in sorted(grouped) if k[0] == "ollama" and k[2] == "pvr_ctm_gts"), {})
+    client_base = next((grouped[k] for k in sorted(grouped) if k[0] == "local_client" and k[2] == "baseline"), {})
+    client_pvr = next((grouped[k] for k in sorted(grouped) if k[0] == "local_client" and k[2] == "pvr_ctm_gts"), {})
+    sam_full = ((sam3_payload or {}).get("full_erp") or {}).get("samples", {})
+    sam_crop = ((sam3_payload or {}).get("local_crop") or {}).get("samples", {})
+
+    out_csv.parent.mkdir(parents=True, exist_ok=True)
+    fields = [
+        "sample_id", "sequence", "frame_index", "category", "is_manual", "is_empty",
+        "tracker_score", "next_anchor_iou", "elevation_deg", "is_seam_crossing", "projection_used",
+        "human_label", "human_valid", "human_note",
+        "sam3_full_decision", "sam3_crop_decision",
+        "gemma4_baseline_valid", "gemma4_pvr_valid",
+        "client_baseline_valid", "client_pvr_valid",
+    ]
+    with out_csv.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, fieldnames=fields)
+        writer.writeheader()
+        for s in samples:
+            sid = s["sample_id"]
+            gt_rec = human_gt.get(sid, {})
+            writer.writerow(
+                {
+                    "sample_id": sid,
+                    "sequence": s["sequence"],
+                    "frame_index": s["frame_index"],
+                    "category": s["category"],
+                    "is_manual": s["is_manual"],
+                    "is_empty": s["is_empty"],
+                    "tracker_score": s["tracker_score"],
+                    "next_anchor_iou": s["next_anchor_iou"],
+                    "elevation_deg": s["elevation_deg"],
+                    "is_seam_crossing": s["is_seam_crossing"],
+                    "projection_used": s["projection_used"],
+                    "human_label": gt_rec.get("label"),
+                    "human_valid": gt_rec.get("human_valid"),
+                    "human_note": gt_rec.get("note", ""),
+                    "sam3_full_decision": sam_full.get(sid, {}).get("decision"),
+                    "sam3_crop_decision": sam_crop.get(sid, {}).get("decision"),
+                    "gemma4_baseline_valid": ollama_base.get(sid),
+                    "gemma4_pvr_valid": ollama_pvr.get(sid),
+                    "client_baseline_valid": client_base.get(sid),
+                    "client_pvr_valid": client_pvr.get(sid),
+                }
+            )
 
 
 def main() -> int:
@@ -295,6 +430,9 @@ def main() -> int:
                 file=sys.stderr,
             )
             return 1
+        csv_path = MODULE_ROOT / "results" / "bench40_eval.csv"
+        export_eval_csv(samples, verdicts, human_gt, sam3_payload, csv_path)
+        print(f"Wrote {csv_path}")
         rep_path = MODULE_ROOT / "REPORT.md"
         rep_path.write_text(md, encoding="utf-8")
         print(f"Wrote final {rep_path}")

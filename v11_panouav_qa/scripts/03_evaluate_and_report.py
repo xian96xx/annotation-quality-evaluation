@@ -132,6 +132,12 @@ def generate_report(store: QAStore, out_md: Path) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Import VLM QA verdicts and generate objective Markdown report.")
+    parser.add_argument(
+        "--db",
+        type=Path,
+        default=MODULE_ROOT / "results" / "panouav_qa.sqlite",
+        help="Path to SQLite database.",
+    )
     parser.add_argument("--import-results", type=Path, help="Path to JSON file containing blind VLM verdicts.")
     parser.add_argument(
         "--variant",
@@ -143,8 +149,8 @@ def main() -> int:
     parser.add_argument("--report", action="store_true", help="Write Markdown summary report.")
     args = parser.parse_args()
 
-    results_dir = MODULE_ROOT / "results"
-    store = QAStore(results_dir / "panouav_qa.sqlite")
+    results_dir = args.db.parent
+    store = QAStore(args.db)
     try:
         if args.import_results:
             payload = json.loads(args.import_results.read_text(encoding="utf-8"))
