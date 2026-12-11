@@ -1,0 +1,10 @@
+dataset/
+results/*.sqlite
+results/*.sqlite-*
+results/views/
+results/queue/
+results/raw_*.json
+results/panouav_qa_report.md
+__pycache__/
+*.pyc
+.env

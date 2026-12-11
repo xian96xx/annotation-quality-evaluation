@@ -81,6 +81,7 @@ v1 之后，研究问题变成：能不能用多模态大模型和视觉模型�
 | [v8_local_vlm](v8_local_vlm/REPORT.md) | 本地模型能不能替代 Claude 作答 | 不能。Gemma 4、Qwen 的平均 IoU 是 0.48–0.63，Claude 是 0.856；本地模型读不准画在图上的标尺坐标 |
 | [v9_sam3_geometry](v9_sam3_geometry/REPORT.md) | 不用大模型，只用 SAM 3 修框 | 0.833，和 Claude 单独修框（0.856）统计上分不出高下，但没达到 Claude + SAM（0.881）的线 |
 | [v10_triage](v10_triage/REPORT.md) | 不用真值，决定哪些框送人工 | 在新题上，人工只审 13%，大错抓到 11/13；自动通过的框里坏框 7.6%，没达到预注册的 5% |
+| [v11_panouav_qa](v11_panouav_qa/README.md) | 如何在 360° 全景无人机真实噪声基准上做 VLM 标注质检 | 接入 PanoUAV-AntiUAV-V1，落地 PVR 首帧锚定 + CTM 固定窗口历史网格 + GTS 连续性约束 + ERP 环绕/局部透视重投影管线（预注册消融见 [PREREG](v11_panouav_qa/PREREG.md)） |
 
 **方法**：从 v7 开始，大部分实验先写预注册（`PREREG*.md`），再在没见过的新题上确认，结果不论好坏都按预注册写。
 
