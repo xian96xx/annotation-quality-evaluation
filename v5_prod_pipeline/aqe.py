@@ -1,6 +1,7 @@
 """v5 end-to-end annotation pipeline CLI.
 
     python v5_prod_pipeline/aqe.py run    --input <img dir | video | ...> --workdir <run dir> --provider gemini|openai|ollama|local_client|mock
+    python v5_prod_pipeline/aqe.py run    --input <img dir> --workdir <run dir> --geometry sam3 --sam3-env <SAM 3 venv>   (no LLM)
     python v5_prod_pipeline/aqe.py import --workdir <run dir> --answers <queue/round_xxx/answers.json>
     python v5_prod_pipeline/aqe.py status --workdir <run dir>
     python v5_prod_pipeline/aqe.py review --workdir <run dir> [--port 8768]
@@ -14,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -63,6 +65,9 @@ def build_config(args, stored: dict | None) -> RunConfig:
         sam_device=args.sam_device or s.get("sam_device", "auto"),
         sam_keyframe_calib=bool(args.sam_keyframe_calib or s.get("sam_keyframe_calib", False)),
         keyframe_max_gap=args.keyframe_max_gap if args.keyframe_max_gap is not None else s.get("keyframe_max_gap", 16),
+        geometry=args.geometry or s.get("geometry", "vlm"),
+        sam3_env=str(Path(args.sam3_env).resolve()) if args.sam3_env else s.get("sam3_env"),
+        sam3_model=args.sam3_model or s.get("sam3_model", "facebook/sam3"),
         workers=args.workers,
         rpm=args.rpm,
         max_attempts=args.max_attempts,
@@ -87,6 +92,13 @@ def cmd_run(args) -> int:
     if cfg.sam_keyframe_calib and not cfg.sam_env:
         print("error: --sam-keyframe-calib needs --sam-env (it calibrates SAM boxes)", file=sys.stderr)
         return EXIT_USAGE
+    if cfg.geometry == "sam3" and not cfg.sam3_env:
+        print("error: --geometry sam3 needs --sam3-env (the SAM 3 venv directory or its python)", file=sys.stderr)
+        return EXIT_USAGE
+    if cfg.geometry == "sam3" and (cfg.sam_env or cfg.sam_keyframe_calib):
+        print("error: --sam-env / --sam-keyframe-calib belong to the VLM geometry; leave them out with --geometry sam3",
+              file=sys.stderr)
+        return EXIT_USAGE
     try:
         provider = make_provider(args.provider, args.model, args.timeout)
     except ProviderError as exc:
@@ -104,10 +116,12 @@ def _run_pipeline(pipe, cfg, provider, stored, args) -> int:
             "video_every": cfg.video_every, "video_fps": cfg.video_fps, "video_max_frames": cfg.video_max_frames,
             "route": cfg.route, "sequence": cfg.sequence, "sam_env": cfg.sam_env, "sam_device": cfg.sam_device,
             "sam_keyframe_calib": cfg.sam_keyframe_calib, "keyframe_max_gap": cfg.keyframe_max_gap,
+            "geometry": cfg.geometry, "sam3_env": cfg.sam3_env, "sam3_model": cfg.sam3_model,
             "tiny_px": cfg.triage.tiny_px,
             "review_confidence": cfg.triage.review_confidence, "audit_rate": cfg.triage.audit_rate, "seed": cfg.seed})
         pipe.conn.commit()
-    store.set_meta(pipe.conn, "last_provider", provider.cache_id)
+    provider_id = f"sam3:{cfg.sam3_model}" if cfg.geometry == "sam3" else provider.cache_id
+    store.set_meta(pipe.conn, "last_provider", provider_id)
     if args.warm_cache:
         try:
             n = pipe.warm_cache_from(Path(args.warm_cache))
@@ -120,17 +134,27 @@ def _run_pipeline(pipe, cfg, provider, stored, args) -> int:
     except (FileNotFoundError, ValueError, RuntimeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return EXIT_USAGE
-    out = pipe.advance()
-    if cfg.sam_env:
-        from aqe_pipeline.sam_snap import SamSnapper
+    if cfg.geometry == "sam3":  # no LLM: SAM 3 instances + the v10 triage rule
+        from aqe_pipeline.sam3_geometry import Sam3Runner
 
         try:
-            pipe.sam_stage(SamSnapper.from_env_dir(cfg.sam_env, cfg.sam_device))
-        except (OSError, RuntimeError, ValueError, KeyError) as exc:
-            print(f"error: SAM stage failed: {exc}", file=sys.stderr)
+            pipe.sam3_stage(Sam3Runner.from_env_dir(cfg.sam3_env, cfg.sam3_model, cfg.sam_device))
+        except (OSError, RuntimeError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+            print(f"error: SAM 3 stage failed: {exc}", file=sys.stderr)
             return EXIT_ERRORS
+        out = {"pending": [], "errors": [], "passes": 0}
+    else:
+        out = pipe.advance()
+        if cfg.sam_env:
+            from aqe_pipeline.sam_snap import SamSnapper
+
+            try:
+                pipe.sam_stage(SamSnapper.from_env_dir(cfg.sam_env, cfg.sam_device))
+            except (OSError, RuntimeError, ValueError, KeyError) as exc:
+                print(f"error: SAM stage failed: {exc}", file=sys.stderr)
+                return EXIT_ERRORS
     fin = pipe.finalize()
-    st = write_report(pipe.conn, cfg.workdir, provider.cache_id)
+    st = write_report(pipe.conn, cfg.workdir, provider_id)
     print(f"[run] final boxes={fin['final']} needs_review={fin['needs_review']} "
           f"vlm_auto_accepted={st['vlm_auto_accepted']} calls={st['vlm_calls']}")
 
@@ -243,6 +267,13 @@ def main(argv=None) -> int:
                         "human keyframes (aqe_skip boxes) of the same track; needs --sam-env and --sequence or video")
     r.add_argument("--keyframe-max-gap", type=int, default=None,
                    help="max frames between a box and a usable keyframe (default 16, the confirmed distance)")
+    r.add_argument("--geometry", choices=["vlm", "sam3"], default=None,
+                   help="vlm (default): the LLM stages above; sam3: no LLM - SAM 3 finds the class instances and the "
+                        "v10 triage rule keeps / replaces / sends each box to review (needs --sam3-env)")
+    r.add_argument("--sam3-env", default=None,
+                   help="SAM 3 venv directory (or its python) with torch + transformers >= 5.27; the weights come from "
+                        "Hugging Face facebook/sam3 (gated: request access and log in once; set HF_HUB_CACHE)")
+    r.add_argument("--sam3-model", default=None, help="Hugging Face model id for SAM 3 (default facebook/sam3)")
     r.add_argument("--audit-rate", type=float, default=None, help="random audit share of auto-accepted boxes (default 0.15)")
     r.add_argument("--review-confidence", choices=["low", "medium"], default=None)
     r.add_argument("--tiny-px", type=float, default=None)
