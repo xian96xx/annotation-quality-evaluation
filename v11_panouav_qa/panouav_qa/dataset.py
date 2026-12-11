@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 import csv
 from dataclasses import dataclass
 import hashlib
@@ -10,16 +11,26 @@ import json
 from pathlib import Path
 import re
 import struct
+import threading
+import time
 from typing import Any
 import urllib.request
 import zipfile
 import zlib
+
+try:
+    import requests as _requests
+except ImportError:  # pragma: no cover
+    _requests = None
 
 from .erp_geometry import merge_labelme_shapes
 
 HF_REPO_BASE = "https://huggingface.co/datasets/kkk2026/PanoUAV-AntiUAV-V1/resolve/main"
 USER_AGENT = "annotation-quality-evaluation-v11/1.0"
 _FRAME_RE = re.compile(r"frame_(\d+)\.(?:json|jpg)$")
+_CD_CACHE: dict[str, dict[str, tuple[int, int, int, int]]] = {}
+_CD_LOCK = threading.Lock()
+_THREAD_LOCAL = threading.local()
 
 
 @dataclass
@@ -50,21 +61,58 @@ class FrameAnnotation:
         return float(val) if val is not None else None
 
 
+def _get_session():
+    if _requests is None:
+        return None
+    sess = getattr(_THREAD_LOCAL, "session", None)
+    if sess is None:
+        sess = _requests.Session()
+        sess.headers.update({"User-Agent": USER_AGENT})
+        _THREAD_LOCAL.session = sess
+    return sess
+
+
 def _http_get(url: str, headers: dict[str, str] | None = None, timeout: int = 60) -> bytes:
-    hdrs = {"User-Agent": USER_AGENT}
-    if headers:
-        hdrs.update(headers)
-    req = urllib.request.Request(url, headers=hdrs)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+    last_exc: Exception | None = None
+    sess = _get_session()
+    for attempt in range(4):
+        try:
+            if sess is not None:
+                resp = sess.get(url, headers=headers or {}, timeout=timeout)
+                resp.raise_for_status()
+                return resp.content
+            hdrs = {"User-Agent": USER_AGENT}
+            if headers:
+                hdrs.update(headers)
+            req = urllib.request.Request(url, headers=hdrs)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except Exception as exc:
+            last_exc = exc
+            time.sleep(0.4 * (attempt + 1))
+    assert last_exc is not None
+    raise last_exc
 
 
 def _http_head(url: str, timeout: int = 30) -> tuple[int, str]:
-    req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        length = int(resp.headers.get("Content-Length", "0"))
-        accept_ranges = resp.headers.get("Accept-Ranges", "")
-        return length, accept_ranges
+    last_exc: Exception | None = None
+    sess = _get_session()
+    for attempt in range(4):
+        try:
+            if sess is not None:
+                resp = sess.head(url, allow_redirects=True, timeout=timeout)
+                resp.raise_for_status()
+                return int(resp.headers.get("Content-Length", "0")), resp.headers.get("Accept-Ranges", "")
+            req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                length = int(resp.headers.get("Content-Length", "0"))
+                accept_ranges = resp.headers.get("Accept-Ranges", "")
+                return length, accept_ranges
+        except Exception as exc:
+            last_exc = exc
+            time.sleep(0.4 * (attempt + 1))
+    assert last_exc is not None
+    raise last_exc
 
 
 def fetch_manifest(cache_dir: Path, force: bool = False) -> dict[str, Any]:
@@ -150,10 +198,14 @@ def download_sequence_zip(
     return seq_dir
 
 
-def _parse_zip_central_directory(url: str) -> dict[str, tuple[int, int, int, int]]:
-    total_size, accept_ranges = _http_head(url)
-    if total_size <= 0 or "bytes" not in accept_ranges.lower():
-        raise RuntimeError(f"HTTP Range not supported for {url} (size={total_size}, Accept-Ranges={accept_ranges!r})")
+def _parse_zip_central_directory(url: str, total_size: int | None = None) -> dict[str, tuple[int, int, int, int]]:
+    with _CD_LOCK:
+        if url in _CD_CACHE:
+            return _CD_CACHE[url]
+    if total_size is None:
+        total_size, accept_ranges = _http_head(url)
+        if total_size <= 0 or "bytes" not in accept_ranges.lower():
+            raise RuntimeError(f"HTTP Range not supported for {url} (size={total_size}, Accept-Ranges={accept_ranges!r})")
 
     tail_len = min(65536 + 22, total_size)
     tail = _http_get(url, headers={"Range": f"bytes={total_size - tail_len}-{total_size - 1}"})
@@ -176,15 +228,51 @@ def _parse_zip_central_directory(url: str) -> dict[str, tuple[int, int, int, int
         name = cd[pos + 46 : pos + 46 + fn_len].decode("utf-8", errors="replace")
         entries[Path(name).name] = (comp_method, comp_sz, uncomp_sz, lfh_offset)
         pos += 46 + fn_len + ex_len + cm_len
+    with _CD_LOCK:
+        _CD_CACHE[url] = entries
     return entries
+
+
+def _download_one_range_member(
+    url: str,
+    archive_rel_path: str,
+    fname: str,
+    entry: tuple[int, int, int, int],
+    seq_dir: Path,
+) -> None:
+    comp_method, comp_sz, _, lfh_off = entry
+    span_end = lfh_off + 30 + len(fname.encode("utf-8")) + 512 + comp_sz
+    blob = _http_get(url, headers={"Range": f"bytes={lfh_off}-{span_end - 1}"})
+    if blob[:4] != b"PK\x03\x04":
+        raise RuntimeError(f"Invalid local file header for {fname} in {archive_rel_path}")
+    fn_len, ex_len = struct.unpack_from("<HH", blob, 26)
+    data_start = 30 + fn_len + ex_len
+    if data_start + comp_sz > len(blob):
+        blob = _http_get(
+            url,
+            headers={"Range": f"bytes={lfh_off + data_start}-{lfh_off + data_start + comp_sz - 1}"},
+        )
+        payload = blob[:comp_sz]
+    else:
+        payload = blob[data_start : data_start + comp_sz]
+
+    if comp_method == 0:
+        raw = payload
+    elif comp_method == 8:
+        raw = zlib.decompress(payload, -15)
+    else:
+        raise RuntimeError(f"Unsupported ZIP compression method {comp_method} for {fname}")
+
+    (seq_dir / fname).write_bytes(raw)
 
 
 def fetch_zip_members_via_range(
     archive_rel_path: str,
     frame_numbers: list[int],
     out_dir: Path,
+    exts: tuple[str, ...] = (".json", ".jpg"),
 ) -> Path:
-    """Fetch only the requested ``frame_XXXXXX.jpg/.json`` files via HTTP Range requests."""
+    """Fetch only the requested ``frame_XXXXXX`` files via concurrent HTTP Range requests."""
     camera, sequence = _sequence_rel_parts(archive_rel_path)
     seq_dir = out_dir / camera / sequence
     seq_dir.mkdir(parents=True, exist_ok=True)
@@ -192,7 +280,7 @@ def fetch_zip_members_via_range(
     needed_names: list[str] = []
     for num in sorted(set(int(n) for n in frame_numbers if int(n) >= 1)):
         stem = f"frame_{num:06d}"
-        for ext in (".json", ".jpg"):
+        for ext in exts:
             fname = f"{stem}{ext}"
             if not (seq_dir / fname).exists():
                 needed_names.append(fname)
@@ -202,35 +290,18 @@ def fetch_zip_members_via_range(
     url = f"{HF_REPO_BASE}/{camera}/{sequence}.zip"
     entries = _parse_zip_central_directory(url)
 
-    for fname in needed_names:
-        if fname not in entries:
-            continue
-        comp_method, comp_sz, _, lfh_off = entries[fname]
-        # Fetch LFH + generous extra margin (LFH extra field can differ from CD extra field).
-        span_end = lfh_off + 30 + len(fname.encode("utf-8")) + 512 + comp_sz
-        blob = _http_get(url, headers={"Range": f"bytes={lfh_off}-{span_end - 1}"})
-        if blob[:4] != b"PK\x03\x04":
-            raise RuntimeError(f"Invalid local file header for {fname} in {archive_rel_path}")
-        fn_len, ex_len = struct.unpack_from("<HH", blob, 26)
-        data_start = 30 + fn_len + ex_len
-        if data_start + comp_sz > len(blob):
-            # Re-fetch exact payload if LFH extra field was unusually large.
-            blob = _http_get(
-                url,
-                headers={"Range": f"bytes={lfh_off + data_start}-{lfh_off + data_start + comp_sz - 1}"},
-            )
-            payload = blob[:comp_sz]
-        else:
-            payload = blob[data_start : data_start + comp_sz]
-
-        if comp_method == 0:
-            raw = payload
-        elif comp_method == 8:
-            raw = zlib.decompress(payload, -15)
-        else:
-            raise RuntimeError(f"Unsupported ZIP compression method {comp_method} for {fname}")
-
-        (seq_dir / fname).write_bytes(raw)
+    tasks = [(fname, entries[fname]) for fname in needed_names if fname in entries]
+    if len(tasks) <= 1:
+        for fname, ent in tasks:
+            _download_one_range_member(url, archive_rel_path, fname, ent, seq_dir)
+    else:
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            futs = [
+                ex.submit(_download_one_range_member, url, archive_rel_path, fname, ent, seq_dir)
+                for fname, ent in tasks
+            ]
+            for fut in futs:
+                fut.result()
     return seq_dir
 
 

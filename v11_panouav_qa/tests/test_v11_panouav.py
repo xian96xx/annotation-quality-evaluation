@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 from pathlib import Path
 import sys
@@ -320,6 +321,65 @@ class TestV11PanoUavQA(unittest.TestCase):
                 self.assertEqual(len(store.list_verdicts("pvr_ctm_gts")), 1)
             finally:
                 store.close()
+
+    def test_extract_json_object_and_scoring_math(self) -> None:
+        def _load_script(name: str):
+            spec = importlib.util.spec_from_file_location(name, MODULE_ROOT / "scripts" / f"{name}.py")
+            mod = importlib.util.module_from_spec(spec)
+            assert spec.loader is not None
+            spec.loader.exec_module(mod)
+            return mod
+
+        ollama_mod = _load_script("06_run_ollama_bench40")
+        wb_mod = _load_script("07_human_gt_workbench")
+        score_mod = _load_script("08_score_and_report")
+
+        # extract_json_object edge cases
+        raw1 = 'Here is result:\n```json\n{"recognized": true, "is_valid": false}\n```\nDone.'
+        self.assertEqual(ollama_mod.extract_json_object(raw1)["is_valid"], False)
+        raw2 = 'prefix {"recognized": false, "is_valid": true} suffix'
+        self.assertEqual(ollama_mod.extract_json_object(raw2)["recognized"], False)
+        with self.assertRaises(ValueError):
+            ollama_mod.extract_json_object("no json here")
+
+        # Human GT persistence round-trip
+        with tempfile.TemporaryDirectory() as tmp:
+            gt_p = Path(tmp) / "human_gt.json"
+            sample_gt = {
+                "s1": {"sample_id": "s1", "label": "good_box", "human_valid": True, "note": ""},
+                "s2": {"sample_id": "s2", "label": "bad_box", "human_valid": False, "note": "drift"},
+                "s3": {"sample_id": "s3", "label": "true_empty", "human_valid": True, "note": ""},
+                "s4": {"sample_id": "s4", "label": "missed_target", "human_valid": False, "note": ""},
+                "s5": {"sample_id": "s5", "label": "unrecognizable", "human_valid": None, "note": ""},
+            }
+            wb_mod.save_human_gt(gt_p, sample_gt)
+            loaded = wb_mod.load_human_gt(gt_p)
+            self.assertEqual(loaded, sample_gt)
+
+        # Scoring & McNemar exact p-value
+        preds = {"s1": True, "s2": False, "s3": True, "s4": True, "s5": False}
+        m = score_mod.score_binary_predictions(preds, sample_gt)
+        self.assertEqual(m["n_eval"], 4)
+        self.assertEqual(m["n_unrecognizable"], 1)
+        self.assertEqual(m["tp_defect"], 1)
+        self.assertEqual(m["fn_missed_defect"], 1)
+        self.assertEqual(m["fp_false_alarm"], 0)
+        self.assertEqual(m["tn_valid"], 2)
+        self.assertAlmostEqual(m["accuracy"], 0.75)
+
+        self.assertAlmostEqual(score_mod.mcnemar_exact_p(0, 0), 1.0)
+        self.assertAlmostEqual(score_mod.mcnemar_exact_p(0, 6), 2.0 * (0.5**6))
+
+        # SAM 3 + Cascade scoring
+        sam3_samples = {
+            "s1": {"decision": "KEEP"},
+            "s2": {"decision": "REPLACE"},  # SAM 3 missed drift -> auto-accepted bad without cascade!
+            "s3": {"decision": "REVIEW"},
+            "s4": {"decision": "FOUND"},    # false positive on empty? wait: missed_target means human_valid=False
+        }
+        sc = score_mod.score_sam3_and_cascade(sam3_samples, sample_gt, preds)
+        self.assertEqual(sc["sam3_auto_bad_count"], 2)
+        self.assertEqual(sc["cascade"]["auto_bad_count"], 1)  # VLM caught s2!
 
 
 if __name__ == "__main__":
