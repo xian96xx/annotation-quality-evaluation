@@ -74,6 +74,43 @@ python v5_prod_pipeline/aqe.py run --input D:\data\seq01 --workdir runs\job5 --s
 - **它做的是口径对齐**：增益主要来自学到「人工框比 SAM 掩码大多少」（DUT tracking 的标注偏宽松），定位并没有变准。关键帧与中间帧口径不一致时，它会把不一致带进来（实测最差一帧 0.916 → 0.665）。
 - **分流不变**：只验证了精度，所以超小目标仍然一律送人工；判断是否超小时用校准前的框。只测过关键帧在 ±16 帧的情况；没有关键帧的框不受影响。详见 [`../v7_sam_refine/REPORT.md`](../v7_sam_refine/REPORT.md) 第 9 节。
 
+### 可选：不用大模型的 SAM 3 模式（`--geometry sam3`，v9/v10 的结论做成的工具）
+
+这个模式完全不调用大模型，也不需要 API。SAM 3 按类别名找出图里的所有同类实例，挑出和原框重叠最多的那个；然后用 v10 预注册并确认过的规则，逐个框决定怎么处理：
+
+| 情况 | 处理 |
+|---|---|
+| 没有候选和原框重叠 | 送人工 |
+| SAM 3 的框和原框的一致度 IoU < 0.30 | 送人工 |
+| 至少 2 个候选和原框重叠（分不清是哪一个） | 送人工 |
+| 一致度 ≥ 0.85 | 保留原框，自动通过 |
+| 其余 | 换成 SAM 3 的框，自动通过 |
+
+零框任务取分数最高的候选。找不到就记为没找到；候选不止一个时送人工（这条是保守规则，没有经过实验验证）。
+
+```powershell
+# 一次性准备：
+#   1) 建一个独立的 venv（Python 3.12），装 torch cu128 和 transformers >= 5.27，放在 E 盘；
+#   2) 在 Hugging Face 申请 facebook/sam3 的访问权限（需要登录并同意条款），再在本机执行 hf auth login；
+#   3) 设置 HF_HUB_CACHE，让 3.4 GB 的权重放在空间够的盘上。
+$env:HF_HUB_CACHE = "E:\path\hf-hub-cache"
+python v5_prod_pipeline/aqe.py run --input D:\data\frames --workdir runs\job6 --geometry sam3 --sam3-env E:\path\sam3-cu128
+python v5_prod_pipeline/aqe.py review --workdir runs\job6     # 工作台默认只列出送人工的框
+```
+
+**实测**：在 v10 的 fresh1（181 道新题，COCO，合成缺陷）上，笔记本 RTX 4060 跑完用了 147 s。
+- 逐题的决定和最终框都和 v10 的确认结果完全一致（181/181）。
+- 加上 v5 的通用检查后：送人工 14.4%（26/181）；自动通过的框里坏框（IoU < 0.75）7.1%（11/155）。v10 当时预注册的要求是 5%，这一项没有达到。
+- 通用检查多送了 2 个框：一个是超小目标，确实是坏框；另一个是「像同图的另一个实例」，其实是好框，属于误报。
+
+**分流规则**：这个模式下，v10 的规则取代了大模型专用的三项检查（中心跑出参考框、改框幅度过大、SAM 不一致）。超小目标、越界、同图其他实例、时序跳变、随机抽检照常生效。随机抽检默认 15%，想和 v10 对齐时用 `--audit-rate 0`。
+
+**局限**
+- 只在合成缺陷的 COCO 新题上确认过。
+- 拥挤的同类场景是主要短板。
+- 无人机数据上的表现见 [`../v9_sam3_geometry/REPORT.md`](../v9_sam3_geometry/REPORT.md)。
+- 完整证据见 [`../v10_triage/REPORT.md`](../v10_triage/REPORT.md)。
+
 精度研究的完整过程（P2、校准、GrabCut 都未通过确认）见 [`../v6_precision_lab/REPORT.md`](../v6_precision_lab/REPORT.md)。
 
 `run` 的退出码：`0` 跑完并已导出；`10` 在等 local_client 作答；`1` 有调用失败（重跑同一命令即可续跑）；`2` 参数或输入错误。

@@ -10,6 +10,8 @@ Box state machine::
 
     refine  : r1 -> r2 -> final                 (protected / p0 / rule_pass go straight to final)
     zero_box: s1 -> r1 -> r2 -> final           (s1 abstain -> final without box)
+
+With ``geometry="sam3"`` no VLM stage runs: sam3_stage() takes r1 / s1 boxes straight to final (SAM 3 + v10 rule).
 """
 
 from __future__ import annotations
@@ -66,6 +68,10 @@ class RunConfig:
     # protected (aqe_skip) keyframes of the same track, at most keyframe_max_gap frames before / after
     sam_keyframe_calib: bool = False
     keyframe_max_gap: int = 16
+    # geometry "sam3" (no LLM): SAM 3 text-prompted instances + the v10 triage rule, see sam3_geometry.py
+    geometry: str = "vlm"
+    sam3_env: str | None = None
+    sam3_model: str = "facebook/sam3"
 
     @property
     def db_path(self) -> Path:
@@ -403,6 +409,7 @@ class Pipeline:
                                       error=str(exc)[:500])
                     self.failed_this_run.add(r.key)
                     errors.append((r, str(exc)))
+                self.conn.commit()  # keep every finished answer even if the run is interrupted mid-batch
                 if n % 20 == 0 or n == len(todo):
                     self.log(f"[vlm] {n}/{len(todo)} done ({len(errors)} errors)")
         self.conn.commit()
@@ -584,6 +591,43 @@ class Pipeline:
         self.log(f"[sam] accepted {accepted}/{len(reqs)} (guard IoU >= 0.70), device={snapper.meta.get('device')}"
                  + (f"; keyframe-calibrated {calibrated}" if self.cfg.sam_keyframe_calib else ""))
         return {"snapped": len(reqs), "accepted": accepted, "keyframe_calibrated": calibrated}
+
+    def sam3_stage(self, runner) -> dict:
+        """Geometry without an LLM (``--geometry sam3``): SAM 3 text-prompted instances + the v10 triage rule
+        (sam3_geometry.py). Takes VLM-routed refine boxes (state r1) and zero-box tasks (state s1) to final."""
+        from .sam3_geometry import decide_refine, decide_zero_box
+
+        rows = self.conn.execute(
+            "SELECT b.*, i.path AS img_path FROM boxes b JOIN images i ON i.image_id = b.image_id"
+            " WHERE b.route = 'vlm' AND b.state IN ('s1', 'r1') ORDER BY b.box_id").fetchall()
+        if not rows:
+            return {}
+        reqs = [{"id": r["box_id"], "image": r["img_path"], "label": r["label"],
+                 "coarse": json.loads(r["work_bbox_json"]) if r["mode"] == "refine" else None} for r in rows]
+        self.log(f"[sam3] {len(reqs)} box(es) -> SAM 3 ({runner.model}, device {runner.device})")
+        res = runner.run(reqs, self.cfg.workdir / "sam3")
+        counts: dict[str, int] = {}
+        for rq, r in zip(reqs, rows):
+            out = res.get(rq["id"])
+            if out is None:
+                continue  # left unfinished: the next run asks SAM 3 again
+            inst = out.get("instances", [])
+            if r["mode"] == "refine":
+                d, box, info = decide_refine(inst, rq["coarse"])
+                fields = {"r1_action": {"KEEP": "keep", "REPLACE": "refine"}.get(d, "review"),
+                          "r1_bbox_json": json.dumps(box), "final_bbox_json": json.dumps(box)}
+            else:
+                d, box, info = decide_zero_box(inst)
+                fields = {"s1_found": 1 if box else 0, "s1_bbox_json": json.dumps(box) if box else "",
+                          "r1_action": "found" if d == "FOUND" else "review",
+                          "r1_bbox_json": json.dumps(box) if box else "", "final_bbox_json": json.dumps(box) if box else ""}
+            sam_info = {"geometry": "sam3", "decision": d, **info, "device": runner.meta.get("device", "")}
+            store.update_box(self.conn, r["box_id"], **fields, r2_action="skipped(sam3)", guardrail_note=f"sam3:{d.lower()}",
+                             sam_json=json.dumps(sam_info), state="final")
+            counts[d] = counts.get(d, 0) + 1
+        self.conn.commit()
+        self.log(f"[sam3] decisions {counts}; device={runner.meta.get('device')}, {runner.meta.get('seconds')} s")
+        return counts
 
     def _keyframes_for(self, rows, eligible) -> dict[str, list]:
         """Nearest protected keyframe before and after (same track, <= keyframe_max_gap frames) for each tiny
