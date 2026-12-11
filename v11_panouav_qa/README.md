@@ -46,3 +46,11 @@ python -m unittest discover -s v11_panouav_qa/tests -v
 ```
 
 > 数据集缓存（`v11_panouav_qa/dataset/`）、视图图片（`v11_panouav_qa/results/views/`）与 SQLite 已配置 `.gitignore`，不会提交入库。预注册消融方案见 [PREREG.md](PREREG.md)。
+
+## 4. `bench40` 真实漂移实证结论（40 帧，28 条实拍序列，40/40 人工盲审真值）
+
+完整统计表、预注册核对与案例解剖见 **[REPORT.md](REPORT.md)** 与 [results/bench40_eval.csv](results/bench40_eval.csv)：
+
+- **SAM 3（`v5 --geometry sam3`）在真实全景无人机上几乎失效**：`full_erp` 送审率 **96.9%（31/32）**（`sam3_not_found: 31`），`local_crop` 仍高达 **78.1%（25/32）** 且自动通过里坏框 **28.6%（2/7）**，说明 `v10` 在静态 COCO 上验证的文本提示几何分流无法直接迁移到夜间/微弱全景无人机。
+- **本地 `gemma4:12b` 双栏单帧可用（75.0% 准确率），但 5 区复合图会过拒**：双栏 `baseline` 取得 **75.0%** 准确率（缺陷召回 `75.0%`、误报 `25.0%`）；换成 5 区 `pvr_ctm_gts` 后缺陷召回升至 `95.0%` 但误报率飙升至 `83.3%`，准确率反降至 **65.6%**。
+- **强模型 `pvr_ctm_gts` 主要降低误报（`25.0% → 8.3%`）并保障高仰角/接缝帧（`100.0%` 6/6）**：但整体缺陷召回停在 `55.0%`，三条预注册判定均为 `FAIL`，暂不建议直接改入 `v5_prod_pipeline`。
