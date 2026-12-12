@@ -111,6 +111,50 @@ python v5_prod_pipeline/aqe.py review --workdir runs\job6     # 工作台默认�
 - 无人机数据上的表现见 [`../v9_sam3_geometry/REPORT.md`](../v9_sam3_geometry/REPORT.md)。
 - 完整证据见 [`../v10_triage/REPORT.md`](../v10_triage/REPORT.md)。
 
+### 可选：本地 Qwen4 原生协议（`--protocol qwen_native`，v8 Track D 的结论做成的工具）
+
+v8 Track D 发现，本地 Qwen4-35B-A3B（Basalt，OpenAI 兼容接口）在 v4 的左右双栏 0~100 标尺图上，会把整张 1072 px 画布当成一个坐标系，X 坐标整体右偏 15~27 个刻度。改成**单张干净视图 + Qwen 原生 0~1000 `bbox_2d`** 并关闭思考后，精度超过了 Claude 用标尺协议的结果。这个模式把同一套做法接进了流水线：
+
+| 阶段 | 发给模型的图 | 答案 |
+|---|---|---|
+| S1（零框） | 干净整图，等比缩小到 1280×720 以内 | `{"found", "bbox_2d" (0~1000), "confidence", "reason"}` |
+| R1（精修） | 512×512 的 1.6× 裁剪，只画 1 px 红色虚线候选框，没有标尺和网格 | `{"action": keep/refine, "bbox_2d", ...}` |
+
+- **没有 R2**：Track D 没有测过 R2，所以 refine 框走 R1 → final，零框走 S1 → R1 → final。
+- **保好框护栏**（Track D1）：refine 框满足 `IoU(原框, 模型框) ≥ --keep-guardrail-iou`（默认 0.80，设为 0 即关闭）时保留原框，记为 `keep`，并在 `guardrail_note` 写入 `guardrail_keep`。零框的 R1 不加护栏，因为 D2 测量时没有护栏。
+- **提示词与视图**：逐字、逐像素复刻 `v8_local_vlm/scripts/06_run_basalt_native_r1.py` 和 `07_run_track_d_zerobox.py`，由 `tests/test_v5_qwen_native.py` 锁定。`prompts/` 下 3 份标尺提示词没有改动，`test_v5_parity.py` 的 SHA-256 校验照旧。
+- **请求参数**：用 `--provider openai` 时默认发送 `reasoning_effort: "none"`（可用 `--reasoning-effort` 或 `OPENAI_REASONING_EFFORT` 覆盖），不发送 `response_format`（设 `OPENAI_JSON_MODE=on` 可以打开），`max_tokens` 为 1024，与 Track D 一致。`reasoning_effort` 计入缓存键。
+- **不走系统代理**：发往 `127.0.0.1` / `localhost` / `::1` 的请求一律绕过系统代理和环境变量代理。像 `127.0.0.1:7890` 这样的桌面代理会劫持发往本机 8080 端口的请求，这个改动对所有 provider 生效。
+- `local_client` 队列同样可用：每个请求的完整提示词写在 `prompts/<alias>.txt` 里，导入时按原生格式校验。不能与 `--sam-env` 或 `--geometry sam3/yolo` 同时使用。
+
+```powershell
+# Basalt 已在 127.0.0.1:8080 启动（D:\GPU-Workspace\Tools\basalt\start_basalt.ps1）
+$env:OPENAI_BASE_URL = "http://127.0.0.1:8080/v1"; $env:OPENAI_API_KEY = "not-needed"
+python v5_prod_pipeline/aqe.py run --input D:\data\frames --workdir runs\job7 --provider openai --model qwen4-35b-a3b --protocol qwen_native --workers 1
+```
+
+**依据**（Track D 的离线脚本，不是这条 CLI；见 [`../v8_local_vlm/results/track_d_exploration_report.md`](../v8_local_vlm/results/track_d_exploration_report.md)）：
+- v8 的 98 道非超小 refine 题：均值 IoU 0.8692，加 T = 0.80 护栏后 0.8794（Claude R1 为 0.8560，差值 +0.0234，CI [+0.0025, +0.0457]），每题 1.12 s。
+- 8 道非超小无人机零框题：0.8814，8/8 ≥ 0.75。
+
+**这条 CLI 还没有接真实 Basalt 冒烟测试**。目前只用本地假服务器验证了请求格式、护栏、`<think>` 剥离和续跑。`v12_downstream_eval/scripts/02_clean_with_qwen4.py` 会直接调用这条流水线清洗 1000 张图，可以作为第一次实机运行。
+
+### 可选：不用大模型的 YOLO 模式（`--geometry yolo`，接 v11 Track B 检测器）
+
+用法与 `--geometry sam3` 相同，只是候选框改由训练好的 Ultralytics 检测器给出。检测器在独立 venv 里以子进程运行，主流程仍然只依赖 Pillow。规则也与 v10 同形：没有重叠、一致度 < 0.30、≥ 2 个候选的 IoU ≥ 0.30 时送人工；一致度 ≥ 0.85 时保留原框；其余换成检测框。零框任务取置信度最高的检测，没检出或检出多个时送人工。
+
+```powershell
+python v5_prod_pipeline/aqe.py run --input D:\data\frames --workdir runs\job8 --geometry yolo `
+  --yolo-env D:\GPU-Workspace\Tools\uav_yolo_env `
+  --yolo-weights D:\GPU-Workspace\Models\panouav_yolo_track_b\runs\yolo11m_pano448\weights\best.pt `
+  --yolo-crop-mode local_crop --yolo-conf 0.25 --yolo-imgsz 448
+```
+
+- `local_crop`（默认，与 Track B 的训练方式一致）：围绕每个框取 1.6× 正方形裁剪，缩放到 `imgsz` 再检测，结果映射回原图坐标。零框任务没有参考框，用整图检测。`full`：整图检测。
+- 设备沿用 `--sam-device`（auto/cpu/cuda）。**显存互斥**：本机不要和 Basalt 同时运行。
+
+**请勿把这个模式当作自动放行工具。**阈值直接沿用 v10，没有针对 YOLO 重新标定。v11 Track B 在 bench40（n_eval = 32）上用同形规则（local_crop，conf 0.25）的结果是：送人工 34.4%，**自动放行的框里坏框 42.9%（9/21）**，缺陷只抓到 11/20。详见 [`../v11_panouav_qa/results/track_b_yolo11m_report.md`](../v11_panouav_qa/results/track_b_yolo11m_report.md) Eval B；那次「歧义」的判定条件是 IoU > 0，这里是 IoU ≥ 0.30。Track B 在 DUT 上的跨域检出率是 62.5%。它目前适合做快速初筛或给人工提供候选框，自动放行仍需完整的人工分流。这条 CLI 同样还没有接真实权重冒烟测试，只用 `AQE_YOLO_FAKE=1` 走通了子进程协议。
+
 精度研究的完整过程（P2、校准、GrabCut 都未通过确认）见 [`../v6_precision_lab/REPORT.md`](../v6_precision_lab/REPORT.md)。
 
 `run` 的退出码：`0` 跑完并已导出；`10` 在等 local_client 作答；`1` 有调用失败（重跑同一命令即可续跑）；`2` 参数或输入错误。
@@ -142,20 +186,20 @@ python v5_prod_pipeline/aqe.py review --workdir runs\job6     # 工作台默认�
 
 ### 输出（全部在 `--workdir` 下）
 
-`run.sqlite`（状态与缓存）· `views/`（发给模型的标尺图）· `queue/round_xxx/`（local_client 匿名队列）· `review/`（验收对比图）· `export/`（X-AnyLabeling JSON、`review_queue.csv`、`_export_manifest.json`）· `report/`（`summary.md`、`boxes.csv`、`stats.json`）。
+`run.sqlite`（状态与缓存）· `views/`（发给模型的标尺图；`qwen_native` 用 `views_native/`）· `sam3/` / `yolo/`（几何 worker 的请求与结果）· `queue/round_xxx/`（local_client 匿名队列）· `review/`（验收对比图）· `export/`（X-AnyLabeling JSON、`review_queue.csv`、`_export_manifest.json`）· `report/`（`summary.md`、`boxes.csv`、`stats.json`）。
 
 导出的每个框会在 `description` 里写入结果标签：`[aqe:auto_accepted]`、`[aqe:needs_review(...)]`、`[aqe:audit_sample]`、`[aqe:human_accepted]`、`[aqe:needs_fix]`、`[aqe:human_rejected_original_kept]`、`[aqe:p0_invalid_geometry]`。在 X-AnyLabeling 里打开原图目录，并把标注目录指向 `export/`，就只需要处理标成待复核或需微调的框。
 
 ## 测试与演示
 
 ```powershell
-python -m unittest discover -s v5_prod_pipeline/tests -v      # 26 项，不联网、不需要 Key
+python -m unittest discover -s v5_prod_pipeline/tests -v      # 62 项，不联网、不需要 Key、不需要 GPU
 python v5_prod_pipeline/scripts/01_prepare_coco_demo.py       # 下载约 19 张 COCO val2017 公开图（CC BY 4.0 标注，约 2.7 MB，已 gitignore）
 python v5_prod_pipeline/aqe.py run --input v5_prod_pipeline/demo_data/coco/input/images --tasks v5_prod_pipeline/demo_data/coco/input/tasks.csv --workdir v5_prod_pipeline/runs/coco_demo --provider local_client
 python v5_prod_pipeline/scripts/02_eval_demo_vs_gt.py --workdir v5_prod_pipeline/runs/coco_demo   # 全部轮次完成后才读 GT
 ```
 
-单测覆盖：与 v4/v1 的协议一致性；Gemini / OpenAI / Ollama 三种请求格式（本地假服务）；429 重试、400 不重试、Key 脱敏；线程池确实并发执行；缓存续跑零重复调用；local_client 多轮闭环；非法答案拒收；序列模式开关；`--warm-cache`；视频抽帧；导出格式、原件不变、拒绝导出到输入目录；验收台的接口、写回、导出和路径穿越防护；SAM 阶段（E1 路由、与 v7 后处理逐值一致）和关键帧校准（只校准同轨迹 ±16 帧内的超小框、默认关闭、不改变超小目标分流、与 v7 公式一致）。
+单测覆盖：与 v4/v1 的协议一致性；Gemini / OpenAI / Ollama 三种请求格式（本地假服务）；429 重试、400 不重试、Key 脱敏；线程池确实并发执行；缓存续跑零重复调用；local_client 多轮闭环；非法答案拒收；序列模式开关；`--warm-cache`；视频抽帧；导出格式、原件不变、拒绝导出到输入目录；验收台的接口、写回、导出和路径穿越防护；SAM 阶段（E1 路由、与 v7 后处理逐值一致）和关键帧校准（只校准同轨迹 ±16 帧内的超小框、默认关闭、不改变超小目标分流、与 v7 公式一致）；SAM 3 模式（与 v10 规则和 fresh1 决定逐题一致）；`qwen_native`（提示词与视图和 v8 Track D 逐字逐像素一致、0~1000 校验、T = 0.80 护栏、`<think>` 剥离、`reasoning_effort` 与回环免代理、原生 local_client 队列）；YOLO 模式（规则与 SAM 3 规则同阈值时逐题一致、裁剪回映、假 worker 子进程、CLI 参数校验）。
 
 ## 局限
 

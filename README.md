@@ -75,13 +75,19 @@ v1 之后，研究问题变成：能不能用多模态大模型和视觉模型�
 | [v2_vlm_judge](v2_vlm_judge/README.md) | 大模型能不能判断框好不好 | 看局部裁剪图时召回 56%（14/25），0 误报；只看整图时 24% |
 | [v3_auto_refine](v3_auto_refine/README.md) | 0–100 标尺精修和零框找目标 | 见模块说明 |
 | [v4_multi_dataset_bench](v4_multi_dataset_bench/README.md) | 在 5 个公开数据集的合成缺陷上，大模型修框效果如何 | 平均 IoU 0.636 → 0.820；会改坏部分好框（好框从 1.0 降到 0.919） |
-| [v5_prod_pipeline](v5_prod_pipeline/README.md) | 端到端流水线：规则筛查、精修、零框、分流、审核 | 作答方可以是本机客户端、Ollama 本地模型，或可选的云端 API |
+| [v5_prod_pipeline](v5_prod_pipeline/README.md) | 端到端流水线：规则筛查、精修、零框、分流、审核 | 作答方可以是本机客户端、Ollama 本地模型，或可选的云端 API；新增 `--protocol qwen_native`（本地 Qwen4，0–1000 原生坐标 + T=0.80 保好框护栏）和 `--geometry yolo`（接 v11 Track B 检测器），两者都还没有接真实模型冒烟 |
 | [v6_precision_lab](v6_precision_lab/REPORT.md) | 能不能把精度再往上提 | 没有一个方案被确认有效；目标清晰时上限约 0.91 |
 | [v7_sam_refine](v7_sam_refine/REPORT.md) | 大模型修框之后再接 SAM 2.1 贴边 | COCO 留出集上提升 0.027（95% CI [+0.011, +0.044]），无人机上不显著；另有关键帧校准的结果，见报告 |
 | [v8_local_vlm](v8_local_vlm/REPORT.md) | 本地模型能不能替代 Claude 作答 | 不能。Gemma 4、Qwen 的平均 IoU 是 0.48–0.63，Claude 是 0.856；本地模型读不准画在图上的标尺坐标 |
 | [v9_sam3_geometry](v9_sam3_geometry/REPORT.md) | 不用大模型，只用 SAM 3 修框 | 0.833，和 Claude 单独修框（0.856）统计上分不出高下，但没达到 Claude + SAM（0.881）的线 |
 | [v10_triage](v10_triage/REPORT.md) | 不用真值，决定哪些框送人工 | 在新题上，人工只审 13%，大错抓到 11/13；自动通过的框里坏框 7.6%，没达到预注册的 5% |
 | [v11_panouav_qa](v11_panouav_qa/REPORT.md) | 真实全景无人机漂移上，SAM 3 + 本地 Gemma 4 + PVR/CTM/GTS 能否闭环质检 | 40 帧（28 条 PanoUAV 序列，全量人工真值）三条预注册判定全 `FAIL`：SAM 3 文本提示 `"drone"` 在真实全景下 `96.9%` 送人工；本地 `gemma4:12b` 干净双栏单帧准确率 `75.0%`，但在 5 区复合图上误报率升至 `83.3%`；强模型用 `pvr_ctm_gts` 将误报从 `25.0%` 降至 `8.3%`（高仰角/接缝 `6/6`），但召回仅 `55.0%` |
+| [v12_downstream_eval](v12_downstream_eval/README.md) | 用 v5 清洗脏标签后，下游 YOLO11s 的 mAP 会不会变好（DUT，dirty / 清洗 / 真值三组） | 已预注册，脚本和单测已就绪，**尚未运行**（需要本机 GPU） |
+
+**本轮本地双引擎进展（Track D / B，2026-12-12；只新增结果文件，上表历史结论和各 `REPORT.md` 不改）**
+- **v8 Track D**：本地 Qwen4-35B-A3B（Basalt）改用单图 + 原生 0–1000 坐标并关闭思考后，98 道精修题均值 IoU 0.8692。加 T=0.80 保好框护栏后为 0.8794，比 Claude 标尺 R1 高 +0.0234（95% CI [+0.0025, +0.0457]）。无人机零框 8 题为 0.8814。上表 v8「本地模型不能替代」的结论只适用于标尺协议。见 [`track_d_exploration_report.md`](v8_local_vlm/results/track_d_exploration_report.md)。
+- **v10 Track D3**：给 Qwen4 看画着 SAM 3 红框的图复核，有锚定效应，自动通过框里的坏框率只从 7.6% 降到 7.2–7.3%，属于负发现。**Track D3b**（不画框、独立定位）已预注册并写好脚本，尚未运行，见 [`PREREG_track_d3b.md`](v10_triage/PREREG_track_d3b.md)。
+- **v11 Track D4 / B**：在 bench40 上，Qwen4 用原生坐标独立定位的准确率是 75.0%。专用 YOLO11m（PanoUAV 裁剪图，与 bench40 零泄漏）在网格里最好的一档（IoU ≥ 0.70）准确率 87.5%、误报 0/12，速度 12.44 ms/帧。但用 v10 同形分流规则时，自动通过的框里坏框达 42.9%，所以还不能用于自动放行。见 [`track_b_yolo11m_report.md`](v11_panouav_qa/results/track_b_yolo11m_report.md)。
 
 **方法**：从 v7 开始，大部分实验先写预注册（`PREREG*.md`），再在没见过的新题上确认，结果不论好坏都按预注册写。
 
