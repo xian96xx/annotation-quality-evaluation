@@ -35,4 +35,6 @@ python -I v10_triage/scripts/02_confirm.py              # 用冻结的规则打�
 | `scripts/03_sam2_crosscheck.py` | 第二轮：用 SAM 3 的框（原样、放大 25%、中心点）提示 SAM 2.1，得到第二个几何意见（checkpoint 来自 `--checkpoint` 或 `SAM2_CHECKPOINT`） |
 | `scripts/04_dev_crosscheck.py` | 第二轮开发：三种提示、不同阈值的规则网格 |
 | `scripts/05_confirm_r2.py` | 第二轮确认：在 fresh2 上打分，并给出第一轮规则的对照 |
-| `tests/` | 10 个单元测试，只用合成数据 |
+| `scripts/06_qwen4_crosscheck.py` | Track D3：Qwen4 看画着 SAM 3 红框的图做复核（负发现：有锚定效应），结果见 `results/track_d3_sam3_qwen4_crosscheck.md` |
+| `scripts/07_qwen4_boxless_crosscheck.py` | Track D3b：不画框，Qwen4 独立定位后与建议框算一致度；预注册见 [`PREREG_track_d3b.md`](PREREG_track_d3b.md)，结果写入 `results/track_d3b_boxless_crosscheck.{csv,md}`（需本机 Basalt 运行） |
+| `tests/` | 单元测试，只用合成数据和已提交的 SAM 3 输出 |
