@@ -11,7 +11,12 @@ Box state machine::
     refine  : r1 -> r2 -> final                 (protected / p0 / rule_pass go straight to final)
     zero_box: s1 -> r1 -> r2 -> final           (s1 abstain -> final without box)
 
-With ``geometry="sam3"`` no VLM stage runs: sam3_stage() takes r1 / s1 boxes straight to final (SAM 3 + v10 rule).
+With ``geometry="sam3"`` no VLM stage runs: sam3_stage() takes r1 / s1 boxes straight to final (SAM 3 + v10 rule);
+``geometry="yolo"`` does the same with a trained YOLO detector (yolo_stage(), yolo_geometry.py).
+
+With ``protocol="qwen_native"`` (native.py) the VLM sees single clean views and answers 0..1000 ``bbox_2d``; there
+is no R2 round (refine: r1 -> final ; zero_box: s1 -> r1 -> final) and refine boxes pass the D1 keep-good-box
+guardrail (IoU(original, model box) >= keep_guardrail_iou -> keep the original).
 """
 
 from __future__ import annotations
@@ -30,7 +35,7 @@ from PIL import Image, ImageOps
 
 from . import geometry as geo
 from . import io_formats as iof
-from . import render, store
+from . import native, render, store
 from .providers import BaseProvider, RateLimiter, call_with_retries
 from .rules import V1_JUMP_FRACTION, l1_box_flags, temporal_jump_flags
 from .triage import TriageConfig, triage_all
@@ -72,6 +77,21 @@ class RunConfig:
     geometry: str = "vlm"
     sam3_env: str | None = None
     sam3_model: str = "facebook/sam3"
+    # geometry "yolo" (no LLM): a trained YOLO detector + the same rule shape, see yolo_geometry.py
+    yolo_env: str | None = None
+    yolo_weights: str | None = None
+    yolo_conf: float = 0.25
+    yolo_imgsz: int = 448
+    yolo_crop_mode: str = "local_crop"
+    # VLM answer protocol: "ruler" (v4 0~100 ruler pair, R1 + R2) or "qwen_native" (native.py)
+    protocol: str = "ruler"
+    keep_guardrail_iou: float | None = None  # None -> 0.80 for qwen_native, 0.0 (off) for ruler
+
+    @property
+    def guardrail_iou(self) -> float:
+        if self.keep_guardrail_iou is not None:
+            return float(self.keep_guardrail_iou)
+        return native.DEFAULT_KEEP_GUARDRAIL_IOU if self.protocol == "qwen_native" else 0.0
 
     @property
     def db_path(self) -> Path:
@@ -339,6 +359,8 @@ class Pipeline:
 
     def _build_request(self, row) -> Request:
         stage = STATE_TO_STAGE[row["state"]]
+        if self.cfg.protocol == "qwen_native":
+            return self._build_native_request(row, stage)
         label = row["label"]
         view_path = self.cfg.workdir / "views" / stage / f"{row['file_stem']}.jpg"
         if not view_path.is_file():
@@ -369,6 +391,34 @@ class Pipeline:
             stage, self.provider.cache_id, hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
             hashlib.sha256(image_bytes).hexdigest()]).encode("utf-8")).hexdigest()
         return Request(key, row["box_id"], stage, label, prompt, PROMPT_FILES[stage], view_path, image_bytes)
+
+    def _build_native_request(self, row, stage: str) -> Request:
+        """qwen_native views (views_native/<stage>/): S1 clean full frame, R1 clean 1.6x crop + red dashed box."""
+        if stage not in native.NATIVE_PROMPT_FILES:
+            raise ValueError(f"stage {stage} is not part of the qwen_native protocol (box {row['box_id']})")
+        label = row["label"]
+        view_path = self.cfg.workdir / "views_native" / stage / f"{row['file_stem']}.jpg"
+        w, h = row["img_width"], row["img_height"]
+        if stage == "S1":
+            prompt = native.build_s1_prompt(label)
+            view = None if view_path.is_file() else render.render_native_fullframe(self._image(row))
+        else:
+            ref = json.loads(row["work_bbox_json"] if row["mode"] == "refine" else row["s1_bbox_json"])
+            crop = json.loads(row["crop_box_json"]) if row["crop_box_json"] else geo.compute_square_crop(ref, w, h)
+            if not row["crop_box_json"]:
+                store.update_box(self.conn, row["box_id"], crop_box_json=json.dumps(crop))
+            prompt = native.build_r1_prompt(label, native.candidate_1000(ref, crop))
+            view = None if view_path.is_file() else render.render_native_crop(self._image(row), crop, ref)
+        if view is not None:
+            view_path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = view_path.with_suffix(".tmp.jpg")
+            view.save(tmp, format="JPEG", quality=92)
+            tmp.replace(view_path)
+        image_bytes = view_path.read_bytes()
+        key = hashlib.sha256(json.dumps([
+            stage, self.provider.cache_id, hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
+            hashlib.sha256(image_bytes).hexdigest()]).encode("utf-8")).hexdigest()
+        return Request(key, row["box_id"], stage, label, prompt, native.NATIVE_PROMPT_FILES[stage], view_path, image_bytes)
 
     def _execute(self, reqs: list[Request], limiter: RateLimiter):
         results: dict[str, str] = {}
@@ -415,7 +465,32 @@ class Pipeline:
         self.conn.commit()
         return results, [], errors
 
+    def _apply_native(self, row, stage: str, text: str):
+        obj, err = parse_json_obj(native.strip_think(text))
+        bid = row["box_id"]
+        w, h = row["img_width"], row["img_height"]
+        conf = str((obj or {}).get("confidence", "") or "").strip().lower()
+        reason = str((obj or {}).get("reason", "") or "").strip()
+        if stage == "S1":
+            found, box, note = native.interpret_s1(obj, w, h)
+            if found:
+                store.update_box(self.conn, bid, s1_found=1, s1_bbox_json=json.dumps(box), s1_confidence=conf,
+                                 s1_desc=reason, state="r1")
+            else:
+                store.update_box(self.conn, bid, s1_found=0, s1_confidence=conf, s1_desc=reason,
+                                 guardrail_note=note or f"parse_error({err})", final_bbox_json="", state="final")
+            return
+        crop = json.loads(row["crop_box_json"])
+        fallback = json.loads(row["work_bbox_json"] if row["mode"] == "refine" else row["s1_bbox_json"])
+        action, r1, note = native.interpret_r1(obj, err, crop, w, h, fallback, self.cfg.guardrail_iou,
+                                               apply_guardrail=row["mode"] == "refine")
+        store.update_box(self.conn, bid, r1_action=action, r1_bbox_json=json.dumps(r1), r1_confidence=conf,
+                         r1_reason=reason, guardrail_note=note, r2_action="skipped(native)",
+                         final_bbox_json=json.dumps(r1), state="final")
+
     def _apply(self, row, stage: str, text: str):
+        if self.cfg.protocol == "qwen_native":
+            return self._apply_native(row, stage, text)
         obj, err = parse_json_obj(text)
         bid = row["box_id"]
         w, h = row["img_width"], row["img_height"]
@@ -629,6 +704,45 @@ class Pipeline:
         self.log(f"[sam3] decisions {counts}; device={runner.meta.get('device')}, {runner.meta.get('seconds')} s")
         return counts
 
+    def yolo_stage(self, runner) -> dict:
+        """Geometry without an LLM (``--geometry yolo``): a trained YOLO detector + the KEEP / REPLACE / REVIEW rule
+        of yolo_geometry.py. Takes VLM-routed refine boxes (state r1) and zero-box tasks (state s1) to final."""
+        from .yolo_geometry import decide_refine, decide_zero_box
+
+        rows = self.conn.execute(
+            "SELECT b.*, i.path AS img_path FROM boxes b JOIN images i ON i.image_id = b.image_id"
+            " WHERE b.route = 'vlm' AND b.state IN ('s1', 'r1') ORDER BY b.box_id").fetchall()
+        if not rows:
+            return {}
+        reqs = [{"id": r["box_id"], "image": r["img_path"], "label": r["label"],
+                 "coarse": json.loads(r["work_bbox_json"]) if r["mode"] == "refine" else None} for r in rows]
+        self.log(f"[yolo] {len(reqs)} box(es) -> YOLO ({Path(runner.weights).name}, {runner.crop_mode}, "
+                 f"imgsz {runner.imgsz}, device {runner.device})")
+        res = runner.run(reqs, self.cfg.workdir / "yolo")
+        counts: dict[str, int] = {}
+        for rq, r in zip(reqs, rows):
+            out = res.get(rq["id"])
+            if out is None:
+                continue  # left unfinished: the next run asks the detector again
+            inst = out.get("instances", [])
+            if r["mode"] == "refine":
+                d, box, info = decide_refine(inst, rq["coarse"], runner.conf)
+                fields = {"r1_action": {"KEEP": "keep", "REPLACE": "refine"}.get(d, "review"),
+                          "r1_bbox_json": json.dumps(box), "final_bbox_json": json.dumps(box)}
+            else:
+                d, box, info = decide_zero_box(inst, runner.conf)
+                fields = {"s1_found": 1 if box else 0, "s1_bbox_json": json.dumps(box) if box else "",
+                          "r1_action": "found" if d == "FOUND" else "review",
+                          "r1_bbox_json": json.dumps(box) if box else "", "final_bbox_json": json.dumps(box) if box else ""}
+            info = {**info, "crop_box": out.get("crop_box")}
+            geo_info = {"geometry": "yolo", "decision": d, **info, "device": runner.meta.get("device", "")}
+            store.update_box(self.conn, r["box_id"], **fields, r2_action="skipped(yolo)", guardrail_note=f"yolo:{d.lower()}",
+                             sam_json=json.dumps(geo_info), state="final")
+            counts[d] = counts.get(d, 0) + 1
+        self.conn.commit()
+        self.log(f"[yolo] decisions {counts}; device={runner.meta.get('device')}, {runner.meta.get('seconds')} s")
+        return counts
+
     def _keyframes_for(self, rows, eligible) -> dict[str, list]:
         """Nearest protected keyframe before and after (same track, <= keyframe_max_gap frames) for each tiny
         box that is eligible for snapping. Only sequences have track keys, so independent images never match."""
@@ -664,15 +778,22 @@ class Pipeline:
         items = sorted(pending, key=lambda r: r.key)
         random.Random(self.cfg.seed + rnd).shuffle(items)
         manifest = {}
+        native_q = self.cfg.protocol == "qwen_native"
         for i, rq in enumerate(items, 1):
             alias = f"r{rnd:03d}_q{i:03d}"
             shutil.copyfile(rq.view_path, qdir / f"{alias}.jpg")
             self.conn.execute("INSERT OR REPLACE INTO queue_items(alias, round_name, request_key, stage) VALUES(?,?,?,?)",
                               (alias, qdir.name, rq.key, rq.stage))
+            if native_q:  # the native prompt carries the candidate box, so every request has its own prompt text
+                (qdir / "prompts" / f"{alias}.txt").write_text(rq.prompt, encoding="utf-8")
+                pfile = f"prompts/{alias}.txt"
+            else:
+                pfile = f"prompts/{rq.prompt_file}"
             manifest[alias] = {"image": f"{alias}.jpg", "stage": rq.stage, "target_class": rq.label,
-                               "prompt_file": f"prompts/{rq.prompt_file}"}
-        for fname in PROMPT_FILES.values():
-            shutil.copyfile(PROMPTS_DIR / fname, qdir / "prompts" / fname)
+                               "prompt_file": pfile}
+        if not native_q:
+            for fname in PROMPT_FILES.values():
+                shutil.copyfile(PROMPTS_DIR / fname, qdir / "prompts" / fname)
         (qdir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
         (qdir / "answers_template.json").write_text(json.dumps({a: None for a in manifest}, indent=2), encoding="utf-8")
         (qdir / "README.txt").write_text(
@@ -726,7 +847,8 @@ class Pipeline:
                     bad.append((alias, err))
                     continue
                 obj = parsed
-            err = validate_answer(row["stage"], obj)
+            protocol = (store.get_meta(self.conn, "config") or {}).get("protocol", "ruler")
+            err = native.validate_answer(row["stage"], obj) if protocol == "qwen_native" else validate_answer(row["stage"], obj)
             if err:
                 bad.append((alias, err))
                 continue

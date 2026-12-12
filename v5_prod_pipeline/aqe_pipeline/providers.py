@@ -20,6 +20,7 @@ import random
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 
@@ -74,11 +75,31 @@ def _redact(text: str, secrets: list[str]) -> str:
     return text
 
 
+LOOPBACK_HOSTS = ("127.0.0.1", "localhost", "::1")
+_NO_PROXY_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
+def is_loopback_url(url: str) -> bool:
+    try:
+        host = (urllib.parse.urlsplit(url).hostname or "").lower()
+    except ValueError:
+        return False
+    return host in LOOPBACK_HOSTS
+
+
+def _open(req: urllib.request.Request, timeout: float):
+    """Loopback servers (Basalt, Ollama, vLLM on this machine) bypass any system / environment proxy: a desktop
+    proxy such as 127.0.0.1:7890 otherwise intercepts the request to 127.0.0.1:8080 and the call fails."""
+    if is_loopback_url(req.full_url):
+        return _NO_PROXY_OPENER.open(req, timeout=timeout)
+    return urllib.request.urlopen(req, timeout=timeout)
+
+
 def http_post_json(url: str, payload: dict, headers: dict, timeout: float, secrets: list[str]) -> dict:
     data = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", **headers}, method="POST")
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with _open(req, timeout) as resp:
             body = resp.read().decode("utf-8", errors="replace")
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", errors="replace") if exc.fp else ""
@@ -116,7 +137,8 @@ class BaseProvider:
 
 
 class MockProvider(BaseProvider):
-    """No visual inference: keeps boxes, passes R2, abstains on zero-box. Everything gets low confidence."""
+    """No visual inference: keeps boxes, passes R2, abstains on zero-box. Everything gets low confidence.
+    Prompts of the Qwen-native protocol (they ask for ``bbox_2d``) get answers in that schema."""
 
     name = "mock"
 
@@ -124,6 +146,12 @@ class MockProvider(BaseProvider):
         super().__init__(model or "mock-v1", timeout)
 
     def complete(self, prompt, image_bytes, stage="", mime="image/jpeg"):
+        if "bbox_2d" in prompt:
+            if stage == "S1":
+                obj = {"found": False, "bbox_2d": None, "confidence": "low", "reason": "mock provider: no visual inference"}
+            else:
+                obj = {"action": "keep", "bbox_2d": None, "confidence": "low", "reason": "mock provider: no visual inference"}
+            return ProviderResult(text=json.dumps(obj, ensure_ascii=False), usage={}, latency_ms=0.0)
         if stage == "S1":
             obj = {"found": False, "object_desc": "mock provider", "coarse_box_100": None,
                    "confidence": "low", "reason": "mock provider: no visual inference"}
@@ -182,11 +210,19 @@ class OpenAICompatProvider(BaseProvider):
     name = "openai"
 
     def __init__(self, model: str, api_key: str, base_url: str = "https://api.openai.com/v1", timeout: float = 90.0,
-                 json_mode: bool = True):
+                 json_mode: bool = True, reasoning_effort: str | None = None, max_tokens: int | None = None):
         super().__init__(model, timeout)
         self._key = api_key
         self.base_url = base_url.rstrip("/")
         self.json_mode = json_mode
+        # e.g. "none" for Basalt / Qwen4 (v8 Track D: thinking off is better and ~6x faster than "high")
+        self.reasoning_effort = (reasoning_effort or "").strip() or None
+        self.max_tokens = max_tokens
+
+    @property
+    def cache_id(self) -> str:
+        base = f"{self.name}:{self.model}"
+        return base if self.reasoning_effort is None else f"{base}:re={self.reasoning_effort}"
 
     def complete(self, prompt, image_bytes, stage="", mime="image/jpeg"):
         payload = {
@@ -199,6 +235,10 @@ class OpenAICompatProvider(BaseProvider):
         }
         if self.json_mode:
             payload["response_format"] = {"type": "json_object"}
+        if self.reasoning_effort is not None:
+            payload["reasoning_effort"] = self.reasoning_effort
+        if self.max_tokens:
+            payload["max_tokens"] = int(self.max_tokens)
         headers = {"Authorization": f"Bearer {self._key}"} if self._key else {}
         data = http_post_json(f"{self.base_url}/chat/completions", payload, headers, self.timeout, [self._key])
         try:
@@ -277,7 +317,8 @@ def env_flag(var: str) -> bool | None:
     raise ProviderError(f"{var} must be on/off (got {raw!r})")
 
 
-def make_provider(name: str, model: str | None = None, timeout: float = 90.0) -> BaseProvider:
+def make_provider(name: str, model: str | None = None, timeout: float = 90.0,
+                  reasoning_effort: str | None = None) -> BaseProvider:
     name = (name or "mock").strip().lower()
     env_model = os.environ.get("VLM_MODEL", "").strip()
     if name == "mock":
@@ -289,8 +330,10 @@ def make_provider(name: str, model: str | None = None, timeout: float = 90.0) ->
                               os.environ.get("GEMINI_BASE_URL", "https://generativelanguage.googleapis.com").strip(),
                               timeout)
     if name == "openai":
+        effort = reasoning_effort or os.environ.get("OPENAI_REASONING_EFFORT", "").strip() or None
         return OpenAICompatProvider(model or env_model or "gpt-4o", os.environ.get("OPENAI_API_KEY", "").strip(),
-                                    os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").strip(), timeout)
+                                    os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").strip(), timeout,
+                                    reasoning_effort=effort)
     if name == "ollama":
         return OllamaProvider(model or env_model or "qwen2.5vl:7b",
                               os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").strip(), max(timeout, 180.0),
