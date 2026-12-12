@@ -1,0 +1,14 @@
+# data, labels, weights and training runs live under D:\GPU-Workspace\Models\track_a_dut_downstream\ (never in Git)
+data/
+runs/
+arms/
+*.pt
+*.parquet
+*.jsonl
+*.sqlite
+*.sqlite-*
+*.cache
+__pycache__/
+*.py[cod]
+.env
+.env.*
