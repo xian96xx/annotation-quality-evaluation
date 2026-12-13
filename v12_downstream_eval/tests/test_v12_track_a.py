@@ -149,13 +149,13 @@ class TestPrepare(unittest.TestCase):
                     rows = []
                     for k in range(sizes[split] + 4):
                         nid += 1
-                        box = [100 + k, 80, 160 + k, 130]
-                        bboxes = [box] if k % 5 else [box, [300, 300, 340, 340]]   # some two-target rows
+                        box = [40 + nid * 4, 80, 100 + nid * 4, 130]
+                        bboxes = [box] if k % 5 else [box, [240, 180, 280, 220]]   # some two-target rows
                         if split == "val" and k == 1:
                             bboxes = [[1, 1, 40, 40]]                              # too close to the border
                         rows.append({"image": {"bytes": fake_image_bytes(320, 240, box, "PNG" if k == 2 else "JPEG"),
                                                "path": None},
-                                     "image_id": nid, "width": 320, "height": 240,
+                                     "image_id": f"{k + 1:05d}", "width": 320, "height": 240,
                                      "objects": {"bbox": bboxes, "category": [0] * len(bboxes)}})
                     files[hf] = raw / hf / "0.parquet"
                     write_parquet(files[hf], rows)

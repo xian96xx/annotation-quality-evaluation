@@ -137,7 +137,9 @@ python v5_prod_pipeline/aqe.py run --input D:\data\frames --workdir runs\job7 --
 - v8 的 98 道非超小 refine 题：均值 IoU 0.8692，加 T = 0.80 护栏后 0.8794（Claude R1 为 0.8560，差值 +0.0234，CI [+0.0025, +0.0457]），每题 1.12 s。
 - 8 道非超小无人机零框题：0.8814，8/8 ≥ 0.75。
 
-**这条 CLI 还没有接真实 Basalt 冒烟测试**。目前只用本地假服务器验证了请求格式、护栏、`<think>` 剥离和续跑。`v12_downstream_eval/scripts/02_clean_with_qwen4.py` 会直接调用这条流水线清洗 1000 张图，可以作为第一次实机运行。
+**实机冒烟结果**（RTX 5060 Ti，Basalt `qwen4-35b-a3b`，`reasoning_effort=none`，`workers=1`，见 [`results/coco_demo_qwen_native_eval.md`](results/coco_demo_qwen_native_eval.md)）：
+- 19 张 COCO 演示图（23 个框任务）0 错误完成导出：14 个精修框均值 IoU 从 `0.6391 → 0.8274`（IoU ≥ 0.75 从 `4/14 → 12/14`），其中 11 个注入缺陷框从 `0.5407 → 0.8017`；4 个零框任务 4/4 全部命中（S1 `0.8342` → 终框 `0.8637`）；GT-free 自动通过框中仅 1 个边缘坏框（`1/11`）。（注：`02_eval_demo_vs_gt.py` 末尾的两行「R2 自检」文本对本协议不适用——本协议跳过 R2，直接看终框 IoU。）
+- 在 `v12_downstream_eval/scripts/02_clean_with_qwen4.py` 对 1,000 张 DUT 脏标的实战清洗中，均值 IoU 从 `0.6836 → 0.8326`，并使下游 YOLO11s 收回 92.9% 的 mAP50-95 差距。
 
 ### 可选：不用大模型的 YOLO 模式（`--geometry yolo`，接 v11 Track B 检测器）
 
@@ -153,7 +155,7 @@ python v5_prod_pipeline/aqe.py run --input D:\data\frames --workdir runs\job8 --
 - `local_crop`（默认，与 Track B 的训练方式一致）：围绕每个框取 1.6× 正方形裁剪，缩放到 `imgsz` 再检测，结果映射回原图坐标。零框任务没有参考框，用整图检测。`full`：整图检测。
 - 设备沿用 `--sam-device`（auto/cpu/cuda）。**显存互斥**：本机不要和 Basalt 同时运行。
 
-**请勿把这个模式当作自动放行工具。**阈值直接沿用 v10，没有针对 YOLO 重新标定。v11 Track B 在 bench40（n_eval = 32）上用同形规则（local_crop，conf 0.25）的结果是：送人工 34.4%，**自动放行的框里坏框 42.9%（9/21）**，缺陷只抓到 11/20。详见 [`../v11_panouav_qa/results/track_b_yolo11m_report.md`](../v11_panouav_qa/results/track_b_yolo11m_report.md) Eval B；那次「歧义」的判定条件是 IoU > 0，这里是 IoU ≥ 0.30。Track B 在 DUT 上的跨域检出率是 62.5%。它目前适合做快速初筛或给人工提供候选框，自动放行仍需完整的人工分流。这条 CLI 同样还没有接真实权重冒烟测试，只用 `AQE_YOLO_FAKE=1` 走通了子进程协议。
+**请勿把这个模式当作自动放行工具。**阈值直接沿用 v10，没有针对 YOLO 重新标定。v11 Track B 在 bench40（n_eval = 32）上用同形规则（local_crop，conf 0.25）的结果是：送人工 34.4%，**自动放行的框里坏框 42.9%（9/21）**，缺陷只抓到 11/20。详见 [`../v11_panouav_qa/results/track_b_yolo11m_report.md`](../v11_panouav_qa/results/track_b_yolo11m_report.md) Eval B；那次「歧义」的判定条件是 IoU > 0，这里是 IoU ≥ 0.30。Track B 在 DUT 上的跨域检出率是 62.5%。它目前适合做快速初筛或给人工提供候选框，自动放行仍需完整的人工分流。实机权重冒烟（使用 PanoUAV `best.pt` 跑 400 张 DUT 测试图零框，`--sam-device cuda`）：10.9 s 跑通退出码 0（`FOUND=192 / REVIEW=208`），子进程与坐标映射已实测验证。
 
 精度研究的完整过程（P2、校准、GrabCut 都未通过确认）见 [`../v6_precision_lab/REPORT.md`](../v6_precision_lab/REPORT.md)。
 

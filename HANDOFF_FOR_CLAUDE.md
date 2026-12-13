@@ -2,7 +2,7 @@
 
 > 仓库路径：`C:\Users\Administrator\.gemini\antigravity\scratch\annotation-quality-evaluation`  
 > 当前分支：`feat/v11-panouav-qa`  
-> 状态（2026-12-13 更新）：第四节的 4 项任务**代码、单测、文档已完成并推送**（提交 `40e45a3`…`f3c9eb0`）；凡需 GPU / Basalt / Hugging Face 的**实机运行一项都还没做**（云端会话无 GPU、无 D 盘）。下一位接手者（人或 AI）按第五节在本机跑完、按第六节提交即可。
+> 状态（2026-12-13 实机收官）：第四节 4 项任务的代码、单测、**以及第五节步骤 0–7 在本机 RTX 5060 Ti 上的全部实机运行与结果归档均已完成**（`v5` 两种新模式冒烟通过；`v10` D3b `fresh1` 4.4% / `fresh2` 9.1% 判 FAIL；`v12` Track A 清洗后 YOLO11s mAP50-95 从 `0.5218 → 0.6875`，Gap Recovery `92.9%`，H1/H2 双 PASS）。本文件仅保留作交接历史与复现操作记录。
 
 ---
 

@@ -71,8 +71,8 @@ def download(op, url: str, dst: Path) -> Path:
     return dst
 
 
-def scan(files: list[Path], bbox_format: str) -> list[dict]:
-    """Candidates passing the filter, without loading image bytes: {image_id, file, row, w, h, box}."""
+def scan(files: list[Path], bbox_format: str, split: str) -> list[dict]:
+    """Candidates passing the filter, without loading image bytes: {image_id, raw_image_id, file, row, w, h, box}."""
     import pyarrow.parquet as pq
 
     out = []
@@ -87,7 +87,9 @@ def scan(files: list[Path], bbox_format: str) -> list[dict]:
                     boxes = [[b[0], b[1], b[0] + b[2], b[1] + b[3]] for b in boxes]
                 box = ta.keep_candidate(boxes, w, h)
                 if box is not None:
-                    out.append({"image_id": str(rec["image_id"]), "file": f, "row": row, "w": w, "h": h, "box": box})
+                    raw_id = str(rec["image_id"])
+                    out.append({"image_id": f"{split}_{raw_id}", "raw_image_id": raw_id,
+                                "file": f, "row": row, "w": w, "h": h, "box": box})
                 row += 1
     return out
 
@@ -161,21 +163,28 @@ def main(argv=None) -> int:
 
     chosen: dict[str, list[dict]] = {}
     for split, n in ta.SPLIT_SIZES.items():
-        cands = scan(files[split], a.bbox_format)
+        cands = scan(files[split], a.bbox_format, split)
         chosen[split] = ta.sample_split(cands, n, a.seed, split)
         print(f"[{split}] {len(cands)} images pass the filter -> {n} sampled", flush=True)
     ta.assert_disjoint({s: [c["image_id"] for c in cs] for s, cs in chosen.items()})
+    for split, cs in chosen.items():
+        write_images(cs, split, base)
+    seen_sha: dict[str, str] = {}
+    for s, cs in chosen.items():
+        for h in {c["sha256"] for c in cs}:
+            if h in seen_sha:
+                raise AssertionError(f"image sha256 {h} is in both {seen_sha[h]} and {s}")
+            seen_sha[h] = s
 
     v4 = load_v4()
     rng = random.Random(a.seed)
     defects = ta.defect_list(a.seed)
     items = []
     for split, cs in chosen.items():
-        write_images(cs, split, base)
         for k, c in enumerate(sorted(cs, key=lambda c: c["image_id"])):
             gt = v4.clamp_xyxy(c["box"], c["w"], c["h"])
             ta.write_label(base / "labels_oracle" / split / f"{c['image_id']}.txt", gt, c["w"], c["h"])
-            item = {"image_id": c["image_id"], "split": split, "w": c["w"], "h": c["h"], "gt_bbox": gt,
+            item = {"image_id": c["image_id"], "raw_image_id": c["raw_image_id"], "split": split, "w": c["w"], "h": c["h"], "gt_bbox": gt,
                     "sha256": c["sha256"], "source": f"{Path(c['file']).parent.name}/{Path(c['file']).name}#{c['row']}"}
             if split == "train":
                 d = defects[k]

@@ -3,7 +3,7 @@
 v4–v11 都在测框和真值的 IoU。v12 问的是：用 v5 `qwen_native` 流水线清洗脏标注，下游 YOLO11s 在测试集上会不会变好。
 
 - 预注册：[`PREREG.md`](PREREG.md)，在拿到数据和训练之前写好。
-- 结果：`REPORT.md` 和 `results/track_a_metrics.{csv,json}`，由第 3 步生成。**尚未运行**：需要本机 GPU、Basalt 和 Hugging Face 访问。
+- 结果：[`REPORT.md`](REPORT.md)、[`results/track_a_metrics.csv`](results/track_a_metrics.csv)、[`results/track_a_metrics.json`](results/track_a_metrics.json) 与 [`results/cleaning_summary.json`](results/cleaning_summary.json)。在 RTX 5060 Ti 上已完成实测：1000 张脏标经 `v5 qwen_native`（T=0.80）清洗后均值 IoU 从 `0.6836 → 0.8326`；400 张 test 上 `YOLO11s (best.pt)` 的 `mAP50-95` 从 `0.5218 → 0.6875`（Oracle `0.7001`，**Gap Recovery 92.9%**），配对差 `+0.1703`（95% CI `[+0.1430, +0.1930]`），**H1 / H2 双 PASS**。（注：DUT 各 official split 自身存在从 `00001` 重置的 `image_id`，已改用 `<split>_<id>` 命名并校验跨划分图像 sha256 零重叠；DUT `test` 官方划分内部本身含 13 组字节重复帧。）
 
 ## 运行（Windows PowerShell，本机 RTX 5060 Ti）
 
