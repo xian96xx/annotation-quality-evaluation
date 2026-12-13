@@ -1,5 +1,6 @@
 # generated question sets (COCO images), run logs and caches stay local
 data/
+runs/
 results/*.jpg
 results/*.log
 results/*.err

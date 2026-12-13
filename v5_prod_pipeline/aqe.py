@@ -1,7 +1,9 @@
 """v5 end-to-end annotation pipeline CLI.
 
     python v5_prod_pipeline/aqe.py run    --input <img dir | video | ...> --workdir <run dir> --provider gemini|openai|ollama|local_client|mock
+    python v5_prod_pipeline/aqe.py run    --input <img dir> --workdir <run dir> --provider openai --protocol qwen_native   (Basalt / Qwen4, 0..1000)
     python v5_prod_pipeline/aqe.py run    --input <img dir> --workdir <run dir> --geometry sam3 --sam3-env <SAM 3 venv>   (no LLM)
+    python v5_prod_pipeline/aqe.py run    --input <img dir> --workdir <run dir> --geometry yolo --yolo-env <venv> --yolo-weights <best.pt>   (no LLM)
     python v5_prod_pipeline/aqe.py import --workdir <run dir> --answers <queue/round_xxx/answers.json>
     python v5_prod_pipeline/aqe.py status --workdir <run dir>
     python v5_prod_pipeline/aqe.py review --workdir <run dir> [--port 8768]
@@ -24,7 +26,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from aqe_pipeline import store  # noqa: E402
 from aqe_pipeline.engine import Pipeline, RunConfig  # noqa: E402
 from aqe_pipeline.exporter import export_run  # noqa: E402
-from aqe_pipeline.providers import ProviderError, load_env_file, make_provider  # noqa: E402
+from aqe_pipeline import native  # noqa: E402
+from aqe_pipeline.providers import OpenAICompatProvider, ProviderError, env_flag, load_env_file, make_provider  # noqa: E402
 from aqe_pipeline.report import compute_stats, write_report  # noqa: E402
 from aqe_pipeline.triage import TriageConfig  # noqa: E402
 
@@ -68,6 +71,14 @@ def build_config(args, stored: dict | None) -> RunConfig:
         geometry=args.geometry or s.get("geometry", "vlm"),
         sam3_env=str(Path(args.sam3_env).resolve()) if args.sam3_env else s.get("sam3_env"),
         sam3_model=args.sam3_model or s.get("sam3_model", "facebook/sam3"),
+        yolo_env=str(Path(args.yolo_env).resolve()) if args.yolo_env else s.get("yolo_env"),
+        yolo_weights=str(Path(args.yolo_weights).resolve()) if args.yolo_weights else s.get("yolo_weights"),
+        yolo_conf=args.yolo_conf if args.yolo_conf is not None else s.get("yolo_conf", 0.25),
+        yolo_imgsz=args.yolo_imgsz if args.yolo_imgsz is not None else s.get("yolo_imgsz", 448),
+        yolo_crop_mode=args.yolo_crop_mode or s.get("yolo_crop_mode", "local_crop"),
+        protocol=args.protocol or s.get("protocol", "ruler"),
+        keep_guardrail_iou=(args.keep_guardrail_iou if args.keep_guardrail_iou is not None
+                            else s.get("keep_guardrail_iou")),
         workers=args.workers,
         rpm=args.rpm,
         max_attempts=args.max_attempts,
@@ -95,15 +106,60 @@ def cmd_run(args) -> int:
     if cfg.geometry == "sam3" and not cfg.sam3_env:
         print("error: --geometry sam3 needs --sam3-env (the SAM 3 venv directory or its python)", file=sys.stderr)
         return EXIT_USAGE
-    if cfg.geometry == "sam3" and (cfg.sam_env or cfg.sam_keyframe_calib):
-        print("error: --sam-env / --sam-keyframe-calib belong to the VLM geometry; leave them out with --geometry sam3",
+    if cfg.geometry in ("sam3", "yolo") and (cfg.sam_env or cfg.sam_keyframe_calib):
+        print(f"error: --sam-env / --sam-keyframe-calib belong to the VLM geometry; leave them out with --geometry {cfg.geometry}",
+              file=sys.stderr)
+        return EXIT_USAGE
+    if cfg.geometry == "yolo" and not (cfg.yolo_env and cfg.yolo_weights):
+        print("error: --geometry yolo needs --yolo-env (the YOLO venv directory or its python) and --yolo-weights",
+              file=sys.stderr)
+        return EXIT_USAGE
+    if cfg.geometry != "yolo" and any(v is not None for v in (args.yolo_env, args.yolo_weights, args.yolo_conf,
+                                                               args.yolo_imgsz, args.yolo_crop_mode)):
+        print("error: --yolo-* options belong to --geometry yolo", file=sys.stderr)
+        return EXIT_USAGE
+    if cfg.geometry != "sam3" and (args.sam3_env or args.sam3_model):
+        print("error: --sam3-env / --sam3-model belong to --geometry sam3", file=sys.stderr)
+        return EXIT_USAGE
+    if cfg.geometry == "yolo" and not (0.0 < cfg.yolo_conf < 1.0 and cfg.yolo_imgsz >= 32):
+        print("error: --yolo-conf must be in (0, 1) and --yolo-imgsz >= 32", file=sys.stderr)
+        return EXIT_USAGE
+    if cfg.protocol == "qwen_native" and cfg.geometry != "vlm":
+        print("error: --protocol qwen_native is a VLM protocol; it cannot be combined with --geometry "
+              f"{cfg.geometry} (no LLM)", file=sys.stderr)
+        return EXIT_USAGE
+    if cfg.protocol == "qwen_native" and (cfg.sam_env or cfg.sam_keyframe_calib):
+        print("error: SAM 2.1 snapping (--sam-env, v7 rule E1) was confirmed with the ruler protocol only; "
+              "leave it out with --protocol qwen_native", file=sys.stderr)
+        return EXIT_USAGE
+    if cfg.keep_guardrail_iou is not None and not 0.0 <= cfg.keep_guardrail_iou <= 1.0:
+        print("error: --keep-guardrail-iou must be in [0, 1] (0 switches the guardrail off)", file=sys.stderr)
+        return EXIT_USAGE
+    if cfg.protocol == "ruler" and cfg.guardrail_iou > 0:
+        print("error: --keep-guardrail-iou belongs to --protocol qwen_native (v8 Track D1)", file=sys.stderr)
+        return EXIT_USAGE
+    if args.reasoning_effort and args.provider != "openai":
+        print("error: --reasoning-effort applies to --provider openai (OpenAI-compatible servers such as Basalt)",
               file=sys.stderr)
         return EXIT_USAGE
     try:
-        provider = make_provider(args.provider, args.model, args.timeout)
+        provider = make_provider(args.provider, args.model, args.timeout, reasoning_effort=args.reasoning_effort)
     except ProviderError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return EXIT_USAGE
+    if cfg.protocol == "qwen_native" and isinstance(provider, OpenAICompatProvider):
+        # send what v8 Track D sent: thinking off, no response_format, max_tokens 1024 (explicit settings win)
+        if provider.reasoning_effort is None:
+            provider.reasoning_effort = native.DEFAULT_REASONING_EFFORT
+            print(f"[qwen_native] reasoning_effort={native.DEFAULT_REASONING_EFFORT} (Track D default; "
+                  "set --reasoning-effort or OPENAI_REASONING_EFFORT to change)")
+        try:
+            jm = env_flag("OPENAI_JSON_MODE")
+        except ProviderError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return EXIT_USAGE
+        provider.json_mode = bool(jm) if jm is not None else False
+        provider.max_tokens = provider.max_tokens or native.DEFAULT_MAX_TOKENS
 
     with Pipeline(cfg, provider) as pipe:
         return _run_pipeline(pipe, cfg, provider, stored, args)
@@ -117,10 +173,19 @@ def _run_pipeline(pipe, cfg, provider, stored, args) -> int:
             "route": cfg.route, "sequence": cfg.sequence, "sam_env": cfg.sam_env, "sam_device": cfg.sam_device,
             "sam_keyframe_calib": cfg.sam_keyframe_calib, "keyframe_max_gap": cfg.keyframe_max_gap,
             "geometry": cfg.geometry, "sam3_env": cfg.sam3_env, "sam3_model": cfg.sam3_model,
+            "yolo_env": cfg.yolo_env, "yolo_weights": cfg.yolo_weights, "yolo_conf": cfg.yolo_conf,
+            "yolo_imgsz": cfg.yolo_imgsz, "yolo_crop_mode": cfg.yolo_crop_mode,
+            "protocol": cfg.protocol, "keep_guardrail_iou": cfg.keep_guardrail_iou,
             "tiny_px": cfg.triage.tiny_px,
             "review_confidence": cfg.triage.review_confidence, "audit_rate": cfg.triage.audit_rate, "seed": cfg.seed})
         pipe.conn.commit()
-    provider_id = f"sam3:{cfg.sam3_model}" if cfg.geometry == "sam3" else provider.cache_id
+    if cfg.geometry == "sam3":
+        provider_id = f"sam3:{cfg.sam3_model}"
+    elif cfg.geometry == "yolo":
+        provider_id = f"yolo:{Path(cfg.yolo_weights).name}:{cfg.yolo_crop_mode}:conf={cfg.yolo_conf}"
+    else:
+        provider_id = provider.cache_id + (f":{cfg.protocol}:guard={cfg.guardrail_iou:.2f}"
+                                           if cfg.protocol == "qwen_native" else "")
     store.set_meta(pipe.conn, "last_provider", provider_id)
     if args.warm_cache:
         try:
@@ -141,6 +206,16 @@ def _run_pipeline(pipe, cfg, provider, stored, args) -> int:
             pipe.sam3_stage(Sam3Runner.from_env_dir(cfg.sam3_env, cfg.sam3_model, cfg.sam_device))
         except (OSError, RuntimeError, ValueError, KeyError, subprocess.SubprocessError) as exc:
             print(f"error: SAM 3 stage failed: {exc}", file=sys.stderr)
+            return EXIT_ERRORS
+        out = {"pending": [], "errors": [], "passes": 0}
+    elif cfg.geometry == "yolo":  # no LLM: trained YOLO detector + the same rule shape
+        from aqe_pipeline.yolo_geometry import YoloRunner
+
+        try:
+            pipe.yolo_stage(YoloRunner.from_env_dir(cfg.yolo_env, cfg.yolo_weights, cfg.sam_device, cfg.yolo_conf,
+                                                    cfg.yolo_imgsz, cfg.yolo_crop_mode))
+        except (OSError, RuntimeError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+            print(f"error: YOLO stage failed: {exc}", file=sys.stderr)
             return EXIT_ERRORS
         out = {"pending": [], "errors": [], "passes": 0}
     else:
@@ -267,13 +342,30 @@ def main(argv=None) -> int:
                         "human keyframes (aqe_skip boxes) of the same track; needs --sam-env and --sequence or video")
     r.add_argument("--keyframe-max-gap", type=int, default=None,
                    help="max frames between a box and a usable keyframe (default 16, the confirmed distance)")
-    r.add_argument("--geometry", choices=["vlm", "sam3"], default=None,
+    r.add_argument("--protocol", choices=list(native.PROTOCOLS), default=None,
+                   help="VLM answer protocol. ruler (default): v4 0~100 ruler pair, R1 + R2. qwen_native: single clean "
+                        "512x512 crop / full frame, 0..1000 bbox_2d, no R2, keep-good-box guardrail (v8 Track D; "
+                        "Basalt Qwen4 via --provider openai)")
+    r.add_argument("--keep-guardrail-iou", type=float, default=None,
+                   help="qwen_native: keep the original box when IoU(original, model box) >= this "
+                        "(default 0.80, v8 Track D1; 0 = off)")
+    r.add_argument("--reasoning-effort", default=None,
+                   help="--provider openai: request reasoning_effort (also OPENAI_REASONING_EFFORT); "
+                        "qwen_native defaults to 'none'")
+    r.add_argument("--geometry", choices=["vlm", "sam3", "yolo"], default=None,
                    help="vlm (default): the LLM stages above; sam3: no LLM - SAM 3 finds the class instances and the "
-                        "v10 triage rule keeps / replaces / sends each box to review (needs --sam3-env)")
+                        "v10 triage rule keeps / replaces / sends each box to review (needs --sam3-env); yolo: no LLM - "
+                        "a trained YOLO detector with the same rule shape (needs --yolo-env and --yolo-weights)")
     r.add_argument("--sam3-env", default=None,
                    help="SAM 3 venv directory (or its python) with torch + transformers >= 5.27; the weights come from "
                         "Hugging Face facebook/sam3 (gated: request access and log in once; set HF_HUB_CACHE)")
     r.add_argument("--sam3-model", default=None, help="Hugging Face model id for SAM 3 (default facebook/sam3)")
+    r.add_argument("--yolo-env", default=None, help="YOLO venv directory (or its python) with torch + ultralytics")
+    r.add_argument("--yolo-weights", default=None, help="Ultralytics detection weights (e.g. Track B best.pt)")
+    r.add_argument("--yolo-conf", type=float, default=None, help="keep detections with conf >= this (default 0.25)")
+    r.add_argument("--yolo-imgsz", type=int, default=None, help="inference size (default 448, the Track B crop size)")
+    r.add_argument("--yolo-crop-mode", choices=["local_crop", "full"], default=None,
+                   help="local_crop (default): 1.6x square crop around each box, resized to imgsz; full: whole frame")
     r.add_argument("--audit-rate", type=float, default=None, help="random audit share of auto-accepted boxes (default 0.15)")
     r.add_argument("--review-confidence", choices=["low", "medium"], default=None)
     r.add_argument("--tiny-px", type=float, default=None)

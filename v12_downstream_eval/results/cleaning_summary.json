@@ -1,0 +1,57 @@
+{
+  "n": 1000,
+  "keep_guardrail_iou": 0.8,
+  "mean_iou_dirty": 0.6836,
+  "mean_iou_cleaned": 0.8326,
+  "share_iou_ge_075": {
+    "dirty": 0.382,
+    "cleaned": 0.764
+  },
+  "clean_gt_kept_ge_090": "223/300",
+  "defects_fixed_ge_075": "516/700",
+  "actions": {
+    "refine": 760,
+    "keep": 240
+  },
+  "guardrail_keeps": 200,
+  "fallbacks_or_parse_errors": 3,
+  "triage_needs_review": 512,
+  "by_defect": {
+    "loose_box": {
+      "n": 250,
+      "iou_dirty": 0.4599,
+      "iou_cleaned": 0.8329,
+      "refined": 250,
+      "guardrail_keep": 0
+    },
+    "clipped_edge": {
+      "n": 250,
+      "iou_dirty": 0.6668,
+      "iou_cleaned": 0.7702,
+      "refined": 234,
+      "guardrail_keep": 12
+    },
+    "offset_drift": {
+      "n": 200,
+      "iou_dirty": 0.5096,
+      "iou_cleaned": 0.7833,
+      "refined": 199,
+      "guardrail_keep": 0
+    },
+    "clean_gt": {
+      "n": 300,
+      "iou_dirty": 1.0,
+      "iou_cleaned": 0.9173,
+      "refined": 77,
+      "guardrail_keep": 188
+    }
+  },
+  "latency_s": {
+    "mean": 1.18,
+    "n_calls": 1000
+  },
+  "model": "qwen4-35b-a3b",
+  "reasoning_effort": "none",
+  "provider": "openai:qwen4-35b-a3b:re=none",
+  "wall_minutes_this_run": 20.3
+}

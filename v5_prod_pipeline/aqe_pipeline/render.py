@@ -159,6 +159,31 @@ def render_fullframe_ruler(orig_rgb, target_class, max_w: int = 1280, max_h: int
     return canvas
 
 
+def render_native_crop(orig_rgb, crop_box, box_px, tile_size: int = TILE_SIZE):
+    """Qwen-native R1 view (v8 Track D): one 512x512 clean 1.6x crop with only the 1 px red dashed candidate box.
+
+    No ruler, no grid, no side-by-side panel: the side-by-side ruler canvas made Qwen4 read x on the whole
+    1072-px canvas (x drifted right by +15..+27 ruler units). Pixel-identical to
+    ``v8_local_vlm/scripts/06_run_basalt_native_r1.py::render_single_crop`` (asserted in tests).
+    """
+    tile = orig_rgb.crop(tuple(crop_box)).resize((tile_size, tile_size), Image.Resampling.BICUBIC)
+    b100 = geo.bbox_px_to_100(box_px, crop_box)
+    rect = tuple(v / 100.0 * (tile_size - 1) for v in b100)
+    draw_dashed_rect(ImageDraw.Draw(tile), rect, color=(255, 72, 72))
+    return tile
+
+
+def render_native_fullframe(orig_rgb, max_w: int = 1280, max_h: int = 720):
+    """Qwen-native S1 view: the clean full frame, aspect kept, only ever shrunk to fit max_w x max_h
+    (same as ``v8_local_vlm/scripts/07_run_track_d_zerobox.py::_encode_fullframe_jpeg``). The model answers in
+    0..1000 of this image, which equals 0..1000 of the original frame."""
+    scale = min(1.0, max_w / orig_rgb.width, max_h / orig_rgb.height)
+    if scale < 1.0:
+        return orig_rgb.resize((int(round(orig_rgb.width * scale)), int(round(orig_rgb.height * scale))),
+                               Image.Resampling.BICUBIC)
+    return orig_rgb.copy()
+
+
 def render_review_images(orig_rgb, ref_bbox, final_bbox, out_compare: Path, out_context: Path,
                          target_class: str, ref_label: str = "Red=Original"):
     """GT-free workbench visuals: 3-panel compare (clean | red reference | green AI) + context."""

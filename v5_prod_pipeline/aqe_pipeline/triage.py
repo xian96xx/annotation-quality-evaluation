@@ -44,6 +44,9 @@ REASON_TEXT = {
     "sam3_not_found": "SAM 3 没找到与原框重叠的同类实例",
     "sam3_low_agreement": "SAM 3 的框和原框差得太远（一致度 IoU<0.30），可能挑错了目标",
     "sam3_ambiguous": "有多个同类候选，分不清是哪一个",
+    "yolo_not_found": "YOLO 没检出与原框重叠的目标",
+    "yolo_low_agreement": "YOLO 的框和原框差得太远（一致度 IoU<0.30），可能挑错了目标",
+    "yolo_ambiguous": "YOLO 检出多个重叠候选，分不清是哪一个",
 }
 
 
@@ -100,8 +103,8 @@ def box_signals(b: dict, cfg: TriageConfig) -> list[str]:
         reasons.append("tiny_target")
     if any(_conf_flag(b.get(k, ""), cfg.review_confidence) for k in ("s1_confidence", "r1_confidence", "r2_confidence")):
         reasons.append("low_confidence")
-    if sam.get("geometry") == "sam3":
-        # --geometry sam3: the v10 rule replaces the VLM / SAM 2.1 checks below (center_left_reference, large_change,
+    if sam.get("geometry") in ("sam3", "yolo"):
+        # --geometry sam3 / yolo: the v10-shaped rule replaces the VLM / SAM 2.1 checks below (center_left_reference, large_change,
         # r2_large_change, sam_disagree); generic checks (tiny, out of bounds, neighbours, temporal, audit) still apply
         if sam.get("decision") == "REVIEW" and sam.get("review_reason") in REASON_TEXT:
             reasons.append(sam["review_reason"])

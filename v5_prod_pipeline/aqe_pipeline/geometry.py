@@ -151,3 +151,20 @@ def validate_and_map_box(box_100, crop_box, img_w: int, img_h: int, fallback_bbo
     if ratio < 0.12 or ratio > 5.0:
         return list(fallback_bbox), f"guardrail_fallback:extreme_area_ratio({ratio:.2f}x)"
     return mapped, "ok"
+
+
+def validate_box_1000(vals) -> list[float] | None:
+    """Qwen native ``bbox_2d`` [x1, y1, x2, y2] on 0..1000 -> the same box on the 0..100 ruler scale (/ 10), or None.
+
+    The result feeds ``validate_and_map_box`` / ``bbox_100_to_px`` unchanged, so the native protocol keeps the
+    v3/v4 back-projection and guardrails; only the coordinate scale the model answers in differs (v8 Track D).
+    """
+    if not (isinstance(vals, (list, tuple)) and len(vals) == 4):
+        return None
+    if any(isinstance(v, bool) for v in vals):
+        return None
+    try:
+        raw = [float(v) for v in vals]
+    except (TypeError, ValueError):
+        return None
+    return validate_ruler_box([v / 10.0 for v in raw])
