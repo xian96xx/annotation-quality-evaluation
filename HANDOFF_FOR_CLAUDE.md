@@ -1,8 +1,8 @@
 # Claude Code 交接文档（`annotation-quality-evaluation`）
 
 > 仓库路径：`C:\Users\Administrator\.gemini\antigravity\scratch\annotation-quality-evaluation`  
-> 当前分支：`feat/v11-panouav-qa`（本交接文档随 Track D / Track B 阶段性成果一并提交）  
-> 目标：在既有实验成果基础上，完成工程化整合、补充核验与下游收益闭环，不要重做已完成实验。
+> 当前分支：`feat/v11-panouav-qa`  
+> 状态（2026-12-13 更新）：第四节的 4 项任务**代码、单测、文档已完成并推送**（提交 `40e45a3`…`f3c9eb0`）；凡需 GPU / Basalt / Hugging Face 的**实机运行一项都还没做**（云端会话无 GPU、无 D 盘）。下一位接手者（人或 AI）按第五节在本机跑完、按第六节提交即可。
 
 ---
 
@@ -57,84 +57,135 @@
   - 拉 Hugging Face 数据（`aegean-ai/dut-anti-uav` parquet API 已验证通畅：`https://huggingface.co/api/datasets/aegean-ai/dut-anti-uav/parquet`）使用代理 `http://127.0.0.1:7890`。
 - **其他已验证细节**：
   - `v10_triage/results/confirm_fresh2.csv` 的 R1 决策列叫 `decision_r1`（而 `fresh1` 是 `decision`）。
-  - Ultralytics 会按图像路径把 `\images\` 替换成 `\labels\` 自动找标签！做 Track A 三组对比时，**千万不要让 3 组共享同一个 `images/` 父路径**；应建 `arm_dirty/`、`arm_cleaned/`、`arm_oracle/` 三个独立目录，各用 NTFS 目录联接（`cmd /c mklink /J`）指向 `D:\GPU-Workspace\Models\track_a_dut_downstream\images\{train,val,test}`，并各自放 `labels\{train,val,test}`，跑前清理 `*.cache`。
+  - Ultralytics 会按图像路径把 `\images\` 替换成 `\labels\` 自动找标签！做 Track A 三组对比时，**千万不要让 3 组共享同一个 `images/` 父路径**。
+    - **已改为硬链接，不用 NTFS 目录联接**：Ultralytics 解析 data.yaml 时会对路径调用 `Path.resolve()`，Windows 上它会穿过目录联接，三组又会落回同一个 `labels/`。`03_train_and_eval_downstream.py` 为每组建 `arms\<组>\images\<split>\*.jpg`（对 `images\` 的逐文件硬链接，同盘不占空间）和 `arms\<组>\labels\<split>\*.txt`（独立副本），清理 `*.cache`，并在训练前用 Ultralytics 自己的 `img2label_paths` 逐张核对。
 
 ---
 
-## 四、待你接手完成的 4 项任务（按推荐顺序执行）
+## 四、已完成的 4 项任务（代码层面，2026-12-13）
 
-> **推荐显存调度策略**：先把任务 1 代码、任务 2 脚本、任务 3 数据准备全部做好 → **只启动 1 次 Basalt**，连续完成「任务 2 (D3b) + 任务 1 (`qwen_native`) 实机冒烟 + 任务 3 (1,000 张脏标清洗)」 → 关闭 Basalt 确认显存释放 → 再跑「任务 1 (`--geometry yolo`) 实机冒烟 + 任务 3 三组 YOLO11s 训练评估」 → 最后做任务 4 文档与全量测试提交。
+| 任务 | 提交 | 产物 | 状态 |
+|---|---|---|---|
+| 1 v5 生产整合 | `40e45a3` | `aqe_pipeline/native.py`、`yolo_geometry.py`；`providers.py`（回环免代理、`reasoning_effort`、`max_tokens`）；`render.py` / `geometry.py` / `triage.py` / `engine.py` / `aqe.py` 扩展；`tests/test_v5_qwen_native.py`（17）、`tests/test_v5_yolo.py`（9） | v5 单测 62 项全绿；**未接真实 Basalt / YOLO 冒烟**（第五节步骤 2、5） |
+| 2 v10 Track D3b | `e3a2b06` | `PREREG_track_d3b.md`（运行前冻结：主配置 `t=0.75 + crowded`，判定=两集自动放行坏框率均 <5% 且 fresh1 送人工 ≤30%）、`scripts/07_qwen4_boxless_crosscheck.py`、`tests/test_track_d3b.py` | 单测确认 157/34 个自动放行项与 confirm CSV 逐题一致；**未运行**（步骤 3） |
+| 3 v12 Track A | `7bc8b84` | `PREREG.md`（H1：清洗组−脏组 AP50-95 配对 CI 下界 >0；H2：Gap Recovery ≥50%）、`scripts/track_a_common.py`、`01_prepare_dut_track_a.py`、`02_clean_with_qwen4.py`（直接调用 v5 `Pipeline`，`qwen_native` + T=0.80）、`03_train_and_eval_downstream.py`、`tests/test_v12_track_a.py`（16） | **未运行**（步骤 4、6、7） |
+| 4 文档与全量测试 | `f3c9eb0` | 根 `README.md`（v5 行扩展、v12 行、Track D/B 进展段）、`v5_prod_pipeline/README.md`（两种新模式用法与证据） | 13 个模块单测全绿；冻结文件零改动 |
 
-### 任务 1：`v5_prod_pipeline` 生产整合（`--protocol qwen_native` 与 `--geometry yolo`）
-
-在保持既有 26 个单测 100% 通过前提下，改以下文件：
-
-1. `v5_prod_pipeline/aqe_pipeline/providers.py`
-   - `http_post_json`：对 `127.0.0.1` / `localhost` / `::1` 自动用 `urllib.request.build_opener(urllib.request.ProxyHandler({}))` 绕过系统代理。
-   - `OpenAICompatProvider`：增加可选参数 `reasoning_effort: str | None = None`；非空时加入请求体 `"reasoning_effort"`，并反映进 `cache_id`（`:re=<val>`）。`make_provider` 读取 `--reasoning-effort` 或环境变量 `OPENAI_REASONING_EFFORT`。
-   - `MockProvider`：若 prompt 中含 `"bbox_2d"`，返回原生格式 mock JSON（`S1`: `{"found": false, "bbox_2d": null, ...}`；`R1`: `{"action": "keep", "bbox_2d": null, ...}`）。
-2. `v5_prod_pipeline/aqe_pipeline/render.py`
-   - 新增 `render_native_crop(orig_rgb, crop_box, box_px, tile_size=512)`：单张 `512×512` 1.6× 裁切，只画 1px 红虚线框（无标尺无网格）。
-   - 新增 `render_native_fullframe(orig_rgb, max_w=1280, max_h=720)`：干净等比缩放整图（用于原生 `S1`）。
-3. `v5_prod_pipeline/aqe_pipeline/geometry.py`
-   - 新增 `validate_box_1000(vals) -> list[float] | None`：校验 `[0..1000]` 合法框并按 `/ 10.0` 转为 `0..100` 供 `validate_and_map_box` / `bbox_100_to_px` 复用。
-4. `v5_prod_pipeline/aqe_pipeline/yolo_geometry.py`（新增，仿 `sam3_geometry.py`）
-   - 规则常量：`DEFAULT_CONF=0.25, T_KEEP=0.85, T_LOW=0.30, AMBIG_IOU=0.30, STORE_CONF=0.05, DEFAULT_IMGSZ=448`，`REVIEW_REASONS = ("yolo_not_found", "yolo_low_agreement", "yolo_ambiguous")`。
-   - 实现 `decide_refine`、`decide_zero_box`、`YoloRunner.from_env_dir(env, weights, device, conf, imgsz, crop_mode)` 及子进程 `--worker`（支持 `local_crop` 和 `full` 两种模式；测试模式支持 `AQE_YOLO_FAKE=1`，复用同款非背景前景框逻辑以便无 Torch 单测）。
-5. `v5_prod_pipeline/aqe_pipeline/triage.py`
-   - 在 `REASON_TEXT` 增加 `yolo_not_found` / `yolo_low_agreement` / `yolo_ambiguous`；`box_signals` 将 `sam.get("geometry") == "sam3"` 扩展为 `in ("sam3", "yolo")`。
-6. `v5_prod_pipeline/aqe_pipeline/engine.py` 与 `v5_prod_pipeline/aqe.py`
-   - `RunConfig` / CLI `run` 扩展：
-     - `--protocol {ruler,qwen_native}`（默认 `ruler`）
-     - `--keep-guardrail-iou`（`qwen_native` 默认 `0.80`，`ruler` 默认 `0.0`）
-     - `--reasoning-effort`
-     - `--geometry` 增加 `yolo`（新增 `--yolo-env`、`--yolo-weights`、`--yolo-conf`、`--yolo-imgsz`、`--yolo-crop-mode {local_crop,full}`，校验必填项与互斥规则）。
-   - `qwen_native` 执行流：复用 `06_run_basalt_native_r1.py` 与 `07_run_track_d_zerobox.py` 验证过的 prompt，`_apply` 自动剥离 `<think>...</think>`，在 `refine` 阶段执行 `IoU(fallback, r1) >= keep_guardrail_iou` 保好框护栏，完成后直达 `state="final"`（跳过 R2）。
-   - `Pipeline.yolo_stage` 仿照 `sam3_stage` 实现。
-7. 新增单测 `v5_prod_pipeline/tests/test_v5_qwen_native.py` 与 `v5_prod_pipeline/tests/test_v5_yolo.py`，跑通 `python -m unittest discover -s v5_prod_pipeline/tests -v`（旧 26 项 + 新增全绿），并用真实 Basalt / YOLO11m 跑小样本 CLI 冒烟验证。
+实现中的几个决定（接手者请知悉）：
+- `qwen_native` 的 T=0.80 护栏只作用于 **refine 框**；零框 R1 不加护栏（D2 测量时无护栏）。`qwen_native` 不能与 `--sam-env` 或 `--geometry sam3/yolo` 同用（未验证组合，CLI 直接报错）。
+- `--protocol qwen_native` + `--provider openai` 默认发 `reasoning_effort="none"`、不发 `response_format`、`max_tokens=1024`（与 Track D 相同）；可用 `--reasoning-effort` / `OPENAI_REASONING_EFFORT` / `OPENAI_JSON_MODE=on` 覆盖。
+- `--geometry yolo` 的阈值直接沿用 v10，未针对 YOLO 标定。Track B Eval B 显示同形规则下自动放行坏框率 42.9%，**只能当初筛工具，不能用于自动放行**（README 已写明）。
+- 两份预注册的判定标准由 Claude 拟定，运行前请用户确认；确认后不要再改。
 
 ---
 
-### 任务 2：`v10_triage` Track D3b —— 无框独立定位交叉核对
+## 五、本机运行步骤（Windows PowerShell 5.1，在仓库根目录执行）
 
-- 背景：D3 给 Qwen4 看 SAM 3 红框导致锚定偏置，自动放行坏框率仅 `7.6% → 7.2%`（预注册目标是 `<5%`）。
-- 做法：新建 `v10_triage/scripts/07_qwen4_boxless_crosscheck.py`（勿改 `06_qwen4_crosscheck.py` 与 `v10_triage/REPORT.md`）：
-  - 对 `fresh1`（157 个自动放行项）和 `fresh2`（34 个自动放行项），以 SAM 3 `proposed_box` 为中心裁剪 **干净无任何画框的 `512×512` 1.6× 图**；
-  - 让 Basalt Qwen4（`reasoning_effort="none"`）独立找出最靠近图像中心 `(500, 500)` 的 `{label}` 并返回 `bbox_2d` 与 `crowded`；
-  - 用 `agree = IoU(qwen4_box, proposed_box)` 在多档阈值（`0.65 / 0.70 / 0.75 / 0.80 / 0.85` 及 `not found -> REVIEW`、`crowded & agree<0.85 -> REVIEW`）下评估送人工率与自动放行坏框率，另单列“满足一致阈值时 `REPLACE` 改用 Qwen4/均值框”的探索性消融；
-  - 缓存写入 `v10_triage/runs/qwen4_boxless_*.jsonl`，报告输出至 `v10_triage/results/track_d3b_boxless_crosscheck.{csv,md}`。
+> 约定：PowerShell 5.1 **不要用 `&&` / `||`**，每条命令后看 `$LASTEXITCODE`（0 = 成功）。`python` 指日常用的主环境（有 Pillow 即可）；`$py` 指隔离的 YOLO 环境。全程**先跑完所有 Basalt 任务，再跑所有 YOLO 任务**。
+
+### 步骤 0：准备（一次性）
+
+```powershell
+cd C:\Users\Administrator\.gemini\antigravity\scratch\annotation-quality-evaluation
+git fetch origin; git checkout feat/v11-panouav-qa; git pull
+$py = "D:\GPU-Workspace\Tools\uav_yolo_env\Scripts\python.exe"
+$base = "D:\GPU-Workspace\Models\track_a_dut_downstream"
+New-Item -ItemType Directory -Force $base | Out-Null
+# YOLO 环境补装 pyarrow（不要动 sam3_env）
+$env:NO_PROXY='*'; & D:\GPU-Workspace\Tools\uav_yolo_env\Scripts\pip.exe install -i https://pypi.tuna.tsinghua.edu.cn/simple pyarrow; Remove-Item Env:NO_PROXY
+# 预训练权重：把 yolo11s.pt 放到 $base\yolo11s.pt（03 脚本找不到会直接报错，不会自动下载）
+Test-Path "$base\yolo11s.pt"
+# 本机单测全绿再开跑
+python -m unittest discover -s v5_prod_pipeline/tests
+python -m unittest discover -s v10_triage/tests
+python -m unittest discover -s v12_downstream_eval/tests
+& $py -m unittest discover -s v12_downstream_eval/tests     # 这个环境有 pyarrow，会多跑 parquet 用例
+nvidia-smi                                                  # 确认此时没有别的进程占显存
+```
+
+### 步骤 1：建 v12 数据集（不占 GPU，可在启动 Basalt 前跑）
+
+```powershell
+& $py v12_downstream_eval/scripts/01_prepare_dut_track_a.py      # 默认经 http://127.0.0.1:7890 拉 parquet
+```
+- 产物：`$base\raw_parquet\`、`images\{train,val,test}\`、`labels_oracle\`、`labels_dirty\train\`、`manifest.json`。
+- 检查：日志里三份 split 都打印 `N images pass the filter -> 1000/200/400 sampled`，最后一行有 `train dirty mean IoU`（约 0.6–0.7 量级才正常；clean_gt 300 张 IoU=1）。
+- 若报 `boxes are not xyxy`：加 `--bbox-format xywh` 重跑（先删 `manifest.json`）。若某 split 候选不足：报错停止，不要放宽筛选条件，先告诉用户。
+- `manifest.json` 已存在时脚本直接跳过；要重建先删它。
+
+### 步骤 2：启动 Basalt + v5 `qwen_native` 冒烟（任务 1 实机验证）
+
+```powershell
+& D:\GPU-Workspace\Tools\basalt\start_basalt.ps1             # 在单独窗口启动
+curl.exe --noproxy "*" http://127.0.0.1:8080/v1/models        # 能列出 qwen4-35b-a3b 再继续
+python v5_prod_pipeline/scripts/01_prepare_coco_demo.py       # 约 19 张 COCO 公开图（已 gitignore）
+$env:OPENAI_BASE_URL = "http://127.0.0.1:8080/v1"; $env:OPENAI_API_KEY = "not-needed"
+python v5_prod_pipeline/aqe.py run --input v5_prod_pipeline/demo_data/coco/input/images --tasks v5_prod_pipeline/demo_data/coco/input/tasks.csv --workdir v5_prod_pipeline/runs/smoke_qwen_native --provider openai --model qwen4-35b-a3b --protocol qwen_native --workers 1
+python v5_prod_pipeline/scripts/02_eval_demo_vs_gt.py --workdir v5_prod_pipeline/runs/smoke_qwen_native --name coco_demo_qwen_native   # 必须带 --name，默认名会覆盖已提交的 coco_demo_eval.*
+```
+- 期望：日志有 `[qwen_native] reasoning_effort=none`，退出码 0，`calls` 里只有 `R1` / `S1`（没有 R2），无代理报错。
+- 产物 `v5_prod_pipeline/results/coco_demo_qwen_native_eval.{csv,md}`（小文本，可提交；R2 一栏应全为 skipped）。冒烟 workdir 不进 Git。
+
+### 步骤 3：Track D3b（Basalt，约 191 次调用，每次约 1 s）
+
+```powershell
+python -I v10_triage/scripts/07_qwen4_boxless_crosscheck.py
+```
+- 需要本机已有 `v10_triage\data\fresh1|fresh2\`（v10 当时生成的题，不在 Git 里）。缺失时先告诉用户，**不要重新生成**（会换题，破坏可比性）。
+- 中断后重跑同一命令即可（缓存 `v10_triage\runs\qwen4_boxless_*.jsonl`）；只想重出报告：加 `--report-only`。
+- 产物：`v10_triage\results\track_d3b_boxless_crosscheck.{csv,md}`，开头写有预注册判定 PASS / FAIL。**不论结果好坏都照实提交，不得调阈值重跑。**
+
+### 步骤 4：用 v5 清洗 1000 张脏标（Basalt，单线程约 15–20 分钟）
+
+```powershell
+python -I v12_downstream_eval/scripts/02_clean_with_qwen4.py
+```
+- 走的就是 v5 `Pipeline`（`qwen_native`，T=0.80），运行目录 `$base\v5_clean_run\`；中断后重跑同一命令续跑，不会重复调用。
+- 退出码 1 = 有调用失败，重跑即可。
+- 产物：`$base\labels_cleaned\train\*.txt`、`$base\cleaning_summary.json`（清洗前后均值 IoU、保好框 `clean_gt_kept_ge_090`、护栏保留数、回退数、耗时）。
+
+### 步骤 5：关掉 Basalt，确认显存释放（必须）
+
+```powershell
+# 关闭 start_basalt.ps1 打开的窗口（或结束对应进程）
+nvidia-smi        # 显存占用应回到接近 0、无 Basalt 进程，才能继续
+```
+
+### 步骤 6：`--geometry yolo` 冒烟（任务 1 实机验证，YOLO，几秒）
+
+```powershell
+python v5_prod_pipeline/aqe.py run --input "$base\images\test" --zero-box-classes drone --workdir v5_prod_pipeline/runs/smoke_yolo --geometry yolo --yolo-env D:\GPU-Workspace\Tools\uav_yolo_env --yolo-weights D:\GPU-Workspace\Models\panouav_yolo_track_b\runs\yolo11m_pano448\weights\best.pt --sam-device cuda --audit-rate 0
+```
+- 400 张 DUT 测试图做零框（Track B 检测器是 PanoUAV 训练的，这里只验证子进程、映射和导出能跑通，不评估精度）。
+- 期望：退出码 0，日志 `[yolo] decisions {...}; device=cuda`。
+
+### 步骤 7：v12 三组训练与评测（YOLO）
+
+```powershell
+& $py v12_downstream_eval/scripts/03_train_and_eval_downstream.py --prepare-only   # 建 arms\ 并逐张核对标签映射
+& $py v12_downstream_eval/scripts/03_train_and_eval_downstream.py
+```
+- `--prepare-only` 必须打印 `[verify] every arm maps each image to its own labels`，并且 `[arm ...] images {'link': 1600, ...}`（`copy` 很多说明不在同一个盘）。
+- 三组超参完全相同（`yolo11s.pt, imgsz 640, epochs 50, batch 32, seed 42, deterministic, patience 50, device 0`）。若 OOM：脚本会停下，**删除 `$base\runs\` 后三组一起用 `--batch 16` 重跑**，并在 README 注明。
+- 已跑满 50 轮的组会复用；中途中断的组会被删掉重训。
+- 产物：`v12_downstream_eval\REPORT.md`、`v12_downstream_eval\results\track_a_metrics.{csv,json}`（bootstrap 约 3 分钟）。
+- 收工：`nvidia-smi` 确认没有残留进程占显卡。
 
 ---
 
-### 任务 3：`v12_downstream_eval` Track A —— 下游 YOLO11s mAP 端到端收益验证
+## 六、跑完之后（提交与收尾）
 
-1. **建零泄漏数据集（D 盘，脚本 `v12_downstream_eval/scripts/01_prepare_dut_track_a.py`）**：
-   - 先给 `uav_yolo_env` 装好 `pyarrow`；从 Hugging Face Parquet API（走 `127.0.0.1:7890`）下载 `aegean-ai/dut-anti-uav`（`detection` config）：
-     - `train` 1,000 张（`train/*.parquet`）
-     - `val` 200 张（`validation/0.parquet`）
-     - `test` 400 张（`test/*.parquet`）
-   - 过滤条件：单目标、`bw>0, bh>0`、短边 `>= 25 px`、长边 `<= 0.85 * min(w, h)`、距边界 `>= 3 px`，固定种子 `20261212`，断言 `train/val/test` `image_id` 严格互斥；
-   - 对 1,000 张 `train` 只读复用 `v4_multi_dataset_bench/scripts/01_prepare_multidataset.py` 的 `inject_defect` 注入 70% 缺陷（`250 loose_box` / `250 clipped_edge` / `200 offset_drift` / `300 clean_gt`），`val` 与 `test` 保持纯真值；
-   - 数据、标签（`labels_oracle`、`labels_dirty`）与 `manifest.json` 全部落盘到 `D:\GPU-Workspace\Models\track_a_dut_downstream\`。
-2. **用 Qwen4 原生流水线清洗 1,000 张脏标（`v12_downstream_eval/scripts/02_clean_with_qwen4.py`）**：
-   - 复用 `v5_prod_pipeline` 的单图原生 `0–1000` + `T=0.80` 保好框护栏（`reasoning_effort="none"`，增量缓存到 D 盘 `qwen4_clean_cache.jsonl`，单线程约 14–18 分钟）；
-   - 输出 `labels_cleaned/` 与清洗统计 `cleaning_summary.json`（清洗前后均值 IoU、保好框比例等）。
-3. **停掉 Basalt 后，同超参三组对照训练与评测（`v12_downstream_eval/scripts/03_train_and_eval_downstream.py`）**：
-   - 三组：`dirty`、`qwen4_cleaned`、`clean_oracle`（NTFS Junction 隔离各组 `images/`，训练前校验标签目录确已隔离且清理 `*.cache`）；
-   - 模型 `yolo11s.pt`（存 D 盘），统一超参：`imgsz=640, epochs=50, batch=32, seed=42, deterministic=True, patience=50, device=0`（遇 OOM 可退至 `batch=16`）；
-   - 在严格未碰过的 400 张 `test` 上同时测 `best.pt` 与 `last.pt` 的 `mAP50`、`mAP50-95`、`mAP75`、`Precision`、`Recall`、**Gap Recovery %**，以及单图预测框配对 bootstrap 95% CI；
-   - 输出 `v12_downstream_eval/results/track_a_metrics.{csv,json}`、`v12_downstream_eval/REPORT.md`、`v12_downstream_eval/README.md`，以及 `v12_downstream_eval/.gitignore` 和 `v12_downstream_eval/tests/test_v12_track_a.py`。
-
----
-
-### 任务 4：文档收口与全量验证
-
-1. 更新 `v5_prod_pipeline/README.md`（补充 `--protocol qwen_native` 与 `--geometry yolo` 用法及实测数据）；
-2. 更新根 `README.md` 的 `## 后续实验` 表格（加入 `v12_downstream_eval`，补充本轮 `v5/v8/v10/v11` 本地双引擎进展，注意不修改历史冻结数字与 `REPORT.md`）；
-3. 全仓库单测全绿：
-   - `python -m unittest discover -s v5_prod_pipeline/tests -v`
-   - `python -m unittest discover -s v8_local_vlm/tests -v`
-   - `python -m unittest discover -s v10_triage/tests -v`
-   - `python -m unittest discover -s v11_panouav_qa/tests -v`
-   - `python -m unittest discover -s v12_downstream_eval/tests -v`
-4. 检查 `git status` 干净、冻结 `REPORT.md` 零改动、D 盘显存已彻底释放，再做清晰分步提交。
+1. 只提交这些文件（全部是小文本）：
+   - `v10_triage/results/track_d3b_boxless_crosscheck.csv`、`.md`
+   - `v12_downstream_eval/REPORT.md`、`v12_downstream_eval/results/track_a_metrics.csv`、`.json`
+   - `v5_prod_pipeline/results/coco_demo_qwen_native_eval.csv`、`.md`（步骤 2）
+   - 可选：`$base\cleaning_summary.json` 复制为 `v12_downstream_eval/results/cleaning_summary.json`
+2. 更新文档里“尚未运行”的地方，**照实写数字，不论 PASS / FAIL**：
+   - 根 `README.md`：v12 行、Track D3b 那一条；
+   - `v5_prod_pipeline/README.md`：两处“这条 CLI 还没有接真实 … 冒烟”，换成步骤 2 / 6 的实测结果；
+   - `v10_triage/README.md` 文件表里的 D3b 说明；`v12_downstream_eval/README.md` 的“尚未运行”。
+3. 提交前检查：
+   - `git status` 里没有 `*.pt`、`*.jsonl`、`*.sqlite`、`*.parquet`、图片、`runs/`、`arms/`；
+   - `git diff --stat 0c08c2e -- v8_local_vlm/REPORT.md v10_triage/REPORT.md v11_panouav_qa/REPORT.md v5_prod_pipeline/prompts v5_prod_pipeline/tests/test_v5_parity.py` 输出为空；
+   - 全部模块单测仍为绿（frameguard-case、tracking-case 要在各自目录里运行）。
+4. 推送前先问用户。
